@@ -1,6 +1,6 @@
 # Spec: Media Formats and Motion Memory
 
-Status: Draft (validated by spike S3) · Last updated: 2026-09-30 · Related: MOT-001–MOT-009, VID-001–VID-006, CAM-046, ADR-0005, [media-pipeline.md](../architecture/media-pipeline.md)
+Status: Draft (validated by spike S3) · Last updated: 2026-09-30 · Related: MOT-001–MOT-009, VID-001–VID-007, CAM-046, ADR-0005, [media-pipeline.md](../architecture/media-pipeline.md)
 
 ## Photo formats
 
