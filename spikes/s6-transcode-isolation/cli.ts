@@ -26,6 +26,12 @@ const transcodeArgs = (input: string, output: string, progress: string) => [
   '-movflags', '+faststart', '-map_metadata', '-1', output,
 ];
 
+/** The candidate fix: the 1080p cap media-pipeline.md describes, and as many encoder threads as the container has CPUs. */
+const cappedArgs = (input: string, output: string, progress: string) =>
+  transcodeArgs(input, output, progress).map((arg) =>
+    arg === 'scale=trunc(iw/2)*2:trunc(ih/2)*2' ? "scale='min(1920,iw)':-2" : arg,
+  ).flatMap((arg) => (arg === 'libx264' ? [arg, '-threads', '2'] : [arg]));
+
 function generateSource(): void {
   if (existsSync(source)) return;
   // Write to a temporary name and rename, so an interrupted run never leaves a truncated source behind.
@@ -64,7 +70,8 @@ const hostRss = (child: ChildProcess) => {
 };
 
 const container = 'doro-s6-transcode';
-const variants: Variant[] = [
+const only = process.env.S6_ONLY; // run the baseline plus variants whose name contains this text
+const allVariants: Variant[] = [
   { name: 'baseline (no transcode)', start: () => null, memoryMiB: () => null, stop: () => undefined },
   {
     name: 'ffmpeg, no limits',
@@ -79,12 +86,17 @@ const variants: Variant[] = [
     memoryMiB: hostRss,
     stop: (c) => c.kill('SIGKILL'),
   },
-  {
-    name: 'ffmpeg in Docker, --cpus=2 --memory=2g',
+  dockerVariant('ffmpeg in Docker, --cpus=2 --memory=2g', transcodeArgs),
+  dockerVariant('ffmpeg in Docker, --cpus=2 --memory=2g, 1080p cap, 2 threads', cappedArgs),
+];
+
+function dockerVariant(name: string, args: typeof transcodeArgs): Variant {
+  return {
+    name,
     start: (o, p) => {
       spawnSync('docker', ['rm', '-f', container], { stdio: 'ignore' });
       const rel = (f: string) => `/work/${path.basename(f)}`;
-      return spawn('docker', ['run', '--rm', '--name', container, '--cpus=2', '--memory=2g', '-v', `${dir}:/work`, 'doro-s6-ffmpeg', ...transcodeArgs(rel(source), rel(o), rel(p))], { stdio: 'ignore' });
+      return spawn('docker', ['run', '--rm', '--name', container, '--cpus=2', '--memory=2g', '-v', `${dir}:/work`, 'doro-s6-ffmpeg', ...args(rel(source), rel(o), rel(p))], { stdio: 'ignore' });
     },
     memoryMiB: () => {
       const r = spawnSync('docker', ['stats', '--no-stream', '--format', '{{.MemUsage}}', container]);
@@ -93,13 +105,15 @@ const variants: Variant[] = [
     stop: () => {
       spawnSync('docker', ['kill', container], { stdio: 'ignore' });
     },
-  },
-];
+  };
+}
 
 function buildImage(): void {
   const r = spawnSync('docker', ['build', '-t', 'doro-s6-ffmpeg', '-'], { input: 'FROM node:24-alpine\nRUN apk add --no-cache ffmpeg\nENTRYPOINT ["ffmpeg"]\n', stdio: ['pipe', 'inherit', 'inherit'] });
   if (r.status !== 0) throw new Error('docker build failed');
 }
+
+const variants = allVariants.filter((v, i) => i === 0 || only === undefined || v.name.includes(only));
 
 async function main() {
   generateSource();
@@ -147,7 +161,7 @@ async function main() {
     report.push(entry);
   }
   const meta = { url, concurrency, loadMs, source: { path: source, bytes: statSync(source).size, seconds }, cpus: (await import('node:os')).cpus().length };
-  writeFileSync(path.join(dir, 's6-report.json'), JSON.stringify({ meta, report }, null, 2));
+  writeFileSync(path.join(dir, only === undefined ? 's6-report.json' : 's6-report-only.json'), JSON.stringify({ meta, report }, null, 2));
   console.log(JSON.stringify(meta));
 }
 
