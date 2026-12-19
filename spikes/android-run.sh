@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Runs the spike measurements (SpikeMeasurementsInstrumentedTest) on the Android emulator and pulls the evidence.
 # Run inside WSL from anywhere:  bash spikes/android-run.sh [output-dir] [extra gradle args...]
+# On a real phone (field verification), connect it, stop the emulator and set SPIKE_ON_DEVICE=1; to run only the
+# S1 measurements, set SPIKE_CLASS to "<class>#s1DumpsAllCameraCharacteristics,<class>#s1SweepsManualControlsAndRecordsAppliedValues".
 # Compiles before booting the emulator so Gradle and the emulator are not competing for memory.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,7 +17,7 @@ cd "$ROOT/apps/mobile"
 cd android
 ./gradlew -q :doro_camera:assembleDebugAndroidTest
 ./gradlew -q --stop
-bash "$ROOT/scripts/emulator-start.sh" >/dev/null
+[ "${SPIKE_ON_DEVICE:-0}" = 1 ] || bash "$ROOT/scripts/emulator-start.sh" >/dev/null
 set +e
 ./gradlew :doro_camera:connectedDebugAndroidTest \
   "-Pandroid.testInstrumentationRunnerArguments.class=$CLASS" \

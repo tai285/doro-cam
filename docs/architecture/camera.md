@@ -1,6 +1,6 @@
 # Camera Architecture
 
-Status: Accepted (pending spikes S1, S2, S3) · Last updated: 2026-09-30 · Related: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, CAM-004, CAM-005, EXP-008
+Status: Accepted (pending spikes S1, S2, S3) · Last updated: 2026-12-19 · Related: ADR-0001, ADR-0002, ADR-0003, ADR-0004, ADR-0005, CAM-004, CAM-005, EXP-008
 
 ## Why a first-party plugin
 
@@ -91,6 +91,8 @@ Two candidate designs. **Spike S2 decides**, and the result becomes an ADR updat
 |---|---|---|---|
 | A. Native GPU grading | Android: CameraX `CameraEffect`/`SurfaceProcessor` with a GLES shader applying the 3D LUT + grain/vignette → output surface → Flutter `Texture`. iOS: `AVCaptureVideoDataOutput` → Metal/Core Image → `CVPixelBuffer` → `FlutterTexture`. | Proven performance path; the same shader math is reused for video recording (P8) | Shader logic written twice (GLSL, Metal) |
 | B. Flutter shader | Raw preview `Texture` + `ImageFilter.shader` (Impeller) running one GLSL fragment shader | One shader for both platforms | Unproven at 30 fps on a mid-range device; doesn't help capture or video rendering |
+
+**S2 result (2026-12-19, emulator):** option B is what the app ships, and it passes the parity bar on the emulator GPU (worst mean 0.31 / p95 1.28 ΔE2000) only when the LUT is sampled bilinearly; `preview.dart` currently samples it nearest-neighbour, which fails 4 of 25 cases (worst p95 4.80). Option A was not built, so the two were not compared. Proposal awaiting the owner: keep option B for preview, fix the sampler, and revisit option A when P8 video needs graded frames. This section changes only when the owner approves that through an ADR update. Details: [spikes.md](../research/spikes.md#s2--real-time-profile-preview-pipeline).
 
 In either case, **capture rendering is native** and uses the same compiled LUT data as preview, which is how parity is achieved (PRF-009).
 

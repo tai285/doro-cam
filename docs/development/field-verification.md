@@ -40,3 +40,46 @@ Status is `pending`, `pass`, `fail (task link)`, or `n/a`.
 
 - **Honor X9c:** build a debug APK locally in WSL (`cd apps/mobile && flutter build apk --debug`) and install it with `adb install` or by opening the APK.
 - **iPhone 12 Pro Max:** needs a signed build. TestFlight requires the Apple Developer Program (an owner decision). Until then, iPhone entries stay `pending`.
+
+## Spike field checklist (owner)
+
+The phase 0 spikes ran on the Android Emulator and the host (see [spikes.md](../research/spikes.md)). These steps cover what only a real phone can answer. Each takes 5 to 20 minutes; record the result in the table above (`pass`, `fail`, or numbers) with the date. Use a debug build: the evidence files below come from the same instrumented measurements the emulator ran.
+
+**Before you start (Honor X9c):** enable USB debugging, connect the phone to the PC, and check `adb devices` in WSL lists it (USB passthrough to WSL needs `usbipd`; running `adb` from Windows also works).
+
+**Before you start (iPhone 12 Pro Max):** the app must be signed for the phone. Without a Mac that needs TestFlight, which needs the Apple Developer Program (an owner decision). Until then the iPhone steps cannot run.
+
+### FV-001 · Honor X9c manual controls (S1), about 10 min
+1. Stop the emulator (`adb emu kill`), connect only the Honor, then in WSL:
+   ```bash
+   C=com.dorocam.doro_camera.SpikeMeasurementsInstrumentedTest
+   SPIKE_ON_DEVICE=1 SPIKE_CLASS="$C#s1DumpsAllCameraCharacteristics,$C#s1SweepsManualControlsAndRecordsAppliedValues" bash spikes/android-run.sh ~/fv-001
+   ```
+2. Send `~/fv-001/s1-characteristics.json` and `~/fv-001/s1-sweep.json` to the repo (`spikes/results/fv-001/`), or run `pnpm --filter @doro/spikes s1:summarize "$HOME/fv-001"` and paste the tables here.
+3. Pass when every control the phone reports has 5 of 5 applied values within tolerance, or the mismatches are named in the `mismatches` column (CAM-050). Expect LIMITED or FULL, not the emulator's LEVEL_3.
+
+### FV-002 · iPhone lens set and manual ranges (S1), about 10 min
+1. Install the debug build (TestFlight, once available) and open the camera on each lens (0.5×, 1×, 2.5×).
+2. In the manual controls, note the ISO range, shutter range, EV range and whether manual focus and Kelvin appear on each lens.
+3. Pass when the app offers only what the lens reports (no ISO slider on a lens that cannot lock exposure) and the applied values shown after a capture match what you set.
+
+### FV-003 · Preview look at 30 fps (S2), about 15 min
+1. Open the camera, pick `warm-film`, enable the developer frame-rate overlay (Honor: Developer options → "Profile HWUI rendering"; iPhone: none needed, watch for stutter).
+2. Pan slowly for 10 minutes in daylight, then 2 minutes indoors.
+3. Pass when the preview stays smooth (≥ 30 fps on the overlay, no visible stutter) and the phone is only warm, not hot.
+
+### FV-004 · Motion clip sync with a real microphone (S3), about 10 min
+1. Turn LIVE on. Hold the phone 1 m from your hands. Take 10 Motion photos, clapping once about a second after each shutter press.
+2. Back up and open each clip on the web dashboard. Step frame by frame to the frame where the hands meet and listen for the clap.
+3. Pass when the clap is heard within about one frame of the hands meeting in at least 9 of 10 clips. Also note the battery level before and after 10 minutes with LIVE on, and whether the phone warns about heat.
+4. Listen for a skip or a doubled sound about 1.5 s into each clip (where the shutter was): the emulator showed that the audio can jump by 50 to 100 ms at that point (see S3).
+
+### FV-005 · Background upload under MagicOS (S4), about 20 min
+1. Turn on Wi-Fi, take 5 photos and one Motion photo, then swipe the app away from recents.
+2. Leave the phone locked for 20 minutes, then open the web dashboard.
+3. Pass when all 6 Memories show as backed up without reopening the app. If not, open the app and note how long they take; record the MagicOS battery setting for Doro Cam ("Manage automatically" or "Manage manually").
+
+### FV-007 · Preview vs saved photo colour (S7), about 5 min
+1. Pick `warm-film`, frame a scene with skin, sky and a white wall, take a screenshot of the preview, then take the photo.
+2. Compare the screenshot with the rendered photo side by side.
+3. Pass when you cannot see a colour difference between them (the emulator measured a mean ΔE2000 below 1 between paths).
