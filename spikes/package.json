@@ -1,0 +1,17 @@
+{
+  "name": "@doro/spikes",
+  "private": true,
+  "type": "module",
+  "description": "Measurement tooling for the phase 0 spikes S1-S7 (docs/research/spikes.md). Never imported by production code.",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "s1:summarize": "node s1-manual-controls/cli.ts",
+    "s3:analyze": "node s3-motion-sync/cli.ts",
+    "s6:run": "node s6-transcode-isolation/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "typescript": "7.0.2"
+  }
+}
