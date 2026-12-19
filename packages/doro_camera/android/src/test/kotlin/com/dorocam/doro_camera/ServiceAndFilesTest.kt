@@ -309,7 +309,7 @@ internal class CameraServiceTest {
         assertEquals("RuntimeException", (CameraService.toFlutterError(RuntimeException()) as FlutterError).message)
     }
 
-    private fun captureRequest() = CaptureRequestMessage(memoryId = "m", outputDir = "/tmp", originalName = "o", renderedName = "r", thumbnailName = "t", displayName = "d", live = false, preRollMs = 1500, postRollMs = 1500, jpegQuality = 95)
+    private fun captureRequest() = CaptureRequestMessage(memoryId = "m", outputDir = "/tmp", originalName = "o", renderedName = "r", thumbnailName = "t", displayName = "d", live = false, muteAudio = false, preRollMs = 1500, postRollMs = 1500, jpegQuality = 95)
 }
 
 internal class AtomicFilesTest {
