@@ -577,7 +577,7 @@ class Camera2Session(
             var motionResult: MotionResultMessage? = null
             if (wantsMotion && motionFile != null) {
                 motionResult = try {
-                    motion!!.captureClip(aligner.toSharedUs(shutter.timestampNs / 1000), request.preRollMs, request.postRollMs, motionFile, orientation)
+                    motion!!.captureClip(aligner.toSharedUs(shutter.timestampNs / 1000), request.preRollMs, request.postRollMs, motionFile, orientation, includeAudio = !request.muteAudio)
                 } catch (e: CameraException) {
                     emitError(e.code, "The motion clip could not be saved: ${e.message}")
                     null

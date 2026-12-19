@@ -428,6 +428,7 @@ class CaptureRequestMessage {
     required this.thumbnailName,
     required this.displayName,
     required this.live,
+    required this.muteAudio,
     required this.preRollMs,
     required this.postRollMs,
     required this.jpegQuality,
@@ -450,6 +451,9 @@ class CaptureRequestMessage {
 
   /// Include the pre/post-roll clip. Ignored (with `liveIncluded=false` in the result) when LIVE is off.
   bool live;
+
+  /// Leave the sound out of this capture's motion clip, even when the session records audio (MOT-003).
+  bool muteAudio;
 
   /// Motion window before and after the shutter. Native may deliver more pre-roll (it must start on a
   /// key frame) but never less than the buffer holds.

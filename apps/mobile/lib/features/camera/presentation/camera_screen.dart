@@ -274,7 +274,10 @@ class _TopBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(cameraControllerProvider.notifier);
     final settings = state.settings;
-    final availability = controlAvailability(state.caps);
+    final availability = controlAvailability(
+      state.caps,
+      microphoneGranted: state.microphoneGranted,
+    );
     final flashModes = <FlashMode>[...state.caps.flash]
       ..sort((a, b) => a.index.compareTo(b.index));
     final hasFlash = availability[Control.flash]?.isVisible ?? false;
@@ -289,10 +292,12 @@ class _TopBar extends ConsumerWidget {
       VoidCallback? onTap, {
       bool active = false,
       String? tooltip,
+      VoidCallback? onLongPress,
     }) => IconButton(
       key: key,
       tooltip: tooltip ?? label,
       onPressed: onTap,
+      onLongPress: onLongPress,
       color: active ? Colors.amber : foreground,
       icon: Icon(data, semanticLabel: label),
     );
@@ -342,10 +347,13 @@ class _TopBar extends ConsumerWidget {
                 ),
                 active: settings?.torch ?? false,
               ),
+            // Press and hold opens the LIVE menu with the sound toggle (camera-ux.md, MOT-003).
             icon(
               const Key('live-button'),
               liveOn ? Icons.motion_photos_on : Icons.motion_photos_off,
-              liveOn ? 'LIVE on' : 'LIVE off',
+              liveOn
+                  ? (state.liveSoundOn ? 'LIVE on' : 'LIVE on, sound off')
+                  : 'LIVE off',
               (live?.isEnabled ?? false)
                   ? () => controller.setLive(enabled: !liveOn)
                   : () => ScaffoldMessenger.of(context).showSnackBar(
@@ -359,6 +367,18 @@ class _TopBar extends ConsumerWidget {
               tooltip: (live?.isEnabled ?? false)
                   ? (liveOn ? 'LIVE on' : 'LIVE off')
                   : (live?.reason ?? 'LIVE unavailable'),
+              onLongPress: (live?.isEnabled ?? false)
+                  ? () => showModalBottomSheet<void>(
+                      context: context,
+                      showDragHandle: true,
+                      builder: (_) => const SafeArea(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          child: LiveSheet(),
+                        ),
+                      ),
+                    )
+                  : null,
             ),
             icon(
               const Key('timer-button'),
@@ -573,6 +593,69 @@ class _LastCapture extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The LIVE press-and-hold menu: LIVE itself and its sound (MOT-001, MOT-003). Sound is muted per capture: the
+/// microphone keeps running while LIVE is on, so turning sound back on applies to the very next photo. Without
+/// a microphone or its permission the switch is off and disabled, with the reason and a way to Settings (CAM-052).
+class LiveSheet extends ConsumerWidget {
+  const LiveSheet({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(cameraControllerProvider);
+    final controller = ref.read(cameraControllerProvider.notifier);
+    final availability = controlAvailability(
+      state.caps,
+      microphoneGranted: state.microphoneGranted,
+    );
+    final sound = availability[Control.liveAudio];
+    final soundEnabled = (sound?.isEnabled ?? false) && state.liveOn;
+    return Column(
+      key: const Key('live-sheet'),
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text('LIVE', style: Theme.of(context).textTheme.titleMedium),
+        const Text(
+          'LIVE keeps a short moment of motion and sound around each photo.',
+        ),
+        SwitchListTile(
+          key: const Key('live-switch'),
+          contentPadding: EdgeInsets.zero,
+          title: const Text('LIVE'),
+          value: state.liveOn,
+          onChanged: (on) => controller.setLive(enabled: on),
+        ),
+        SwitchListTile(
+          key: const Key('live-sound-switch'),
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Sound'),
+          subtitle: Text(
+            !(sound?.isEnabled ?? false)
+                ? (sound?.reason ?? 'LIVE motion is silent on this camera.')
+                : state.liveOn
+                ? (state.liveSoundOn
+                      ? 'Recorded with the motion.'
+                      : 'Muted: the next photos have silent motion.')
+                : 'Turn LIVE on to record sound with the motion.',
+            key: const Key('live-sound-reason'),
+          ),
+          value: state.liveSoundOn,
+          onChanged: soundEnabled
+              ? (on) => controller.setLiveMuted(muted: !on)
+              : null,
+        ),
+        if (sound?.reason == liveMicrophoneOffReason)
+          TextButton.icon(
+            key: const Key('live-sound-settings'),
+            onPressed: controller.openSystemSettings,
+            icon: const Icon(Icons.settings_outlined),
+            label: const Text('Open Settings'),
+          ),
+      ],
     );
   }
 }

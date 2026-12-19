@@ -50,7 +50,7 @@ Choosing an Experience is a single tap from the camera screen (a mode strip or a
 ## LIVE (Motion Memory)
 
 - The toggle sits in the top bar, with a clear on state and a subtle animated ring while buffering.
-- The microphone indicator is explained on first use. A mute toggle is available inside the LIVE long-press menu (MOT-003).
+- The microphone indicator is explained on first use. A mute toggle is available inside the LIVE long-press menu (MOT-003). Muting applies to the next captures and is kept until the user turns sound back on; the LIVE button then reads "LIVE on, sound off". Without a microphone or its permission, the toggle is off and disabled, its reason is shown, and the menu links to the system settings when the permission is the cause.
 - On capture, the thumbnail shows a LIVE badge. In the library, press and hold plays it (MOT-004).
 - LIVE turns off automatically, with a notice, when thermal state is serious or battery saver is on (NFR-012).
 

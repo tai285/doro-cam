@@ -339,6 +339,16 @@ void main() {
       expect(r(const CaptureIntent(live: true, muteAudio: true), fullCamera.copyWith(live: const LiveCaps(supported: true))).adjustments, isEmpty);
     });
 
+    test('[MOT-003] without microphone permission LIVE motion is silent and names the permission', () {
+      final denied = resolve(const CaptureIntent(live: true), fullCamera, microphoneGranted: false);
+      expect(denied.settings.live, isTrue);
+      expect(denied.settings.muteAudio, isTrue);
+      expect(denied.adjustmentFor(IntentField.muteAudio)!.message, contains('Microphone access is off'));
+      // Muting by choice needs no explanation, and a photo without LIVE is not affected.
+      expect(resolve(const CaptureIntent(live: true, muteAudio: true), fullCamera, microphoneGranted: false).adjustments, isEmpty);
+      expect(resolve(CaptureIntent.empty, fullCamera, microphoneGranted: false).adjustmentFor(IntentField.muteAudio), isNull);
+    });
+
     test('the profile id is passed through', () {
       expect(r(const CaptureIntent(profileId: 'warm-film')).settings.profileId, 'warm-film');
     });
