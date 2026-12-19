@@ -537,6 +537,68 @@ void main() {
       },
     );
 
+    test('[MOT-003] muting LIVE sound leaves it out of the next captures and un-muting brings it back', () async {
+      await start();
+      await controller().open();
+      await controller().setLive(enabled: true);
+      expect(state().liveSoundOn, isTrue);
+      controller().setLiveMuted(muted: true);
+      expect(state().liveSoundOn, isFalse);
+      expect(state().liveOn, isTrue);
+      var view = await controller().capture();
+      expect(env.camera.captures.last.muteAudio, isTrue);
+      expect(view!.memory.kind, MemoryKinds.motion);
+      // Mute is per capture: the session keeps the microphone, so un-muting works without reopening.
+      expect(env.camera.opened.single.audio, isTrue);
+      controller().setLiveMuted(muted: false);
+      view = await controller().capture();
+      expect(env.camera.captures.last.muteAudio, isFalse);
+      expect(env.camera.opened, hasLength(1));
+      // Resetting the other overrides keeps the sound choice, like LIVE itself.
+      controller().setLiveMuted(muted: true);
+      controller().resetOverrides();
+      expect(state().settings!.muteAudio, isTrue);
+      await stop();
+    });
+
+    test(
+      '[MOT-003] without microphone permission LIVE is silent and says so',
+      () async {
+        await start(
+          camera: FileWritingCamera(
+            permissions: const cam.CameraPermissions(
+              camera: cam.PermissionStatus.granted,
+              microphone: cam.PermissionStatus.denied,
+            ),
+          ),
+        );
+        await controller().open();
+        await controller().setLive(enabled: true);
+        expect(state().liveOn, isTrue);
+        expect(state().liveSoundOn, isFalse);
+        expect(
+          state().result!.adjustmentFor(dom.IntentField.muteAudio)!.message,
+          contains('Microphone access is off'),
+        );
+        await controller().capture();
+        expect(env.camera.captures.single.muteAudio, isTrue);
+        await stop();
+      },
+    );
+
+    test(
+      '[MOT-003] a photo without LIVE never asks for a muted clip',
+      () async {
+        await start();
+        await controller().open();
+        controller().setLiveMuted(muted: true);
+        await controller().capture();
+        expect(env.camera.captures.single.live, isFalse);
+        expect(env.camera.captures.single.muteAudio, isFalse);
+        await stop();
+      },
+    );
+
     test('[PRIV-001] location is left out by default and added only when the setting is on', () async {
       await start();
       await controller().open();

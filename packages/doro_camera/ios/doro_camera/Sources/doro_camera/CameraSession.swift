@@ -598,7 +598,9 @@ final class CameraSession: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
         let maxPre = Double(setup.capabilities.live.maxPreBufferMs) / 1000
         let pre = min(max(Double(request.preRollMs) / 1000, 0), maxPre)
         let post = min(max(Double(request.postRollMs) / 1000, 0), 3)
-        let audioWanted = await onQueueQuiet2 { self.audioActive }
+        // A muted capture (MOT-003) leaves the sound out of this clip only; the microphone keeps running.
+        let sessionAudio = await onQueueQuiet2 { self.audioActive }
+        let audioWanted = sessionAudio && !request.muteAudio
         let oldest = await onQueueQuiet2 { self.videoRing.oldestTime }
         let window = MotionClipPlanner.plan(shutterTime: shutterTime, oldestBufferedTime: oldest, preRollSeconds: pre, postRollSeconds: post, audio: audioWanted)
 

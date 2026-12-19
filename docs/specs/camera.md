@@ -18,7 +18,7 @@ Final signatures are defined in the Pigeon file `packages/doro_camera/pigeons/ca
 | `session.apply(settings)` | `ResolvedCaptureSettings` | `AppliedSettingsEvent` stream | Native applies; reports what the hardware accepted |
 | `session.focusAt(point)` / `session.lockFocus()` / `session.lockExposure()` | normalized point | — | CAM-020, CAM-022, CAM-014 |
 | `session.setPreviewProfile(lut, effects)` | LUT bytes + effect params | — | Depends on S2 outcome |
-| `session.capture(request)` | `CaptureRequest{memoryId, assetIds, outputDir, render, live, location?}` | `CaptureResult` | See [camera.md](../architecture/camera.md) capture pipeline |
+| `session.capture(request)` | `CaptureRequest{memoryId, assetIds, outputDir, render, live, muteAudio, location?}` | `CaptureResult` | See [camera.md](../architecture/camera.md) capture pipeline. `muteAudio` leaves the sound out of this capture's motion clip only; the session keeps recording audio while LIVE is on, so the next capture can include it again (MOT-003) |
 | `session.events` | — | stream of `SessionEvent` | state, errors, thermal, orientation, applied settings |
 | `session.close()` | — | — | Idempotent |
 

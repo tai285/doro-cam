@@ -116,6 +116,17 @@ void main() {
     expect(controlAvailability(silent)[Control.liveAudio]!.reason, contains('microphone'));
   });
 
+  test('[MOT-003] LIVE sound is unavailable without microphone permission, with a reason naming Settings', () {
+    expect(controlAvailability(fullCamera)[Control.liveAudio]!.isEnabled, isTrue);
+    final denied = controlAvailability(fullCamera, microphoneGranted: false)[Control.liveAudio]!;
+    expect(denied.state, ControlState.unavailable);
+    expect(denied.reason, liveMicrophoneOffReason);
+    expect(denied.reason, contains('Settings'));
+    // Missing hardware still wins over the permission, so the reason is accurate.
+    expect(controlAvailability(basicCamera, microphoneGranted: false)[Control.liveAudio]!.reason, contains('Motion capture'));
+    expect(unavailableControls(fullCamera, microphoneGranted: false)[Control.liveAudio], liveMicrophoneOffReason);
+  });
+
   test('[CAM-005] property: a control the camera hides never reaches the settings the resolver produces', () {
     const everything = CaptureIntent(
       iso: 800,

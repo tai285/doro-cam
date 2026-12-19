@@ -209,7 +209,9 @@ class _ControlPanelState extends ConsumerState<ControlPanel> {
                       ),
                     if (state.user != CaptureIntent.empty &&
                         (state.user.specifiedFields.any(
-                          (f) => f != IntentField.live,
+                          (f) =>
+                              f != IntentField.live &&
+                              f != IntentField.muteAudio,
                         )))
                       Padding(
                         padding: const EdgeInsets.only(left: 8),
@@ -882,7 +884,10 @@ class UnavailableSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(cameraControllerProvider);
-    final reasons = unavailableControls(state.caps);
+    final reasons = unavailableControls(
+      state.caps,
+      microphoneGranted: state.microphoneGranted,
+    );
     return Column(
       key: const Key('unavailable-sheet'),
       crossAxisAlignment: CrossAxisAlignment.start,

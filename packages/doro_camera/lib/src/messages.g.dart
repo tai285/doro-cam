@@ -1599,6 +1599,7 @@ class CaptureRequestMessage {
     required this.displayName,
     this.motionName,
     required this.live,
+    required this.muteAudio,
     required this.preRollMs,
     required this.postRollMs,
     required this.jpegQuality,
@@ -1626,6 +1627,9 @@ class CaptureRequestMessage {
   /// Include the pre/post-roll clip. Ignored (with `liveIncluded=false` in the result) when LIVE is off.
   bool live;
 
+  /// Leave the sound out of this capture's motion clip, even when the session records audio (MOT-003).
+  bool muteAudio;
+
   /// Motion window before and after the shutter. Native may deliver more pre-roll (it must start on a
   /// key frame) but never less than the buffer holds.
   int preRollMs;
@@ -1652,6 +1656,7 @@ class CaptureRequestMessage {
       displayName,
       motionName,
       live,
+      muteAudio,
       preRollMs,
       postRollMs,
       jpegQuality,
@@ -1675,12 +1680,13 @@ class CaptureRequestMessage {
       displayName: result[5]! as String,
       motionName: result[6] as String?,
       live: result[7]! as bool,
-      preRollMs: result[8]! as int,
-      postRollMs: result[9]! as int,
-      jpegQuality: result[10]! as int,
-      render: result[11] as RenderSpecMessage?,
-      location: result[12] as LocationMessage?,
-      timestampEpochMs: result[13] as int?,
+      muteAudio: result[8]! as bool,
+      preRollMs: result[9]! as int,
+      postRollMs: result[10]! as int,
+      jpegQuality: result[11]! as int,
+      render: result[12] as RenderSpecMessage?,
+      location: result[13] as LocationMessage?,
+      timestampEpochMs: result[14] as int?,
     );
   }
 
@@ -1693,7 +1699,7 @@ class CaptureRequestMessage {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(memoryId, other.memoryId) && _deepEquals(outputDir, other.outputDir) && _deepEquals(originalName, other.originalName) && _deepEquals(renderedName, other.renderedName) && _deepEquals(thumbnailName, other.thumbnailName) && _deepEquals(displayName, other.displayName) && _deepEquals(motionName, other.motionName) && _deepEquals(live, other.live) && _deepEquals(preRollMs, other.preRollMs) && _deepEquals(postRollMs, other.postRollMs) && _deepEquals(jpegQuality, other.jpegQuality) && _deepEquals(render, other.render) && _deepEquals(location, other.location) && _deepEquals(timestampEpochMs, other.timestampEpochMs);
+    return _deepEquals(memoryId, other.memoryId) && _deepEquals(outputDir, other.outputDir) && _deepEquals(originalName, other.originalName) && _deepEquals(renderedName, other.renderedName) && _deepEquals(thumbnailName, other.thumbnailName) && _deepEquals(displayName, other.displayName) && _deepEquals(motionName, other.motionName) && _deepEquals(live, other.live) && _deepEquals(muteAudio, other.muteAudio) && _deepEquals(preRollMs, other.preRollMs) && _deepEquals(postRollMs, other.postRollMs) && _deepEquals(jpegQuality, other.jpegQuality) && _deepEquals(render, other.render) && _deepEquals(location, other.location) && _deepEquals(timestampEpochMs, other.timestampEpochMs);
   }
 
   @override
@@ -1702,7 +1708,7 @@ class CaptureRequestMessage {
 
   @override
   String toString() {
-    return 'CaptureRequestMessage(memoryId: $memoryId, outputDir: $outputDir, originalName: $originalName, renderedName: $renderedName, thumbnailName: $thumbnailName, displayName: $displayName, motionName: $motionName, live: $live, preRollMs: $preRollMs, postRollMs: $postRollMs, jpegQuality: $jpegQuality, render: $render, location: $location, timestampEpochMs: $timestampEpochMs)';
+    return 'CaptureRequestMessage(memoryId: $memoryId, outputDir: $outputDir, originalName: $originalName, renderedName: $renderedName, thumbnailName: $thumbnailName, displayName: $displayName, motionName: $motionName, live: $live, muteAudio: $muteAudio, preRollMs: $preRollMs, postRollMs: $postRollMs, jpegQuality: $jpegQuality, render: $render, location: $location, timestampEpochMs: $timestampEpochMs)';
   }
 }
 

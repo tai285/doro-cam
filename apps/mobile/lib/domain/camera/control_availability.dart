@@ -67,7 +67,8 @@ const ControlAvailability _enabled = ControlAvailability(ControlState.enabled);
 ControlAvailability _no(String reason) => ControlAvailability(ControlState.unavailable, reason);
 
 /// The availability of every [Control] for [caps]. Total: covers every capability combination.
-Map<Control, ControlAvailability> controlAvailability(CameraCapabilities caps) {
+/// [microphoneGranted] false makes LIVE sound unavailable with a reason that names the permission (MOT-003).
+Map<Control, ControlAvailability> controlAvailability(CameraCapabilities caps, {bool microphoneGranted = true}) {
   return <Control, ControlAvailability>{
     Control.iso: caps.hasManualIso ? _enabled : _no('This camera doesn’t allow manual ISO.'),
     Control.shutter: caps.hasManualShutter ? _enabled : _no('This camera doesn’t allow manual shutter speed.'),
@@ -98,16 +99,23 @@ Map<Control, ControlAvailability> controlAvailability(CameraCapabilities caps) {
     Control.torch: caps.torch ? _enabled : _no('This camera has no torch.'),
     Control.photoFormat: caps.photoFormats.length > 1 ? _enabled : _no('Only one photo format is available.'),
     Control.live: caps.live.supported ? _enabled : _no('Motion capture isn’t available on this camera.'),
-    Control.liveAudio: caps.live.supported && caps.live.audio
-        ? _enabled
-        : _no(caps.live.supported ? 'No microphone is available, so motion is silent.' : 'Motion capture isn’t available on this camera.'),
+    Control.liveAudio: !caps.live.supported
+        ? _no('Motion capture isn’t available on this camera.')
+        : !caps.live.audio
+            ? _no('No microphone is available, so motion is silent.')
+            : !microphoneGranted
+                ? _no(liveMicrophoneOffReason)
+                : _enabled,
     Control.hdr: caps.hdr ? _enabled : _no('This camera doesn’t expose an HDR option.'),
   };
 }
 
+/// Why LIVE sound is unavailable when the microphone permission is missing (MOT-003, CAM-052).
+const String liveMicrophoneOffReason = 'Microphone access is off for Doro Cam, so LIVE motion is silent. You can turn it on in Settings.';
+
 /// Controls that are not available, with the explanation to show (e.g. in a "Why can’t I…" sheet).
-Map<Control, String> unavailableControls(CameraCapabilities caps) => <Control, String>{
-      for (final entry in controlAvailability(caps).entries)
+Map<Control, String> unavailableControls(CameraCapabilities caps, {bool microphoneGranted = true}) => <Control, String>{
+      for (final entry in controlAvailability(caps, microphoneGranted: microphoneGranted).entries)
         if (entry.value.state == ControlState.unavailable) entry.key: entry.value.reason!,
     };
 
