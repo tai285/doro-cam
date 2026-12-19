@@ -4,5 +4,6 @@ packages:
   - "packages/profiles"
   - "packages/api-contract"
   - "tools/*"
+  - "spikes"
 allowBuilds:
   esbuild: true
