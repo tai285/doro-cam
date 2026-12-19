@@ -31,7 +31,7 @@ The MVP proves this end-to-end flow on Android and iOS. It is verified automatic
 - **Trip album:** create a trip album, invite friends as contributors, everyone's captures upload at original quality, and members download originals (SHR-001–SHR-006).
 - **Understand:** open insights and see focal length, profile, and ISO distributions with plain-language summaries (ANL-001–ANL-005).
 - **Suggested preset:** a suggestion explains the pattern it found; the user accepts, edits, or dismisses it (PRE-001–PRE-003).
-- **Video:** record video with the same capability-aware controls; it is preserved and playable on the web (VID-001–VID-006).
+- **Video:** record video with the same capability-aware controls; it is preserved and playable on the web (VID-001–VID-007), including taking photos while recording.
 
 ## CAM — Camera capture
 
@@ -125,6 +125,7 @@ The MVP proves this end-to-end flow on Android and iOS. It is verified automatic
 | VID-004 | Stabilization mode selection where supported. | Post |
 | VID-005 | Originals preserved; a web-compatible rendition is generated. | Post |
 | VID-006 | Poster frame and thumbnails generated. | Post |
+| VID-007 | Take full-quality photos while a video is recording, each saved as its own Memory, where the device supports simultaneous capture (otherwise the shutter is hidden during recording, with an explanation). | Post |
 
 ## MEM — Memories
 
