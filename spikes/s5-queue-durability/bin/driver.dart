@@ -1,8 +1,10 @@
 /// Spike S5 driver. Runs the real data layer on a database file and is killed with SIGKILL by kill_loop.sh.
 ///
-///   dart run doro_spike_s5:driver loop  <root> <api> <email> <password>   capture + sync until killed
-///   dart run doro_spike_s5:driver drain <root> <api> <email> <password>   sync until every upload is done
-///   dart run doro_spike_s5:driver check <root> <api> <email> <password>   print the integrity report (JSON)
+/// ```
+/// driver loop  <root> <api> <email> <password>   capture + sync until killed
+/// driver drain <root> <api> <email> <password>   sync until every upload is done
+/// driver check <root> <api> <email> <password>   print the integrity report (JSON)
+/// ```
 library;
 
 import 'dart:async';
