@@ -3,7 +3,8 @@
 Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual control and distinct Experiences on one engine (ADR-0003), on Android and iOS, verified on the emulator and simulator (ADR-0013). The resolver comes first because every control depends on it.
 
 ### EXP-T-001 CaptureIntent and resolver
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `domain/camera/capture_intent.dart`, `domain/camera/intent_resolver.dart` and `domain/experience/layers.dart`, with 51 table-driven tests in `test/domain/intent_resolver_test.dart`. Remaining: property-based tests (random intents × random capabilities); the 100% branch gate (the coverage gate is per package and gates Dart lines only).
 - **Platform:** dart
 - **Depends:** CAM-T-001
 - **Requirements:** EXP-008, CAM-005
@@ -15,7 +16,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** specs/camera.md if the rules are clarified.
 
 ### EXP-T-002 Experience definitions
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `domain/experience/experience.dart` defines Mirrorless, DSLR, Film and Instant with themes, workflow flags and constraint rejection; `test/domain/experience_test.dart`. Remaining: check each Experience against the synthetic, limited and full fixtures; waits on EXP-T-001.
 - **Platform:** dart
 - **Depends:** EXP-T-001
 - **Requirements:** EXP-001, EXP-002, EXP-003, EXP-011
@@ -27,7 +29,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** none.
 
 ### EXP-T-003 Assisted scenarios
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `domain/experience/scenario.dart` with all ten scenarios and their explanations, resolved in the resolver tests. Remaining: explanation formatting tests in two locales (the app has no localization yet).
 - **Platform:** dart
 - **Depends:** EXP-T-001
 - **Requirements:** EXP-004
@@ -39,7 +42,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** none.
 
 ### CAM-T-020 Android: apply exposure (ISO, shutter, EV, AE lock)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `SettingsMapper.kt`, `RequestApplier.kt` and `AppliedExtractor.mismatches`, with Dart `AppliedMismatchMonitor` (`domain/camera/control_availability.dart`); JUnit tests and instrumented ISO/shutter, EV, AE-lock and ignored-request tests. Remaining: re-run the instrumented sweep on the emulator; capability-matrix entries.
 - **Platform:** android
 - **Depends:** CAM-T-005, EXP-T-001
 - **Requirements:** CAM-010, CAM-011, CAM-012, CAM-014, CAM-050
@@ -51,7 +55,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-021 Android: focus (tap, continuous, manual, lock)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: tap, continuous, manual and lock focus in `Camera2Session.kt`; instrumented `manualFocusMovesTheLensWhenSupported` and `tapToFocusRunsWithoutErrorsWhenSupported`; coordinate transforms in `Geometry.kt` (`ImageMathGeometryTest`). Remaining: re-run on the emulator; capability-matrix entries.
 - **Platform:** android
 - **Depends:** CAM-T-020
 - **Requirements:** CAM-020, CAM-021, CAM-022
@@ -63,7 +68,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-022 Android: white balance presets and Kelvin
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: AWB presets and Kelvin to gains (`KelvinGains`, `CapabilityProbe.kelvinSupported`), with JUnit tests and the instrumented `whiteBalancePresetsAndKelvinAreAppliedWhenSupported`. Remaining: re-run on the emulator; capability-matrix entries.
 - **Platform:** android
 - **Depends:** CAM-T-020
 - **Requirements:** CAM-030, CAM-031
@@ -75,7 +81,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-023 Android: lens selection and zoom
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: physical lenses are listed as separate cameras and zoom is applied within the reported range (instrumented `zoomIsAppliedWithinTheReportedRange`, synthetic `theTelephotoLensIsASeparateCamera`). Remaining: the digital-zoom flag check on a logical camera; capability-matrix entries.
 - **Platform:** android
 - **Depends:** CAM-T-020
 - **Requirements:** CAM-006, CAM-007, CAM-008
@@ -87,7 +94,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-024 Android: flash, timer, aspect ratio, format
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: flash, Dart countdown timer with an injectable delay, aspect ratio as a rendition crop, format choice; instrumented aspect-crop tests and Dart widget tests. Remaining: instrumented flash-mode and output-format assertions.
 - **Platform:** android
 - **Depends:** CAM-T-020
 - **Requirements:** CAM-040, CAM-041, CAM-044, CAM-046
@@ -99,7 +107,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** none.
 
 ### CAM-T-030 iOS: apply exposure (ISO, shutter, EV, AE lock)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: custom exposure, EV and AE lock in `DeviceAdapter.swift` with the clamp logic in `DoroCameraCore/Settings.swift`; `SettingsTests` pass under `swift test` (run 43584089870). Remaining: a Simulator run asserting applied values.
 - **Platform:** ios
 - **Depends:** CAM-T-015, EXP-T-001
 - **Requirements:** CAM-010, CAM-011, CAM-012, CAM-014, CAM-050
@@ -111,7 +120,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-031 iOS: focus and white balance
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: locked lens position and temperature/tint to gains (`deviceWhiteBalanceGains(for:)`) in `DeviceAdapter.swift`, with the clamp logic in `Settings.swift`, with XCTests. Remaining: a Simulator run; reference-value checks of the gains conversion.
 - **Platform:** ios
 - **Depends:** CAM-T-030
 - **Requirements:** CAM-020, CAM-021, CAM-022, CAM-030, CAM-031
@@ -123,7 +133,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-032 iOS: lens selection, zoom, flash, timer, aspect, format
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: lens switching, zoom, flash, aspect and format in the Swift glue and core, with XCTests. Remaining: triple-camera fake-device tests and a Simulator run.
 - **Platform:** ios
 - **Depends:** CAM-T-030
 - **Requirements:** CAM-006, CAM-007, CAM-008, CAM-040, CAM-041, CAM-044, CAM-046
@@ -135,7 +146,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** capability-matrix.md.
 
 ### EXP-T-004 Manual controls UI from capabilities
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `features/camera/presentation/camera_panels.dart` shows only supported controls, the not-available explanations and the grid; widget tests across capability permutations in `camera_screen_test.dart`. Remaining: semantics tests for every dial and a locale formatting test.
 - **Platform:** dart
 - **Depends:** EXP-T-001, CAM-T-007
 - **Requirements:** EXP-005, CAM-005, CAM-042
@@ -147,7 +159,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** none.
 
 ### EXP-T-005 Local presets
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: the drift `presets` table (in schema version 1, not a v2 migration as scoped), `data/preset_repository.dart`, `features/presets/`, and save/apply from the camera screen; tests in `settings_presets_test.dart` and `camera_screen_test.dart`. Server sync is also built (out of this task's scope; P11). Remaining: the restart re-apply test; update the sync.md local schema.
 - **Platform:** dart
 - **Depends:** EXP-T-001, MEM-T-001
 - **Requirements:** EXP-006, EXP-007
@@ -159,7 +172,8 @@ Roadmap: [P2](../product/roadmap.md). Goal: honest, capability-driven manual con
 - **Doc updates:** sync.md (local schema).
 
 ### EXP-T-006 Experience picker and skins
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: the Experience switcher, per-Experience themes and the skippable Instant develop animation that respects reduced motion (`camera_overlays.dart`). Remaining: golden tests per Experience; a restore-last-Experience test.
 - **Platform:** dart
 - **Depends:** EXP-T-002, EXP-T-004
 - **Requirements:** EXP-001, EXP-002, EXP-010, EXP-011
