@@ -5,6 +5,8 @@ export interface LoadResult {
   /** Latency of every successful request, in ms. */
   latenciesMs: number[];
   errors: number;
+  /** Failed requests by cause, such as `status 503` or `TimeoutError`, so a failing run can be explained. */
+  errorKinds: Record<string, number>;
   durationMs: number;
 }
 
@@ -25,6 +27,11 @@ export async function runLoad(options: LoadOptions): Promise<LoadResult> {
   const doFetch = options.fetchImpl ?? fetch;
   const latenciesMs: number[] = [];
   let errors = 0;
+  const errorKinds: Record<string, number> = {};
+  const fail = (kind: string) => {
+    errors++;
+    errorKinds[kind] = (errorKinds[kind] ?? 0) + 1;
+  };
   const start = now();
   const deadline = start + options.durationMs;
   const worker = async () => {
@@ -34,14 +41,15 @@ export async function runLoad(options: LoadOptions): Promise<LoadResult> {
         const response = await doFetch(options.url, { signal: AbortSignal.timeout(options.timeoutMs ?? 5000) });
         await response.arrayBuffer();
         if (response.ok) latenciesMs.push(now() - t0);
-        else errors++;
-      } catch {
-        errors++;
+        else fail(`status ${response.status}`);
+      } catch (error) {
+        const cause = error instanceof Error && error.cause instanceof Error ? `: ${error.cause.message}` : '';
+        fail(error instanceof Error ? `${error.name}${cause}` : 'unknown');
       }
     }
   };
   await Promise.all(Array.from({ length: options.concurrency }, worker));
-  return { latenciesMs, errors, durationMs: now() - start };
+  return { latenciesMs, errors, errorKinds, durationMs: now() - start };
 }
 
 export interface LatencyStats {

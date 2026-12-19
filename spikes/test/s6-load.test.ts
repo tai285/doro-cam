@@ -26,6 +26,7 @@ describe('runLoad', () => {
       const result = await runLoad({ url: `http://127.0.0.1:${port}/`, concurrency: 4, durationMs: 300 });
       assert.ok(result.latenciesMs.length > 20, `${result.latenciesMs.length} requests`);
       assert.ok(result.errors > 0, 'every tenth response is a 503');
+      assert.deepEqual(result.errorKinds, { 'status 503': result.errors });
       assert.equal(peak, 4);
       assert.ok(result.latenciesMs.every((l) => l >= 4));
     } finally {
@@ -38,6 +39,7 @@ describe('runLoad', () => {
     const result = await runLoad({ url: 'http://x', concurrency: 2, durationMs: 10, now: () => (t += 1), fetchImpl: (() => Promise.reject(new Error('down'))) as typeof fetch });
     assert.equal(result.latenciesMs.length, 0);
     assert.ok(result.errors > 0);
+    assert.deepEqual(result.errorKinds, { Error: result.errors });
     assert.throws(() => latencyStats(result), /no successful requests/);
   });
 });
@@ -46,7 +48,7 @@ describe('analysis', () => {
   const stats = (p95Ms: number, errors = 0): LatencyStats => ({ requests: 100, errors, rps: 50, p50Ms: 1, p95Ms, p99Ms: p95Ms });
 
   test('latencyStats uses nearest-rank percentiles and requests per second', () => {
-    const s = latencyStats({ latenciesMs: Array.from({ length: 100 }, (_, i) => i + 1), errors: 3, durationMs: 2000 });
+    const s = latencyStats({ latenciesMs: Array.from({ length: 100 }, (_, i) => i + 1), errors: 3, errorKinds: { 'status 503': 3 }, durationMs: 2000 });
     assert.equal(s.p50Ms, 51);
     assert.equal(s.p95Ms, 96);
     assert.equal(s.p99Ms, 100);
