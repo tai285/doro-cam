@@ -29,6 +29,7 @@ object RequestApplier {
         }
         builder.set(CaptureRequest.CONTROL_AF_MODE, params.afMode)
         params.focusDistance?.let { builder.set(CaptureRequest.LENS_FOCUS_DISTANCE, it) }
+        params.aperture?.let { builder.set(CaptureRequest.LENS_APERTURE, it) }
         builder.set(CaptureRequest.CONTROL_AWB_MODE, params.awbMode)
         if (data.awbLockAvailable) builder.set(CaptureRequest.CONTROL_AWB_LOCK, params.awbLock)
         params.colorGains?.let { gains ->

@@ -210,4 +210,17 @@ internal class SettingsMapperTest {
         assertTrue(blue.third >= blue.first)
         assertEquals(1.0, KelvinGains.lightRgb(1000).third, 1e-9) // t <= 19: clamped to the minimum
     }
+
+    // [CAM-013]
+    @Test
+    fun `an aperture is set only on a lens that reports several, snapped to the nearest reported one`() {
+        val variable = full.copy(apertures = listOf(1.5f, 2.4f))
+        assertEquals(2.4f, map(Fixtures.settings(aperture = 2.4), variable).aperture)
+        assertEquals(1.5f, map(Fixtures.settings(aperture = 1.7), variable).aperture)
+        assertNull(map(Fixtures.settings(), variable).aperture)
+        // A single fixed aperture is display-only: nothing is ever sent to the lens.
+        assertNull(map(Fixtures.settings(aperture = 1.8), full).aperture)
+        assertNull(SettingsMapper.apertureFor(Double.NaN, listOf(1.5f, 2.4f)))
+        assertNull(SettingsMapper.apertureFor(2.0, emptyList()))
+    }
 }

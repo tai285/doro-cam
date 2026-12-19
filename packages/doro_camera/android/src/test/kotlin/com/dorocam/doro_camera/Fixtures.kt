@@ -92,9 +92,10 @@ object Fixtures {
         flash: FlashModeMessage = FlashModeMessage.OFF,
         torch: Boolean = false,
         stabilization: StabilizationModeMessage? = null,
+        aperture: Double? = null,
     ) = ResolvedCaptureSettingsMessage(
         aeLock = aeLock, focusMode = focus, afLock = afLock, zoomRatio = zoom, flash = flash, torch = torch,
         iso = iso, exposureTimeNs = exposureNs, exposureBiasEv = bias, focusDistanceDiopters = focusDistance,
-        whiteBalancePreset = wb, kelvin = kelvin, stabilization = stabilization,
+        whiteBalancePreset = wb, kelvin = kelvin, stabilization = stabilization, aperture = aperture,
     )
 }

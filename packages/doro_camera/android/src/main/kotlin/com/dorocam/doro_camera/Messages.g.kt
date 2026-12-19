@@ -1227,7 +1227,9 @@ data class ResolvedCaptureSettingsMessage (
   val zoomRatio: Double,
   val flash: FlashModeMessage,
   val torch: Boolean,
-  val stabilization: StabilizationModeMessage? = null
+  val stabilization: StabilizationModeMessage? = null,
+  /** f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is. */
+  val aperture: Double? = null
 )
  {
   companion object {
@@ -1245,7 +1247,8 @@ data class ResolvedCaptureSettingsMessage (
       val flash = pigeonVar_list[10] as FlashModeMessage
       val torch = pigeonVar_list[11] as Boolean
       val stabilization = pigeonVar_list[12] as StabilizationModeMessage?
-      return ResolvedCaptureSettingsMessage(iso, exposureTimeNs, exposureBiasEv, aeLock, focusMode, focusDistanceDiopters, afLock, whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization)
+      val aperture = pigeonVar_list[13] as Double?
+      return ResolvedCaptureSettingsMessage(iso, exposureTimeNs, exposureBiasEv, aeLock, focusMode, focusDistanceDiopters, afLock, whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization, aperture)
     }
   }
   fun toList(): List<Any?> {
@@ -1263,6 +1266,7 @@ data class ResolvedCaptureSettingsMessage (
       flash,
       torch,
       stabilization,
+      aperture,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -1273,7 +1277,7 @@ data class ResolvedCaptureSettingsMessage (
       return true
     }
     val other = other as ResolvedCaptureSettingsMessage
-    return MessagesPigeonUtils.deepEquals(this.iso, other.iso) && MessagesPigeonUtils.deepEquals(this.exposureTimeNs, other.exposureTimeNs) && MessagesPigeonUtils.deepEquals(this.exposureBiasEv, other.exposureBiasEv) && MessagesPigeonUtils.deepEquals(this.aeLock, other.aeLock) && MessagesPigeonUtils.deepEquals(this.focusMode, other.focusMode) && MessagesPigeonUtils.deepEquals(this.focusDistanceDiopters, other.focusDistanceDiopters) && MessagesPigeonUtils.deepEquals(this.afLock, other.afLock) && MessagesPigeonUtils.deepEquals(this.whiteBalancePreset, other.whiteBalancePreset) && MessagesPigeonUtils.deepEquals(this.kelvin, other.kelvin) && MessagesPigeonUtils.deepEquals(this.zoomRatio, other.zoomRatio) && MessagesPigeonUtils.deepEquals(this.flash, other.flash) && MessagesPigeonUtils.deepEquals(this.torch, other.torch) && MessagesPigeonUtils.deepEquals(this.stabilization, other.stabilization)
+    return MessagesPigeonUtils.deepEquals(this.iso, other.iso) && MessagesPigeonUtils.deepEquals(this.exposureTimeNs, other.exposureTimeNs) && MessagesPigeonUtils.deepEquals(this.exposureBiasEv, other.exposureBiasEv) && MessagesPigeonUtils.deepEquals(this.aeLock, other.aeLock) && MessagesPigeonUtils.deepEquals(this.focusMode, other.focusMode) && MessagesPigeonUtils.deepEquals(this.focusDistanceDiopters, other.focusDistanceDiopters) && MessagesPigeonUtils.deepEquals(this.afLock, other.afLock) && MessagesPigeonUtils.deepEquals(this.whiteBalancePreset, other.whiteBalancePreset) && MessagesPigeonUtils.deepEquals(this.kelvin, other.kelvin) && MessagesPigeonUtils.deepEquals(this.zoomRatio, other.zoomRatio) && MessagesPigeonUtils.deepEquals(this.flash, other.flash) && MessagesPigeonUtils.deepEquals(this.torch, other.torch) && MessagesPigeonUtils.deepEquals(this.stabilization, other.stabilization) && MessagesPigeonUtils.deepEquals(this.aperture, other.aperture)
   }
 
   override fun hashCode(): Int {
@@ -1291,10 +1295,11 @@ data class ResolvedCaptureSettingsMessage (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.flash)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.torch)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.stabilization)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.aperture)
     return result
   }
   override fun toString(): String {
-    return "ResolvedCaptureSettingsMessage(iso=$iso, exposureTimeNs=$exposureTimeNs, exposureBiasEv=$exposureBiasEv, aeLock=$aeLock, focusMode=$focusMode, focusDistanceDiopters=$focusDistanceDiopters, afLock=$afLock, whiteBalancePreset=$whiteBalancePreset, kelvin=$kelvin, zoomRatio=$zoomRatio, flash=$flash, torch=$torch, stabilization=$stabilization)"
+    return "ResolvedCaptureSettingsMessage(iso=$iso, exposureTimeNs=$exposureTimeNs, exposureBiasEv=$exposureBiasEv, aeLock=$aeLock, focusMode=$focusMode, focusDistanceDiopters=$focusDistanceDiopters, afLock=$afLock, whiteBalancePreset=$whiteBalancePreset, kelvin=$kelvin, zoomRatio=$zoomRatio, flash=$flash, torch=$torch, stabilization=$stabilization, aperture=$aperture)"
   }
 }
 

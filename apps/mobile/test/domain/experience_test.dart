@@ -296,7 +296,7 @@ void main() {
     });
 
     test('without clears exactly the named fields', () {
-      const full = CaptureIntent(iso: 1, exposureTimeNs: 2, exposureBiasEv: 3, exposureLock: true, focus: FocusRequest.auto, manualFocusDiopters: 1, focusLock: true, whiteBalance: WbRequest.kelvin(5000), zoom: 2, flash: FlashMode.on, torch: true, timerSeconds: 3, grid: true, aspect: '1:1', photoFormat: PhotoFormat.jpeg, lens: LensKind.tele, live: true, muteAudio: true, profileId: 'natural');
+      const full = CaptureIntent(iso: 1, exposureTimeNs: 2, exposureBiasEv: 3, exposureLock: true, focus: FocusRequest.auto, manualFocusDiopters: 1, focusLock: true, whiteBalance: WbRequest.kelvin(5000), zoom: 2, flash: FlashMode.on, torch: true, timerSeconds: 3, grid: true, aspect: '1:1', photoFormat: PhotoFormat.jpeg, lens: LensKind.tele, live: true, muteAudio: true, profileId: 'natural', aperture: 2.8);
       expect(full.specifiedFields, IntentField.values.toSet());
       for (final field in IntentField.values) {
         final cleared = full.without(<IntentField>{field});
@@ -307,7 +307,7 @@ void main() {
     });
 
     test('JSON round trip of every field', () {
-      const full = CaptureIntent(iso: 1, exposureTimeNs: 2, exposureBiasEv: 0.5, exposureLock: true, focus: FocusRequest.manual, manualFocusDiopters: 1.5, focusLock: false, whiteBalance: WbRequest.preset(WbPreset.shade), zoom: 2.5, flash: FlashMode.auto, torch: false, timerSeconds: 10, grid: true, aspect: '16:9', photoFormat: PhotoFormat.dng, lens: LensKind.ultraWide, live: true, muteAudio: false, profileId: 'natural');
+      const full = CaptureIntent(iso: 1, exposureTimeNs: 2, exposureBiasEv: 0.5, exposureLock: true, focus: FocusRequest.manual, manualFocusDiopters: 1.5, focusLock: false, whiteBalance: WbRequest.preset(WbPreset.shade), zoom: 2.5, flash: FlashMode.auto, torch: false, timerSeconds: 10, grid: true, aspect: '16:9', photoFormat: PhotoFormat.dng, lens: LensKind.ultraWide, live: true, muteAudio: false, profileId: 'natural', aperture: 1.5);
       final copy = CaptureIntent.fromJson(full.toJson());
       expect(copy, full);
       expect(copy.hashCode, full.hashCode);

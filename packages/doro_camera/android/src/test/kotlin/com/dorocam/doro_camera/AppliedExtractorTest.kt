@@ -155,4 +155,17 @@ internal class AppliedExtractorTest {
         assertNull(AppliedExtractor.extract(null, ResultData(), full).flashFired)
         assertEquals(emptyList(), AppliedExtractor.mismatches(null, ResultData(), full))
     }
+
+    // [CAM-013] [CAM-050]
+    @Test
+    fun `an aperture the lens did not move to is a mismatch`() {
+        val variable = full.copy(apertures = listOf(1.5f, 2.4f))
+        val p = SettingsMapper.map(Fixtures.settings(aperture = 2.4), variable)
+        assertEquals(emptyList(), AppliedExtractor.mismatches(p, honoured(p).copy(aperture = 2.4f), variable))
+        assertEquals(listOf("aperture"), AppliedExtractor.mismatches(p, honoured(p).copy(aperture = 1.5f), variable))
+        assertEquals(listOf("aperture"), AppliedExtractor.mismatches(p, honoured(p).copy(aperture = null), variable))
+        // Without a requested aperture the reported one is never compared.
+        val auto = SettingsMapper.map(Fixtures.settings(), variable)
+        assertEquals(emptyList(), AppliedExtractor.mismatches(auto, honoured(auto).copy(aperture = 1.5f), variable))
+    }
 }

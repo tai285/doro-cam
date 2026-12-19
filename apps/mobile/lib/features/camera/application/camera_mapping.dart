@@ -98,6 +98,7 @@ cam.ResolvedCaptureSettings toPluginSettings(dom.ResolvedCaptureSettings s) {
     zoomRatio: s.zoom,
     flash: cam.FlashMode.values.byName(s.flash.name),
     torch: s.torch,
+    aperture: s.aperture,
   );
 }
 
