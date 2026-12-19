@@ -6,7 +6,7 @@
  * limited to 2 CPUs and 2 GiB. Writes <workdir>/s6-report.json.
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { degradation, latencyStats, parseDockerMemMiB, parseVmRssMiB, runLoad, type LatencyStats } from './load.ts';
@@ -28,15 +28,18 @@ const transcodeArgs = (input: string, output: string, progress: string) => [
 
 function generateSource(): void {
   if (existsSync(source)) return;
+  // Write to a temporary name and rename, so an interrupted run never leaves a truncated source behind.
+  const partial = `${source}.partial.mp4`;
   console.log(`generating ${seconds}s of 4K HEVC (noisy test pattern) at ${source} ...`);
   const r = spawnSync('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y',
     '-f', 'lavfi', '-i', `testsrc2=s=3840x2160:r=30:d=${seconds},noise=alls=12:allf=t`,
     '-f', 'lavfi', '-i', `sine=f=440:sample_rate=48000:d=${seconds}`,
     '-c:v', 'libx265', '-preset', 'ultrafast', '-b:v', '240M', '-maxrate', '240M', '-bufsize', '480M', '-tag:v', 'hvc1',
-    '-c:a', 'aac', '-shortest', source,
+    '-c:a', 'aac', '-shortest', partial,
   ], { stdio: 'inherit' });
   if (r.status !== 0) throw new Error('could not generate the source');
+  renameSync(partial, source);
 }
 
 function framesDone(progressFile: string): number {
@@ -130,10 +133,12 @@ async function main() {
       await sleep(1500);
     }
     const stats = latencyStats(result);
+    if (child && framesAfter <= framesBefore) throw new Error(`${v.name}: the transcode made no progress, so this run measures nothing`);
     if (!baseline) baseline = stats;
     const entry = {
       variant: v.name,
       stats,
+      errorKinds: result.errorKinds,
       vsBaseline: child ? degradation(baseline, stats) : null,
       transcodeFps: child ? ((framesAfter - framesBefore) / loadMs) * 1000 : null,
       peakMemoryMiB: memory.length ? Math.max(...memory) : null,
