@@ -3,7 +3,8 @@
 Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memory → local library, on **Android and iOS**. Everything is verified automatically on the Android Emulator (`doro_api35`) and the iOS Simulator on cloud macOS, with the synthetic camera source (ADR-0013). iOS tasks closely follow their Android counterparts; batch iOS changes to save macOS CI minutes.
 
 ### CAM-T-001 Dart camera domain types
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `packages/doro_camera/lib/src/types.dart` holds every descriptor, capability, request, result and event type, with no `dynamic`; covered by `test/mapping_test.dart` and `test/session_test.dart`. Remaining: value equality exists on only some types (16 `operator ==`, 3 `toString`), there are no property tests for range invariants, and the field-by-field check against specs/camera.md has not been done.
 - **Platform:** dart
 - **Depends:** FND-T-005
 - **Requirements:** CAM-004
@@ -15,7 +16,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** specs/camera.md if any field is renamed.
 
 ### CAM-T-002 Pigeon camera API definition
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `pigeons/camera_api.dart`, the committed generated Dart, Kotlin and Swift, and `lib/src/mapping.dart` with mapping tests. The generated code compiles on Android and on iOS (cloud macOS run 43584089870). Remaining: confirm the round-trip tests cover every message and error code; it can only be `done` after CAM-T-001.
 - **Platform:** dart
 - **Depends:** CAM-T-001
 - **Requirements:** CAM-004
@@ -27,7 +29,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none expected.
 
 ### CAM-T-016 Synthetic camera source (debug/test builds)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: Kotlin `SyntheticBackend` in the debug source set, Swift `SyntheticSource`/`SyntheticCamera` behind `DOROCAM_SYNTHETIC_CAMERA`, the TEST CAMERA badge, and `scripts/check-synthetic-camera.sh`. Run 43584089870 lists the synthetic camera on the Simulator and confirms the iOS release build excludes it (FV-008). Remaining: no recorded run of the Android release-exclusion check; capability-matrix S entries not confirmed.
 - **Platform:** any
 - **Depends:** CAM-T-002
 - **Requirements:** CAM-004, NFR-016
@@ -42,7 +45,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** capability-matrix.md (S entries confirmed).
 
 ### CAM-T-003 Android: enumerate cameras and probe capabilities
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `CapabilityProbe.kt` behind `CharacteristicsReader`, JUnit `CapabilityProbeTest` with characteristics fixtures, and the instrumented `listsCamerasAndProbesCapabilitiesFromTheHardware`. Remaining: the acceptance compares against the S1 dump, which does not exist yet (SPK-T-001); capability-matrix emulator column.
 - **Platform:** android
 - **Depends:** CAM-T-002, SPK-T-001
 - **Requirements:** CAM-004, CAM-005, CAM-007, CAM-013
@@ -54,7 +58,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** capability-matrix.md (emulator column).
 
 ### CAM-T-004 Android: session and preview texture
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built on raw Camera2 (`Camera2Session.kt`, `Camera2Backend.kt`), not CameraX as this task and ADR-0001 say; see the open contradictions in the roadmap. Instrumented tests cover preview frames, suspend/resume and another client taking the camera. Remaining: owner decision on CameraX vs Camera2; re-run the instrumented suite on the emulator.
 - **Platform:** android
 - **Depends:** CAM-T-003
 - **Requirements:** CAM-001, CAM-002, CAM-053
@@ -66,7 +71,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none expected.
 
 ### CAM-T-005 Android: still capture to file with applied metadata
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `AtomicFiles.kt`, `RenditionWriter.kt`, `AppliedExtractor.kt`; JUnit `ServiceAndFilesTest` and `AppliedExtractorTest`; instrumented single-capture, aspect-crop, front-camera and unwritable-directory tests. Remaining: the 100-consecutive-capture instrumented test with an EXIF parser; capability-matrix HEIF entry.
 - **Platform:** android
 - **Depends:** CAM-T-004
 - **Requirements:** CAM-003, CAM-046, CAM-050
@@ -78,7 +84,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** capability-matrix.md (HEIF on the emulator); field-verification.md.
 
 ### CAM-T-013 iOS: enumerate cameras and probe capabilities
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `DoroCameraCore/CapabilityProbe.swift` and `doro_camera/DeviceAdapter.swift` (the seam names differ from `CaptureDeviceProviding` in architecture/camera.md); `CapabilityProbeTests` pass under `swift test` on cloud macOS (FV-009). Remaining: confirm the fake-device fixtures cover triple, single, front-only and no-manual-exposure; a Simulator probe test beyond listing the synthetic camera.
 - **Platform:** ios
 - **Depends:** CAM-T-002, CAM-T-016, FND-T-009
 - **Requirements:** CAM-004, CAM-005, CAM-007, CAM-013
@@ -90,7 +97,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** capability-matrix.md (Simulator column).
 
 ### CAM-T-014 iOS: session and preview texture
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `CameraSession.swift`, `PreviewTexture.swift`, `Frames.swift` and the `SessionState.swift` state machine with XCTests (`SessionAndMotionTests`). Remaining: a Simulator test asserting preview frames and background/foreground (FV-010 lists the preview as not asserted).
 - **Platform:** ios
 - **Depends:** CAM-T-013
 - **Requirements:** CAM-001, CAM-002, CAM-053
@@ -102,7 +110,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none.
 
 ### CAM-T-015 iOS: still capture with applied metadata
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `PhotoCapture.swift`, `StillRenderer.swift`, `CaptureMetadata.swift` and the atomic output, with XCTests; a single synthetic capture passes on the Simulator (run 43584089870). Remaining: the 100-capture Simulator test.
 - **Platform:** ios
 - **Depends:** CAM-T-014
 - **Requirements:** CAM-003, CAM-046, CAM-050
@@ -114,7 +123,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** capability-matrix.md.
 
 ### CAM-T-006 Camera permission flow
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `Permissions.kt`, the Swift permission path, and the denied, permanently denied and restricted states on the camera screen, with widget tests tagged [CAM-052]. Remaining: integration tests that grant and revoke on the emulator (`pm revoke`) and the Simulator (`simctl privacy`).
 - **Platform:** dart
 - **Depends:** CAM-T-004
 - **Requirements:** CAM-052
@@ -126,7 +136,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none.
 
 ### CAM-T-007 Camera screen (basic)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `features/camera/` (controller, screen, overlays, preview), with `camera_controller_test.dart` and `camera_screen_test.dart`. Remaining: nothing found beyond its dependencies CAM-T-004 and CAM-T-006.
 - **Platform:** dart
 - **Depends:** CAM-T-004, CAM-T-006
 - **Requirements:** CAM-001, CAM-002, CAM-051
@@ -138,7 +149,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none.
 
 ### MEM-T-001 drift database and Memory/asset tables
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: the drift database in `lib/data/db/`; the repository enforces invariants 1, 2 and 7 (`test/data/memory_repository_test.dart`); UUIDv7 and `publicHandle` tests in `test/domain/memory_test.dart`; the migration harness in `test/data/db/migration_test.dart`. Version 1 already holds the upload, outbox, presets and settings tables. Remaining: WAL is not enabled (only `busy_timeout`, `lib/platform/bootstrap.dart`), which matters because the background sync isolate shares the file (FV-015); no schema snapshot test.
 - **Platform:** dart
 - **Depends:** FND-T-004
 - **Requirements:** MEM-001, MEM-002, MEM-008
@@ -150,7 +162,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** sync.md if the schema deviates.
 
 ### MEM-T-002 Capture → Memory use case
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `MemoryRepository` moves the files and commits the Memory and its assets in one transaction, removes moved files on failure, and `recoverOrphans` cleans up at startup; tested with real drift ([NFR-002]). Remaining: the 30-iteration kill-during-capture loop on the emulator and the Simulator; a storage-full test.
 - **Platform:** dart
 - **Depends:** MEM-T-001, CAM-T-005
 - **Requirements:** MEM-001, MEM-002, NFR-002, CAM-053
@@ -162,7 +175,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none.
 
 ### LIB-T-001 Local library grid
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `features/library/` newest-first grid from a drift stream with an empty state; widget and repository tests ([LIB-001]). Remaining: the 1,000-Memory scroll performance integration test.
 - **Platform:** dart
 - **Depends:** MEM-T-002
 - **Requirements:** LIB-001
@@ -174,7 +188,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none.
 
 ### LIB-T-002 Memory detail view
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Built: `features/memory_detail/` with zoom, metadata, caption, favorite, trash and restore; widget and repository tests; `integration_test/fullstack_restore_test.dart`. Remaining: the restart-persistence integration test on both platforms.
 - **Platform:** dart
 - **Depends:** LIB-T-001
 - **Requirements:** LIB-002, MEM-004, MEM-006, MEM-007
@@ -186,7 +201,8 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 - **Doc updates:** none.
 
 ### CAM-T-018 Phase 1 end-to-end suite on both platforms
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** audit 2026-12-19. Partly built: `integration_test/capture_flow_test.dart` (capture to library) runs on the emulator and passed on the Simulator (run 43584089870). Remaining: the full journey (100 captures, detail, caption edit, restart) and the regression-sensitivity demonstration.
 - **Platform:** dart
 - **Depends:** LIB-T-002, CAM-T-015
 - **Requirements:** CAM-001, CAM-003, MEM-001, LIB-001, LIB-002, NFR-002, NFR-016

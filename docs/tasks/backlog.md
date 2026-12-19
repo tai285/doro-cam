@@ -2,7 +2,9 @@
 
 Coarse epics only. **Do not implement directly from this file.** When a phase starts, refine its epic into a `phase-N-*.md` task file (see [README.md](README.md)). Every refined task follows the full-test-suite obligations and ends with an end-to-end suite task on the Android Emulator, the iOS Simulator, and the web (Playwright), as P1 and P2 do.
 
-## EPIC P3 — Image profile engine
+## EPIC P3 — Image profile engine (refined)
+Refined into [phase-3-image-profiles.md](phase-3-image-profiles.md) on 2026-12-19. The text below is kept for history.
+
 Requirements: PRF-001–PRF-004, PRF-006, PRF-009, PRF-010, NFR-003. Docs: [image-profile.md](../specs/image-profile.md), ADR-0004. Depends on the S2 and S7 results.
 Includes: `packages/profiles` (schema, compiler, golden tests, committed LUTs); preview grading on Android; capture render pipeline (rendered/display/thumbnail); profile picker UI; five original profiles; parity tests.
 
