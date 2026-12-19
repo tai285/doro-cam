@@ -12,8 +12,11 @@ MAX_MS="${S5_MAX_MS:-3000}"
 # shellcheck disable=SC1091
 source "$ROOT/scripts/dev-env.sh" >/dev/null
 cd "$ROOT/spikes/s5-queue-durability"
-# Compile once so each start is fast and a kill never lands in the compiler.
-dart compile exe bin/driver.dart -o "$WORK/driver" >/dev/null
+# Build once so each start is fast and a kill never lands in the compiler. `dart build cli` (not
+# `dart compile exe`) because sqlite3 ships its native library through a build hook.
+dart build cli --target=bin/driver.dart --output="$WORK/build" >/dev/null
+DRIVER="$WORK/build/bundle/bin/driver"
+[ -x "$DRIVER" ] || { echo "build did not produce $DRIVER" >&2; exit 1; }
 
 PORT="${S5_PORT:-3998}"
 (cd "$ROOT/services/api" && PORT="$PORT" exec node ../../apps/mobile/tool/test_api_server.ts) > "$WORK/api.log" 2>&1 &
@@ -30,7 +33,7 @@ curl -fsS -X POST "$API/__test/users" -H 'content-type: application/json' \
 DEVICE="$WORK/device"
 started=0
 for i in $(seq 1 "$ITERATIONS"); do
-  "$WORK/driver" loop "$DEVICE" "$API" "$EMAIL" "$PASSWORD" >> "$WORK/driver.log" 2>&1 &
+  "$DRIVER" loop "$DEVICE" "$API" "$EMAIL" "$PASSWORD" >> "$WORK/driver.log" 2>&1 &
   pid=$!
   delay_ms=$(( MIN_MS + RANDOM % (MAX_MS - MIN_MS) ))
   sleep "$(printf '%d.%03d' $((delay_ms / 1000)) $((delay_ms % 1000)))"
@@ -38,5 +41,5 @@ for i in $(seq 1 "$ITERATIONS"); do
   wait "$pid" 2>/dev/null || true
 done
 echo "killed $started of $ITERATIONS runs; committed captures: $(grep -c '^committed' "$DEVICE/journal.log" || true)"
-"$WORK/driver" drain "$DEVICE" "$API" "$EMAIL" "$PASSWORD" | tee "$WORK/drain.json"
-"$WORK/driver" check "$DEVICE" "$API" "$EMAIL" "$PASSWORD" | tee "$WORK/report.json"
+"$DRIVER" drain "$DEVICE" "$API" "$EMAIL" "$PASSWORD" | tee "$WORK/drain.json"
+"$DRIVER" check "$DEVICE" "$API" "$EMAIL" "$PASSWORD" | tee "$WORK/report.json"
