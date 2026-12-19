@@ -9,7 +9,8 @@ Tasks are the unit of implementation work for agents. Each task is small (about 
 | [phase-0-foundation.md](phase-0-foundation.md) | P0: repo scaffolds, CI, local infrastructure, spikes S1–S7 |
 | [phase-1-camera-core.md](phase-1-camera-core.md) | P1: camera plugin core, capture, local Memory store, minimal library |
 | [phase-2-manual-controls.md](phase-2-manual-controls.md) | P2: manual controls, intent resolver, Experiences, presets |
-| [backlog.md](backlog.md) | Coarse epics for P3–P13, refined into phase files when each phase starts |
+| [phase-3-image-profiles.md](phase-3-image-profiles.md) | P3: profile model and LUT compiler, five profiles, preview grading, capture rendering, parity |
+| [backlog.md](backlog.md) | Coarse epics for P4–P13, refined into phase files when each phase starts |
 
 ## Format
 
@@ -32,6 +33,7 @@ Tasks are the unit of implementation work for agents. Each task is small (about 
 - **Required fields:** Status, Depends, Requirements, Acceptance, **Tests**. Every ID in `Depends` must exist, and the graph must be acyclic. Every requirement ID must exist in [requirements.md](../product/requirements.md).
 - **Tests field:** it names the concrete tests the task adds (unit, widget, integration, emulator, simulator). `n/a` is allowed only with a reason in parentheses, e.g. `n/a (docs-only)`, and is essentially never valid for code. The checker enforces the format; review enforces the substance ([testing-strategy.md](../development/testing-strategy.md)).
 - **Platform pairs:** native work is split into Android and iOS tasks. Both are active. iOS is built and tested on cloud macOS against the Simulator with the synthetic camera (ADR-0013). Batch iOS changes to save macOS CI minutes.
+- **Progress** (optional): what is built and what is still missing, for a task whose code landed before its acceptance tests. A task stays `in-progress` until every acceptance item passes; `done` also needs every dependency `done`, which the checker enforces.
 - **Acceptance** is phrased as automated checks on host, emulator, or simulator. Hardware-only aspects go into [field-verification.md](../development/field-verification.md) and never block a task.
 
 ## Picking a task
