@@ -419,6 +419,16 @@ void main() {
       expect(plain.jpegQuality, 95);
     });
 
+    test('[MOT-003] a capture request carries the per-capture mute, off by default', () {
+      const base = CaptureRequest(memoryId: 'm', outputDir: '/d', originalName: 'o', renderedName: 'r', thumbnailName: 't', displayName: 'd', live: true);
+      expect(captureRequestToMessage(base).muteAudio, isFalse);
+      final muted = captureRequestToMessage(
+        const CaptureRequest(memoryId: 'm', outputDir: '/d', originalName: 'o', renderedName: 'r', thumbnailName: 't', displayName: 'd', live: true, muteAudio: true),
+      );
+      expect(muted.muteAudio, isTrue);
+      expect(muted.live, isTrue);
+    });
+
     test('[MOT-002] a capture result with motion maps the clip facts', () {
       final r = captureResultFromMessage(resultMessage(withMotion: true));
       expect(r.memoryId, 'm1');

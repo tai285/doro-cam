@@ -9,6 +9,7 @@ Tasks are the unit of implementation work for agents. Each task is small (about 
 | [phase-0-foundation.md](phase-0-foundation.md) | P0: repo scaffolds, CI, local infrastructure, spikes S1–S7 |
 | [phase-1-camera-core.md](phase-1-camera-core.md) | P1: camera plugin core, capture, local Memory store, minimal library |
 | [phase-2-manual-controls.md](phase-2-manual-controls.md) | P2: manual controls, intent resolver, Experiences, presets |
+| [core-camera-gaps.md](core-camera-gaps.md) | MVP gaps found by the 2026-12-19 camera audit: LIVE sound mute, aperture control |
 | [backlog.md](backlog.md) | Coarse epics for P3–P13, refined into phase files when each phase starts |
 
 ## Format

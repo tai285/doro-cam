@@ -655,6 +655,7 @@ class CaptureRequest {
     required this.displayName,
     this.motionName,
     this.live = false,
+    this.muteAudio = false,
     this.preRollMs = 1500,
     this.postRollMs = 1500,
     this.jpegQuality = 95,
@@ -673,6 +674,10 @@ class CaptureRequest {
   final String displayName;
   final String? motionName;
   final bool live;
+
+  /// Leave the sound out of this capture's motion clip (MOT-003). The session keeps recording audio, so the
+  /// next capture can include it again.
+  final bool muteAudio;
   final int preRollMs;
   final int postRollMs;
   final int jpegQuality;

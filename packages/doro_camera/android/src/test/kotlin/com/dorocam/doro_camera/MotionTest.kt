@@ -105,6 +105,24 @@ internal class MotionTest {
         assertTrue(equal.first().isVideo && !equal.last().isVideo)
     }
 
+    // [MOT-003]
+    @Test
+    fun `a muted capture leaves every audio sample out and keeps the video timing`() {
+        val snap = MotionSnapshot(
+            video = listOf(video(1000, true), video(1033), video(1066)),
+            audio = listOf(audio(1010), audio(1040)),
+            startUs = 1_000_000,
+            preRollUs = 66_000,
+        )
+        val post = listOf(video(1100), audio(1070), audio(1120))
+        val clip = ClipAssembler.assemble(snap, post, shutterUs = 1_066_000, includeAudio = false)
+        assertTrue(clip.samples.all { it.isVideo })
+        assertEquals(listOf(1000L, 1033L, 1066L, 1100L), clip.samples.map { it.ptsUs / 1000 })
+        assertEquals(false, clip.hasAudio)
+        assertEquals(100_000, clip.durationUs)
+        assertEquals(66_000, clip.shutterOffsetUs)
+    }
+
     @Test
     fun `a clip without audio samples says so`() {
         val snap = MotionSnapshot(listOf(video(0, true), video(33)), emptyList(), 0, 0)

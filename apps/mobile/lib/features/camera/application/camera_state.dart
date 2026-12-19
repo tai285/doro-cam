@@ -91,6 +91,12 @@ class CameraState {
   final cam.ThermalState? thermal;
 
   ResolvedCaptureSettings? get settings => result?.settings;
+
+  /// Whether LIVE may record sound. Unknown permissions count as refused, so the UI never promises sound.
+  bool get microphoneGranted => permissions?.microphoneGranted ?? false;
+
+  /// LIVE is on and this capture's motion will carry sound (MOT-003).
+  bool get liveSoundOn => liveOn && !(settings?.muteAudio ?? true);
   bool get isReady => phase == CameraPhase.ready;
   bool get liveOn =>
       (settings?.live ?? false) && caps.live.supported && session != null;

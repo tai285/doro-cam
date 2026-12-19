@@ -99,9 +99,14 @@ object ClipAssembler {
         val hasAudio: Boolean,
     )
 
-    /** Samples sorted by time with rebased timestamps starting at 0, plus the clip facts. */
-    fun assemble(snapshot: MotionSnapshot, post: List<EncodedSample>, shutterUs: Long): Clip {
-        val all = (snapshot.video + snapshot.audio + post).sortedWith(compareBy<EncodedSample> { it.ptsUs }.thenBy { !it.isVideo })
+    /**
+     * Samples sorted by time with rebased timestamps starting at 0, plus the clip facts. With [includeAudio] false
+     * (the user muted this capture, MOT-003) every audio sample is left out, so the clip is silent.
+     */
+    fun assemble(snapshot: MotionSnapshot, post: List<EncodedSample>, shutterUs: Long, includeAudio: Boolean = true): Clip {
+        val audio = if (includeAudio) snapshot.audio else emptyList()
+        val postKept = if (includeAudio) post else post.filter { it.isVideo }
+        val all = (snapshot.video + audio + postKept).sortedWith(compareBy<EncodedSample> { it.ptsUs }.thenBy { !it.isVideo })
         val start = snapshot.startUs
         val end = all.maxOf { it.ptsUs }
         return Clip(

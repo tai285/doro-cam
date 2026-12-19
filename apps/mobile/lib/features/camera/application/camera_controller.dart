@@ -217,9 +217,8 @@ class CameraController extends Notifier<CameraState> {
         cameraId: descriptor.id,
         photoFormat: _pluginFormat(settings?.photoFormat),
         live: (settings?.live ?? false) && caps.live.supported,
-        audio:
-            (permissions?.microphoneGranted ?? false) &&
-            !(settings?.muteAudio ?? false),
+        // The session records sound whenever it may; muting is per capture (MOT-003), so un-muting works at once.
+        audio: permissions?.microphoneGranted ?? false,
       ),
     );
     _openSession = session;
@@ -299,6 +298,7 @@ class CameraController extends Notifier<CameraState> {
       experience: s.experience,
       authentic: s.authentic,
       framesShot: s.framesShot,
+      microphoneGranted: s.microphoneGranted,
     );
     _set(s.copyWith(layered: layered, result: result));
     if (applyToSession) {
@@ -340,8 +340,12 @@ class CameraController extends Notifier<CameraState> {
   /// Removes the user's overrides, back to the scenario or preset (ADR-0003).
   void resetOverrides() {
     final keepLive = state.user.live;
+    final keepMute = state.user.muteAudio;
     _set(
-      state.copyWith(user: CaptureIntent(live: keepLive), clearNotice: true),
+      state.copyWith(
+        user: CaptureIntent(live: keepLive, muteAudio: keepMute),
+        clearNotice: true,
+      ),
     );
     _recompute();
   }
@@ -468,6 +472,18 @@ class CameraController extends Notifier<CameraState> {
     );
     _recompute(applyToSession: false);
     await _syncLiveWithSession();
+  }
+
+  /// Leaves the sound out of the next captures' motion, or puts it back (MOT-003). The microphone keeps running
+  /// while LIVE is on, so un-muting takes effect on the very next capture.
+  void setLiveMuted({required bool muted}) {
+    _set(
+      state.copyWith(
+        user: state.user.merge(CaptureIntent(muteAudio: muted)),
+        clearNotice: true,
+      ),
+    );
+    _recompute(applyToSession: false);
   }
 
   Future<void> _syncLiveWithSession() async {
@@ -654,6 +670,7 @@ class CameraController extends Notifier<CameraState> {
       displayName: 'display.jpg',
       motionName: live ? 'motion.mp4' : null,
       live: live,
+      muteAudio: live && settings.muteAudio,
       render: renderSpecFor(
         profile,
         lut,

@@ -44,12 +44,14 @@ String _ns(int ns) {
 ///
 /// With an [experience] and [authentic] set, the Experience's locked fields are forced to its defaults and
 /// the roll validator runs last (spec rule 5), reporting a [ConstraintRejection] instead of throwing.
+/// [microphoneGranted] false means LIVE motion is silent whatever the hardware offers (MOT-003).
 ResolveResult resolve(
   CaptureIntent intent,
   CameraCapabilities caps, {
   Experience? experience,
   bool authentic = false,
   int framesShot = 0,
+  bool microphoneGranted = true,
 }) {
   final adjustments = <Adjustment>[];
   var request = intent;
@@ -438,9 +440,16 @@ ResolveResult resolve(
     }
   }
   var mute = request.muteAudio ?? false;
-  if (live && !caps.live.audio && !mute) {
+  if (live && !mute && (!caps.live.audio || !microphoneGranted)) {
     mute = true;
-    adjustments.add(_unsupported(IntentField.muteAudio, false, true, 'No microphone is available, so this motion will be silent.'));
+    adjustments.add(_unsupported(
+      IntentField.muteAudio,
+      false,
+      true,
+      caps.live.audio
+          ? 'Microphone access is off for Doro Cam, so this motion will be silent.'
+          : 'No microphone is available, so this motion will be silent.',
+    ));
   }
 
   final settings = ResolvedCaptureSettings(

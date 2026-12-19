@@ -250,7 +250,7 @@ class FakeCameraPlatform implements CameraPlatform {
                   preRollMs: request.preRollMs,
                   postRollMs: request.postRollMs,
                   keyFrameTimeMs: request.preRollMs,
-                  hasAudio: true,
+                  hasAudio: !request.muteAudio,
                   width: 1280,
                   height: 720,
                   orientationDegrees: 0,

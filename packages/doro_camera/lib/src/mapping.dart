@@ -145,6 +145,7 @@ CaptureRequestMessage captureRequestToMessage(CaptureRequest r) => CaptureReques
       displayName: r.displayName,
       motionName: r.motionName,
       live: r.live,
+      muteAudio: r.muteAudio,
       preRollMs: r.preRollMs,
       postRollMs: r.postRollMs,
       jpegQuality: r.jpegQuality,
