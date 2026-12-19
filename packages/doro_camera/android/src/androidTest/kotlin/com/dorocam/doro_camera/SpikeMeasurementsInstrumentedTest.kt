@@ -46,7 +46,7 @@ class SpikeMeasurementsInstrumentedTest {
     }
 
     @After
-    fun tearDown() = runBlocking {
+    fun tearDown() = runBlocking<Unit> {
         rig.service.closeAll()
         rig.cleanup()
     }
@@ -84,7 +84,7 @@ class SpikeMeasurementsInstrumentedTest {
     /** Requested vs applied for 5 values per manual control, on every hardware camera that reports it. */
     // [CAM-010] [CAM-011] [CAM-012] [CAM-021] [CAM-031] [CAM-008] [CAM-050]
     @Test
-    fun s1SweepsManualControlsAndRecordsAppliedValues() = runBlocking {
+    fun s1SweepsManualControlsAndRecordsAppliedValues() = runBlocking<Unit> {
         val rows = JSONArray()
         val cameras = rig.hardwareCameras()
         assumeTrue("no hardware camera", cameras.isNotEmpty())
@@ -184,7 +184,7 @@ class SpikeMeasurementsInstrumentedTest {
      */
     // [MOT-002] [MOT-009] [NFR-012]
     @Test
-    fun s3RecordsTwentyMotionCapturesAndSoaksAHundredMore() = runBlocking {
+    fun s3RecordsTwentyMotionCapturesAndSoaksAHundredMore() = runBlocking<Unit> {
         val dir = File(out, "s3").also { it.deleteRecursively(); it.mkdirs() }
         val info = rig.service.openSession(SessionConfigMessage(cameraId = SyntheticBackend.WIDE, photoFormat = PhotoFormatMessage.JPEG, live = true, audio = true))
         assertTrue("LIVE must start on the synthetic camera", info.liveActive && info.audioActive)
