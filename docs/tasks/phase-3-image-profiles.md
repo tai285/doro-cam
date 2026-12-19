@@ -5,7 +5,7 @@ Roadmap: [P3](../product/roadmap.md). Goal: original film-inspired looks in the 
 This file was refined from the backlog epic on 2026-12-19, after most of the code already existed. Each task records what is built and what is still missing. Two parts of the build differ from ADR-0004 and the spec, and need an owner decision before these tasks can be `done` (see "Open contradictions" in the [roadmap](../product/roadmap.md)):
 
 - Profiles are Dart code in `apps/mobile/lib/profiles/` and their LUTs are compiled at runtime. ADR-0004 and [image-profile.md](../specs/image-profile.md) say JSON definitions in `packages/profiles`, compiled at build time, with the LUTs committed.
-- The preview uses a Flutter fragment shader (option B in [architecture/camera.md](../architecture/camera.md#preview-pipeline)), but spike S2, which was meant to choose between A and B, has not been recorded.
+- The preview uses a Flutter fragment shader (option B in [architecture/camera.md](../architecture/camera.md#preview-pipeline)), but spike S2, which was meant to choose between A and B, is only half answered: option B passes parity on the emulator, option A was not built, and the choice awaits the owner (SPK-T-002).
 
 ### PRF-T-001 Profile model and LUT compiler
 - **Status:** in-progress
@@ -35,7 +35,7 @@ This file was refined from the backlog epic on 2026-12-19, after most of the cod
 
 ### PRF-T-003 CPU reference renderer and parity harness
 - **Status:** in-progress
-- **Progress:** audit 2026-12-19. Built: `profiles/renderer.dart` (reference renderer), `fixtures.dart`, and `measureParity` (ΔE2000 mean and p95) with tests comparing the LUT path and the GPU texture path against the exact path. Remaining: the TS reference renderer and the ffmpeg `lut3d` comparison that spike S7 calls for; parity against the native capture renderers on the emulator and the Simulator.
+- **Progress:** audit 2026-12-19. Built: `profiles/renderer.dart` (reference renderer), `fixtures.dart`, and `measureParity` (ΔE2000 mean and p95) with tests comparing the LUT path and the GPU texture path against the exact path. Spike S7 (2026-12-19) compared it with ffmpeg `lut3d` well inside the thresholds, using this Dart renderer as the reference instead of a TypeScript one. Remaining: parity against the native capture renderers on the emulator and the Simulator.
 - **Platform:** dart
 - **Depends:** PRF-T-001, SPK-T-007
 - **Requirements:** PRF-009
@@ -48,7 +48,7 @@ This file was refined from the backlog epic on 2026-12-19, after most of the cod
 
 ### PRF-T-004 Live preview grading
 - **Status:** in-progress
-- **Progress:** audit 2026-12-19. Built: `assets/shaders/profile.frag` and `profiles/shader_params.dart`, which packs a profile into the shader's uniforms; tests reproduce the shader's lookup on the CPU. Remaining: spike S2 and the architecture/ADR update recording the choice of option B; a run on the emulator and the Simulator; real-device frame rate is FV-003.
+- **Progress:** audit 2026-12-19. Built: `assets/shaders/profile.frag` and `profiles/shader_params.dart`, which packs a profile into the shader's uniforms; tests reproduce the shader's lookup on the CPU. `profile_shader_parity_test.dart` passes 25 of 25 cases on the emulator (2026-12-28). Remaining: the owner's S2 decision and the architecture/ADR update recording it; a run on the Simulator; real-device frame rate is FV-003.
 - **Platform:** dart
 - **Depends:** PRF-T-002, SPK-T-002
 - **Requirements:** PRF-001, PRF-009, NFR-003

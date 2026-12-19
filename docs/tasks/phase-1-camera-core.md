@@ -46,7 +46,7 @@ Roadmap: [P1](../product/roadmap.md). Goal: preview → capture → durable Memo
 
 ### CAM-T-003 Android: enumerate cameras and probe capabilities
 - **Status:** in-progress
-- **Progress:** audit 2026-12-19. Built: `CapabilityProbe.kt` behind `CharacteristicsReader`, JUnit `CapabilityProbeTest` with characteristics fixtures, and the instrumented `listsCamerasAndProbesCapabilitiesFromTheHardware`. Remaining: the acceptance compares against the S1 dump, which does not exist yet (SPK-T-001); capability-matrix emulator column.
+- **Progress:** audit 2026-12-19. Built: `CapabilityProbe.kt` behind `CharacteristicsReader`, JUnit `CapabilityProbeTest` with characteristics fixtures, and the instrumented `listsCamerasAndProbesCapabilitiesFromTheHardware`. Remaining: an instrumented test that compares the probe with the S1 dump, which exists since 2026-12-19 (`spikes/results/s1-characteristics.json`).
 - **Platform:** android
 - **Depends:** CAM-T-002, SPK-T-001
 - **Requirements:** CAM-004, CAM-005, CAM-007, CAM-013
