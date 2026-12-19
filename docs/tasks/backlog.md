@@ -23,7 +23,8 @@ Requirements: WEB-001–WEB-006, MOT-006, NFR-007. Docs: [ux-principles.md](../d
 Includes: auth pages; library grid (cursor pagination); detail with motion playback; original download; storage usage; account deletion; Playwright E2E of the MVP web journey; the cross-system E2E (the emulator app captures and uploads to the Docker stack, then Playwright verifies it on the web) in `e2e.yml`.
 
 ## EPIC P8 — Video
-Requirements: VID-001–VID-006. Docs: [media-pipeline.md](../architecture/media-pipeline.md). Depends on the S6 result.
+Requirements: VID-001–VID-007. Docs: [media-pipeline.md](../architecture/media-pipeline.md). Depends on the S6 result.
+Design the recording session so a photo output can run beside the video output from the start (VID-007): on iOS a photo output alongside the movie output in one session, on Android a still capture during recording where the device supports it. Report it as a capability; never offer it where the hardware can't do it.
 
 ## EPIC P9 — Shared albums and trips
 Requirements: SHR-001–SHR-007, PRIV-002, WEB-007. Docs: [sharing.md](../specs/sharing.md), [security.md](../architecture/security.md).
