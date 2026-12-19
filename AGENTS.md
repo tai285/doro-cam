@@ -14,7 +14,7 @@ Doro Cam is a cross-platform photography and memory platform:
 
 The central domain concept is the **Memory**. The north star is: *capture and preserve the feeling of a moment.* Full context: [docs/product/vision.md](docs/product/vision.md).
 
-**Current state:** the API and worker, the web dashboard, the Flutter app and the Android camera plugin are built and tested; the iOS plugin is written but unverified (ADR-0016). `bash scripts/e2e-fullstack.sh` proves the Android app, API, worker, storage and web dashboard work together. See [docs/product/roadmap.md](docs/product/roadmap.md) for phase status and [docs/tasks/README.md](docs/tasks/README.md) for the next task.
+**Current state:** the API and worker, the web dashboard, the Flutter app (capture, Experiences, intent resolver, presets, image profile engine, library, sync) and the camera plugin are built and tested. The Android plugin is verified on the emulator. The iOS plugin builds and passes its Swift core tests and Simulator tests on cloud macOS (run 43584089870, ADR-0016); real-iPhone checks are still pending in [field-verification.md](docs/development/field-verification.md). `bash scripts/e2e-fullstack.sh` proves the Android app, API, worker, storage and web dashboard work together. Many P1–P3 tasks are `in-progress` because their code landed before some acceptance tests; each task's **Progress** line says what is missing. Spikes S1–S7 are not yet recorded. See [docs/product/roadmap.md](docs/product/roadmap.md) for phase status and open doc–code contradictions, and [docs/tasks/README.md](docs/tasks/README.md) for the next task.
 
 ## 2. Source of truth and authority
 
@@ -61,7 +61,7 @@ You do **not** need to read every document for every task.
 4. For anything touching more than one module, write a short plan first: affected files, approach, tests, and doc updates.
 5. Implement **only the requested scope**. Record discovered follow-ups as new tasks; do not implement them.
 6. Write tests for **every** function, class, widget, endpoint, job, migration, and feature you add or change, in the same change. Tag tests with the requirement IDs they cover (e.g. `[CAM-010]`). Tests must exercise real behavior. Obligations: [testing-strategy.md](docs/development/testing-strategy.md).
-7. Run the relevant tests, linters, type checks, and coverage gates until they are green. For mobile work, also run on the **Android Emulator** inside WSL. There is no CI and no macOS runner (ADR-0016): iOS code is written but unverified and is logged in field-verification.md.
+7. Run the relevant tests, linters, type checks, and coverage gates until they are green. For mobile work, also run on the **Android Emulator** inside WSL. There is no CI on push (ADR-0016): iOS is verified by manually dispatching `ios.yml` on cloud macOS (`bash scripts/ios-ci.sh`), and any iOS part not yet passed there is logged as unverified in field-verification.md.
 8. Review your own diff: no unrelated changes, no debug leftovers, no commented-out code.
 9. Update the docs the change affects (see §6), and update the task's status.
 10. Run `pnpm check:docs` and `pnpm check:traceability`. Both must report 0 errors.

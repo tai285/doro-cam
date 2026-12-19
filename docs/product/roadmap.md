@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: Living · Last updated: 2026-11-14 · Related: [requirements.md](requirements.md), [tasks](../tasks/README.md), ADR-0013, ADR-0016
+Status: Living · Last updated: 2026-12-19 · Related: [requirements.md](requirements.md), [tasks](../tasks/README.md), ADR-0013, ADR-0016
 
 Phases are ordered by dependency and risk. Status values are `not started`, `in progress`, and `done`. Fine-grained tasks exist only for the current and next phases (see [tasks/README.md](../tasks/README.md)). Later phases are refined into task files when they start.
 
@@ -31,12 +31,12 @@ The MVP includes two native camera engines, a GPU look pipeline, motion capture,
 
 | Phase | Name | MVP | Status | Depends on |
 |---|---|---|---|---|
-| P0 | Foundations, test infrastructure and spikes | ✓ | in progress (scaffolds, test infrastructure and WSL workflow done; spikes S1–S7 outstanding) | — |
-| P1 | Camera core and local Memories | ✓ | Android built and emulator-verified (capture, local Memory, library); iOS written, unverified. Task entries below are not yet updated | P0 |
-| P2 | Manual controls, Experiences, presets | ✓ | not started | P1 |
-| P3 | Image profile engine | ✓ | not started | P1, S2, S7 |
+| P0 | Foundations, test infrastructure and spikes | ✓ | in progress (scaffolds, test infrastructure, WSL workflow and the manual iOS cloud run done; Kotlin and Swift coverage gates (FND-T-012) and spikes S1–S7 outstanding) | — |
+| P1 | Camera core and local Memories | ✓ | in progress: built on both platforms. Android emulator-verified (capture, local Memory, library); iOS builds and passes the Swift core tests and Simulator tests on cloud macOS (run 43584089870). Missing: the 100-capture and kill-loop acceptance tests and the full P1 journey ([phase-1](../tasks/phase-1-camera-core.md)) | P0 |
+| P2 | Manual controls, Experiences, presets | ✓ | in progress: intent resolver, the four Experiences, ten scenarios, capability-driven controls, local presets and native apply on both platforms are built, with Android instrumented tests and Swift core tests. Missing: Simulator runs of the manual controls, property and golden tests, and the P2 journey ([phase-2](../tasks/phase-2-manual-controls.md)) | P1 |
+| P3 | Image profile engine | ✓ | in progress: profile model, LUT compiler, five original profiles, grain and vignette, the CPU reference renderer, a shader preview and native capture rendering on both platforms are built. Missing: spikes S2 and S7, native parity tests and the P3 journey; two doc contradictions below ([phase-3](../tasks/phase-3-image-profiles.md)) | P1, S2, S7 |
 | P4 | Backend foundation and auth | ✓ | **done** (accounts, sessions, memories, OpenAPI contract, worker; 274 API tests) | P0 |
-| P5 | Cloud storage, upload queue, sync | ✓ | built; Android emulator-verified end to end against the real stack (`scripts/e2e-fullstack.sh`: back-up, restore on a fresh install); iOS unverified; real-network behavior unverified (FV-013) | P1, P4, S4, S5 |
+| P5 | Cloud storage, upload queue, sync | ✓ | built; Android emulator-verified end to end against the real stack (`scripts/e2e-fullstack.sh`: back-up, restore on a fresh install); background passes through WorkManager / BGTaskScheduler (real-phone check FV-015); iOS sync unverified on the Simulator; real-network behavior unverified (FV-013) | P1, P4, S4, S5 |
 | P6 | Motion Memory (LIVE) | ✓ | built; Android emulator-verified with the synthetic camera through upload, transcode and web playback; real microphone sync unverified (FV-004); iOS unverified | P1, P5, S3 |
 | P7 | Web dashboard (library) → **MVP complete** | ✓ | built; verified in Chromium against app-uploaded data (`scripts/e2e-fullstack.sh`) | P4, P5 |
 | P8 | Video | | not started | P2, P5, S6 |
@@ -45,6 +45,18 @@ The MVP includes two native camera engines, a GPU look pipeline, motion capture,
 | P11 | Personalized presets | | server and web **done** (suggest, accept, dismiss); mobile in progress | P10 |
 | P12 | AI | | not started | P10, new ADR |
 | P13 | Physical QR/NFC memories | | not started | P9 |
+
+## Open contradictions (owner decision needed)
+
+Found by the 2026-12-19 docs audit. Per AGENTS.md §2 they are reported here, not resolved silently. Each needs an owner decision and then either a code change or an ADR/spec update.
+
+| # | Documents say | Code does | Affects |
+|---|---|---|---|
+| 1 | ADR-0001 and architecture/camera.md: Android uses CameraX with Camera2 interop | The Android plugin uses raw Camera2 only (`Camera2Session.kt`); there is no CameraX dependency | CAM-T-004, ADR-0001 |
+| 2 | ADR-0004 and image-profile.md: profiles are JSON in `packages/profiles`, compiled to LUTs at build time, LUTs committed | Profiles are Dart in `apps/mobile/lib/profiles/`; LUTs are compiled at runtime and guarded by golden checksums | PRF-T-001, ADR-0004 |
+| 3 | architecture/camera.md: spike S2 chooses the preview pipeline, then an ADR update records it | The preview uses option B (Flutter fragment shader) and S2 is not recorded | PRF-T-004, SPK-T-002 |
+| 4 | P1–P2 task scopes: drift schema v1 holds only memories and assets; presets arrive in a v2 migration | Schema version 1 already holds memories, assets, upload jobs and parts, outbox, sync state, presets and settings | MEM-T-001, EXP-T-005, sync.md |
+| 5 | MEM-T-001: the local database runs in WAL mode | Only `busy_timeout` is set; the background sync isolate shares the file (FV-015) | MEM-T-001 |
 
 ## Phase details
 
