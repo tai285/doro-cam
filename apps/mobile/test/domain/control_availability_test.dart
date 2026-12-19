@@ -140,6 +140,7 @@ void main() {
       torch: true,
       photoFormat: PhotoFormat.heif,
       live: true,
+      aperture: 2.8,
     );
     for (var mask = 0; mask < (1 << 18); mask += 13) {
       final caps = fromMask(mask);
@@ -154,6 +155,7 @@ void main() {
       if (!controls[Control.live]!.isEnabled) expect(s.live, isFalse, reason: '$mask');
       if (!controls[Control.zoom]!.isEnabled) expect(s.zoom, 1, reason: '$mask');
       if (!controls[Control.exposureBias]!.isEnabled) expect(s.exposureBiasEv, isNull, reason: '$mask');
+      if (!controls[Control.aperture]!.isEnabled) expect(s.aperture, isNull, reason: '$mask');
     }
   });
 

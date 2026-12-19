@@ -373,13 +373,14 @@ class CameraCapabilities {
     List<FlashMode>? flash,
     bool? torch,
     LiveCapabilities? live,
+    List<double>? apertures,
   }) {
     return CameraCapabilities(
       cameraId: cameraId,
       iso: iso == null ? this.iso : iso(),
       exposureTimeNs: exposureTimeNs == null ? this.exposureTimeNs : exposureTimeNs(),
       exposureBias: exposureBias == null ? this.exposureBias : exposureBias(),
-      apertures: apertures,
+      apertures: apertures ?? this.apertures,
       focus: focus ?? this.focus,
       whiteBalance: whiteBalance ?? this.whiteBalance,
       zoom: zoom,
@@ -514,6 +515,7 @@ class ResolvedCaptureSettings {
     this.flash = FlashMode.off,
     this.torch = false,
     this.stabilization,
+    this.aperture,
   });
 
   /// Manual ISO. Both [iso] and [exposureTimeNs] null = automatic exposure.
@@ -539,6 +541,9 @@ class ResolvedCaptureSettings {
   final bool torch;
   final StabilizationMode? stabilization;
 
+  /// f-number to set; only honoured when the camera reports several apertures (CAM-013).
+  final double? aperture;
+
   @override
   bool operator ==(Object other) =>
       other is ResolvedCaptureSettings &&
@@ -554,11 +559,12 @@ class ResolvedCaptureSettings {
       other.zoomRatio == zoomRatio &&
       other.flash == flash &&
       other.torch == torch &&
-      other.stabilization == stabilization;
+      other.stabilization == stabilization &&
+      other.aperture == aperture;
 
   @override
   int get hashCode => Object.hash(iso, exposureTimeNs, exposureBiasEv, aeLock, focusMode, focusDistanceDiopters, afLock,
-      whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization);
+      whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization, aperture);
 }
 
 /// What the device REPORTED it used (CAM-050): values come from the capture result, not from the request.

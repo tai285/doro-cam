@@ -1227,6 +1227,7 @@ class ResolvedCaptureSettingsMessage {
     required this.flash,
     required this.torch,
     this.stabilization,
+    this.aperture,
   });
 
   /// Manual ISO; both [iso] and [exposureTimeNs] null = auto exposure.
@@ -1261,6 +1262,9 @@ class ResolvedCaptureSettingsMessage {
 
   StabilizationModeMessage? stabilization;
 
+  /// f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is.
+  double? aperture;
+
   List<Object?> _toList() {
     return <Object?>[
       iso,
@@ -1276,6 +1280,7 @@ class ResolvedCaptureSettingsMessage {
       flash,
       torch,
       stabilization,
+      aperture,
     ];
   }
 
@@ -1298,6 +1303,7 @@ class ResolvedCaptureSettingsMessage {
       flash: result[10]! as FlashModeMessage,
       torch: result[11]! as bool,
       stabilization: result[12] as StabilizationModeMessage?,
+      aperture: result[13] as double?,
     );
   }
 
@@ -1310,7 +1316,7 @@ class ResolvedCaptureSettingsMessage {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(iso, other.iso) && _deepEquals(exposureTimeNs, other.exposureTimeNs) && _deepEquals(exposureBiasEv, other.exposureBiasEv) && _deepEquals(aeLock, other.aeLock) && _deepEquals(focusMode, other.focusMode) && _deepEquals(focusDistanceDiopters, other.focusDistanceDiopters) && _deepEquals(afLock, other.afLock) && _deepEquals(whiteBalancePreset, other.whiteBalancePreset) && _deepEquals(kelvin, other.kelvin) && _deepEquals(zoomRatio, other.zoomRatio) && _deepEquals(flash, other.flash) && _deepEquals(torch, other.torch) && _deepEquals(stabilization, other.stabilization);
+    return _deepEquals(iso, other.iso) && _deepEquals(exposureTimeNs, other.exposureTimeNs) && _deepEquals(exposureBiasEv, other.exposureBiasEv) && _deepEquals(aeLock, other.aeLock) && _deepEquals(focusMode, other.focusMode) && _deepEquals(focusDistanceDiopters, other.focusDistanceDiopters) && _deepEquals(afLock, other.afLock) && _deepEquals(whiteBalancePreset, other.whiteBalancePreset) && _deepEquals(kelvin, other.kelvin) && _deepEquals(zoomRatio, other.zoomRatio) && _deepEquals(flash, other.flash) && _deepEquals(torch, other.torch) && _deepEquals(stabilization, other.stabilization) && _deepEquals(aperture, other.aperture);
   }
 
   @override
@@ -1319,7 +1325,7 @@ class ResolvedCaptureSettingsMessage {
 
   @override
   String toString() {
-    return 'ResolvedCaptureSettingsMessage(iso: $iso, exposureTimeNs: $exposureTimeNs, exposureBiasEv: $exposureBiasEv, aeLock: $aeLock, focusMode: $focusMode, focusDistanceDiopters: $focusDistanceDiopters, afLock: $afLock, whiteBalancePreset: $whiteBalancePreset, kelvin: $kelvin, zoomRatio: $zoomRatio, flash: $flash, torch: $torch, stabilization: $stabilization)';
+    return 'ResolvedCaptureSettingsMessage(iso: $iso, exposureTimeNs: $exposureTimeNs, exposureBiasEv: $exposureBiasEv, aeLock: $aeLock, focusMode: $focusMode, focusDistanceDiopters: $focusDistanceDiopters, afLock: $afLock, whiteBalancePreset: $whiteBalancePreset, kelvin: $kelvin, zoomRatio: $zoomRatio, flash: $flash, torch: $torch, stabilization: $stabilization, aperture: $aperture)';
   }
 }
 

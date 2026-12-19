@@ -428,6 +428,28 @@ void main() {
       },
     );
     cameraTest(
+      '[CAM-013] a lens with several apertures offers exactly those f-numbers and sends the choice',
+      (tester) async {
+        await pumpCamera(
+          tester,
+          camera: _cameraWith(
+            _full().copyWith(apertures: const <double>[1.5, 2.4]),
+          ),
+        );
+        expect(
+          find.byKey(const Key('readout-aperture'), skipOffstage: false),
+          findsNothing,
+        );
+        await openSheet(tester, const Key('control-aperture'));
+        expect(find.byKey(const Key('aperture-1.5')), findsOneWidget);
+        expect(find.byKey(const Key('aperture-2.4')), findsOneWidget);
+        await tapKey(tester, const Key('aperture-2.4'));
+        expect(env.camera.appliedSettings.last.aperture, 2.4);
+        await tapKey(tester, const Key('sheet-auto'));
+        expect(env.camera.appliedSettings.last.aperture, isNull);
+      },
+    );
+    cameraTest(
       '[MOT-001] LIVE is unavailable on cameras without motion capture, with the reason on tap',
       (tester) async {
         await pumpCamera(

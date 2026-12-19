@@ -308,6 +308,7 @@ class ResolvedCaptureSettingsMessage {
     this.whiteBalancePreset,
     this.kelvin,
     this.stabilization,
+    this.aperture,
   });
 
   /// Manual ISO; both [iso] and [exposureTimeNs] null = auto exposure.
@@ -334,6 +335,9 @@ class ResolvedCaptureSettingsMessage {
   FlashModeMessage flash;
   bool torch;
   StabilizationModeMessage? stabilization;
+
+  /// f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is.
+  double? aperture;
 }
 
 /// What the device reported it actually used (CAM-050). Every value comes from the capture result.

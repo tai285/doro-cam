@@ -391,6 +391,43 @@ void main() {
     });
   });
 
+  group('resolve: aperture', () {
+    const variable = <double>[1.5, 2.4];
+    test('[CAM-013] a lens with several apertures takes the requested one or the nearest, and says so', () {
+      final caps = fullCamera.copyWith(apertures: variable);
+      final exact = resolve(const CaptureIntent(aperture: 2.4), caps);
+      expect(exact.settings.aperture, 2.4);
+      expect(exact.adjustments, isEmpty);
+      final near = resolve(const CaptureIntent(aperture: 1.8), caps);
+      expect(near.settings.aperture, 1.5);
+      expect(near.adjustmentFor(IntentField.aperture)!.reason, AdjustmentReason.outOfRange);
+      expect(near.adjustmentFor(IntentField.aperture)!.message, contains('ƒ/1.5'));
+      final nan = resolve(const CaptureIntent(aperture: double.nan), caps);
+      expect(nan.settings.aperture, 1.5);
+      expect(nan.adjustmentFor(IntentField.aperture), isNotNull);
+      expect(resolve(CaptureIntent.empty, caps).settings.aperture, isNull);
+    });
+
+    test('[CAM-013][CAM-005] a fixed or unreported aperture is never set, with the reason', () {
+      final fixed = resolve(const CaptureIntent(aperture: 4), fullCamera);
+      expect(fixed.settings.aperture, isNull);
+      expect(fixed.adjustmentFor(IntentField.aperture)!.message, contains('fixed at ƒ/1.8'));
+      final none = resolve(const CaptureIntent(aperture: 4), fullCamera.copyWith(apertures: const <double>[]));
+      expect(none.settings.aperture, isNull);
+      expect(none.adjustmentFor(IntentField.aperture)!.reason, AdjustmentReason.unsupported);
+    });
+
+    test('[CAM-013] the aperture survives presets: JSON round trip, merge and clearing', () {
+      const intent = CaptureIntent(aperture: 2.4, iso: 200);
+      expect(CaptureIntent.fromJson(intent.toJson()), intent);
+      expect(CaptureIntent.fromJson(const <String, Object?>{'aperture': 'wide'}).aperture, isNull);
+      expect(const CaptureIntent(aperture: 1.5).merge(const CaptureIntent(aperture: 2.4)).aperture, 2.4);
+      expect(intent.without(<IntentField>{IntentField.aperture}).aperture, isNull);
+      expect(intent.specifiedFields, contains(IntentField.aperture));
+      expect(intent.valueOf(IntentField.aperture), 2.4);
+    });
+  });
+
   group('resolve: whole-function guarantees', () {
     test('[CAM-005] an empty intent on a camera with no capabilities yields safe automatic settings', () {
       final out = r(CaptureIntent.empty, CameraCapabilities.none);
@@ -442,6 +479,11 @@ void main() {
         }
         if (s.fullyManualExposure) {
           expect(s.exposureLocked, isFalse, reason: label);
+        }
+
+        // aperture (CAM-013): only an f-number the lens reports, and only when it reports several
+        if (s.aperture != null) {
+          expect(caps.apertureControllable && caps.apertures.contains(s.aperture), isTrue, reason: label);
         }
 
         // focus

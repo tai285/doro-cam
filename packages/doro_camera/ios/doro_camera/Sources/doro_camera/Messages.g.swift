@@ -1156,6 +1156,8 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
   var flash: FlashModeMessage
   var torch: Bool
   var stabilization: StabilizationModeMessage? = nil
+  /// f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is.
+  var aperture: Double? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -1173,6 +1175,7 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
     let flash = pigeonVar_list[10] as! FlashModeMessage
     let torch = pigeonVar_list[11] as! Bool
     let stabilization: StabilizationModeMessage? = nilOrValue(pigeonVar_list[12])
+    let aperture: Double? = nilOrValue(pigeonVar_list[13])
 
     return ResolvedCaptureSettingsMessage(
       iso: iso,
@@ -1187,7 +1190,8 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
       zoomRatio: zoomRatio,
       flash: flash,
       torch: torch,
-      stabilization: stabilization
+      stabilization: stabilization,
+      aperture: aperture
     )
   }
   func toList() -> [Any?] {
@@ -1205,13 +1209,14 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
       flash,
       torch,
       stabilization,
+      aperture,
     ]
   }
   static func == (lhs: ResolvedCaptureSettingsMessage, rhs: ResolvedCaptureSettingsMessage) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.iso, rhs.iso) && MessagesPigeonInternal.deepEquals(lhs.exposureTimeNs, rhs.exposureTimeNs) && MessagesPigeonInternal.deepEquals(lhs.exposureBiasEv, rhs.exposureBiasEv) && MessagesPigeonInternal.deepEquals(lhs.aeLock, rhs.aeLock) && MessagesPigeonInternal.deepEquals(lhs.focusMode, rhs.focusMode) && MessagesPigeonInternal.deepEquals(lhs.focusDistanceDiopters, rhs.focusDistanceDiopters) && MessagesPigeonInternal.deepEquals(lhs.afLock, rhs.afLock) && MessagesPigeonInternal.deepEquals(lhs.whiteBalancePreset, rhs.whiteBalancePreset) && MessagesPigeonInternal.deepEquals(lhs.kelvin, rhs.kelvin) && MessagesPigeonInternal.deepEquals(lhs.zoomRatio, rhs.zoomRatio) && MessagesPigeonInternal.deepEquals(lhs.flash, rhs.flash) && MessagesPigeonInternal.deepEquals(lhs.torch, rhs.torch) && MessagesPigeonInternal.deepEquals(lhs.stabilization, rhs.stabilization)
+    return MessagesPigeonInternal.deepEquals(lhs.iso, rhs.iso) && MessagesPigeonInternal.deepEquals(lhs.exposureTimeNs, rhs.exposureTimeNs) && MessagesPigeonInternal.deepEquals(lhs.exposureBiasEv, rhs.exposureBiasEv) && MessagesPigeonInternal.deepEquals(lhs.aeLock, rhs.aeLock) && MessagesPigeonInternal.deepEquals(lhs.focusMode, rhs.focusMode) && MessagesPigeonInternal.deepEquals(lhs.focusDistanceDiopters, rhs.focusDistanceDiopters) && MessagesPigeonInternal.deepEquals(lhs.afLock, rhs.afLock) && MessagesPigeonInternal.deepEquals(lhs.whiteBalancePreset, rhs.whiteBalancePreset) && MessagesPigeonInternal.deepEquals(lhs.kelvin, rhs.kelvin) && MessagesPigeonInternal.deepEquals(lhs.zoomRatio, rhs.zoomRatio) && MessagesPigeonInternal.deepEquals(lhs.flash, rhs.flash) && MessagesPigeonInternal.deepEquals(lhs.torch, rhs.torch) && MessagesPigeonInternal.deepEquals(lhs.stabilization, rhs.stabilization) && MessagesPigeonInternal.deepEquals(lhs.aperture, rhs.aperture)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1229,10 +1234,11 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: flash, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: torch, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: stabilization, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: aperture, hasher: &hasher)
   }
 
   public var description: String {
-    return "ResolvedCaptureSettingsMessage(iso: \(String(describing: iso)), exposureTimeNs: \(String(describing: exposureTimeNs)), exposureBiasEv: \(String(describing: exposureBiasEv)), aeLock: \(String(describing: aeLock)), focusMode: \(String(describing: focusMode)), focusDistanceDiopters: \(String(describing: focusDistanceDiopters)), afLock: \(String(describing: afLock)), whiteBalancePreset: \(String(describing: whiteBalancePreset)), kelvin: \(String(describing: kelvin)), zoomRatio: \(String(describing: zoomRatio)), flash: \(String(describing: flash)), torch: \(String(describing: torch)), stabilization: \(String(describing: stabilization)))"
+    return "ResolvedCaptureSettingsMessage(iso: \(String(describing: iso)), exposureTimeNs: \(String(describing: exposureTimeNs)), exposureBiasEv: \(String(describing: exposureBiasEv)), aeLock: \(String(describing: aeLock)), focusMode: \(String(describing: focusMode)), focusDistanceDiopters: \(String(describing: focusDistanceDiopters)), afLock: \(String(describing: afLock)), whiteBalancePreset: \(String(describing: whiteBalancePreset)), kelvin: \(String(describing: kelvin)), zoomRatio: \(String(describing: zoomRatio)), flash: \(String(describing: flash)), torch: \(String(describing: torch)), stabilization: \(String(describing: stabilization)), aperture: \(String(describing: aperture)))"
   }
 }
 

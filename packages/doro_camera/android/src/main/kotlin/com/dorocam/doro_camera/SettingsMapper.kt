@@ -43,6 +43,8 @@ data class RequestParams(
     val requestedWbPreset: WbPresetMessage?,
     val requestedFocusMode: FocusModeMessage,
     val afLockRequested: Boolean,
+    /** `LENS_APERTURE`, set only when the lens reports several apertures and the app chose one (CAM-013). */
+    val aperture: Float? = null,
 )
 
 object SettingsMapper {
@@ -170,7 +172,17 @@ object SettingsMapper {
             requestedWbPreset = settings.whiteBalancePreset,
             requestedFocusMode = focusMode,
             afLockRequested = settings.afLock,
+            aperture = apertureFor(settings.aperture, data.apertures),
         )
+    }
+
+    /**
+     * The reported aperture nearest to [wanted], or null when the lens has a single fixed aperture (CAM-013: the
+     * f-number is then display-only) or the app asked for none. Never a value the lens did not report.
+     */
+    fun apertureFor(wanted: Double?, apertures: List<Float>): Float? {
+        if (wanted == null || !wanted.isFinite() || apertures.size < 2) return null
+        return apertures.minByOrNull { abs(it - wanted) }
     }
 
     fun awbModeFor(preset: WbPresetMessage): Int = when (preset) {

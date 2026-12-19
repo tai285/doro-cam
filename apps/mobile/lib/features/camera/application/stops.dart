@@ -92,6 +92,10 @@ String formatEv(double ev) {
   return '${ev > 0 ? '+' : '−'}$text EV';
 }
 
+/// An f-number as photographers write it: `ƒ/1.8`, `ƒ/4` (CAM-013).
+String formatAperture(double f) =>
+    'ƒ/${f == f.roundToDouble() ? f.toStringAsFixed(0) : f.toStringAsFixed(1)}';
+
 String formatZoom(double zoom) =>
     '${zoom == zoom.roundToDouble() ? zoom.round().toString() : zoom.toStringAsFixed(1)}×';
 

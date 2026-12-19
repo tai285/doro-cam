@@ -102,5 +102,6 @@ CaptureIntent randomIntent(math.Random r) {
     live: coin(0.5) ? null : coin(),
     muteAudio: coin(0.6) ? null : coin(),
     profileId: coin(0.5) ? null : 'natural',
+    aperture: dbl(0.5, 22),
   );
 }
