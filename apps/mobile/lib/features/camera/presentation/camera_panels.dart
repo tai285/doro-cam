@@ -131,6 +131,18 @@ class _ControlPanelState extends ConsumerState<ControlPanel> {
           label: 'Aperture',
           value: 'ƒ/${state.pluginCaps!.apertures.first}',
         ),
+      // Several real apertures: a choice of exactly the f-numbers the lens reports, never an effect (CAM-013).
+      if (showManual && shown(Control.aperture, IntentField.aperture))
+        _ControlChip(
+          key: const Key('control-aperture'),
+          label: 'Aperture',
+          value: settings?.aperture == null
+              ? 'Auto'
+              : formatAperture(settings!.aperture!),
+          auto: settings?.aperture == null,
+          onTap: () => _sheet(const _ApertureSheet()),
+          adjusted: state.result?.adjustmentFor(IntentField.aperture) != null,
+        ),
       if (shown(Control.photoFormat, IntentField.photoFormat))
         _ControlChip(
           key: const Key('control-format'),
@@ -796,6 +808,46 @@ class _ZoomSheet extends ConsumerWidget {
               ),
             ),
           ),
+      ],
+    );
+  }
+}
+
+class _ApertureSheet extends ConsumerWidget {
+  const _ApertureSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(cameraControllerProvider);
+    final controller = ref.read(cameraControllerProvider.notifier);
+    final apertures = <double>[...state.caps.apertures]..sort();
+    return _SheetFrame(
+      title: 'Aperture',
+      field: IntentField.aperture,
+      onAuto: () => controller.adjust(
+        (u) => u.without(<IntentField>{IntentField.aperture}),
+      ),
+      children: <Widget>[
+        Wrap(
+          spacing: 8,
+          children: <Widget>[
+            for (final f in apertures)
+              ChoiceChip(
+                key: Key('aperture-$f'),
+                label: Text(formatAperture(f)),
+                selected: state.settings?.aperture == f,
+                onSelected: (_) => controller.adjust(
+                  (u) => u.merge(CaptureIntent(aperture: f)),
+                ),
+              ),
+          ],
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 8),
+          child: Text(
+            'This lens has a real, adjustable aperture. A smaller opening (bigger number) keeps more in focus and lets in less light.',
+          ),
+        ),
       ],
     );
   }

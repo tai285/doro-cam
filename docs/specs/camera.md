@@ -32,7 +32,7 @@ CameraCapabilities {
   iso:            IntRange?           // null ⇒ no manual ISO
   exposureTime:   DurationRange?      // null ⇒ no manual shutter
   exposureBias:   { range: DoubleRange, step: double }?
-  apertures:      double[]            // usually length 1 ⇒ display only
+  apertures:      double[]            // usually length 1 ⇒ display only; ≥ 2 ⇒ selectable (CAM-013)
   focus:          { auto: bool, continuous: bool, tapToFocus: bool,
                     manual: { minFocusDistanceDiopters, calibration: uncalibrated|approximate|calibrated }? }
   whiteBalance:   { presets: WbPreset[], kelvin: IntRange? }
@@ -65,8 +65,9 @@ Rules:
 2. A requested manual value without a capability becomes auto, with `Adjustment{reason: unsupported}`.
 3. ISO and shutter are independent. If only one is manual on a platform that requires both for custom exposure, the other takes the current auto-metered value at the moment manual engages (documented per platform).
 4. Exposure bias applies only when exposure is not fully manual. Otherwise it is ignored with `Adjustment{reason: notApplicableInManual}`.
-5. The Experience constraints validator runs last. It can reject (e.g. roll finished) with a typed error.
-6. The function is total and deterministic: no exceptions for any input, and it has exhaustive unit tests including property-based tests (random intents × random capabilities ⇒ output within capabilities).
+5. An aperture request is honoured only when `apertures` has two or more values; it snaps to the nearest reported f-number (`outOfRange` when it differs). With one or no reported aperture it becomes `unsupported` and nothing is sent to the lens (CAM-013). On Android the choice is sent as `LENS_APERTURE`, and an applied aperture that differs from the request counts as a mismatch. iOS never reports more than one aperture.
+6. The Experience constraints validator runs last. It can reject (e.g. roll finished) with a typed error.
+7. The function is total and deterministic: no exceptions for any input, and it has exhaustive unit tests including property-based tests (random intents × random capabilities ⇒ output within capabilities).
 
 ## Errors
 

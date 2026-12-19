@@ -171,6 +171,8 @@ void main() {
       expect(original.copyWith(exposureBias: () => null).hasExposureBias, isFalse);
       expect(original.copyWith(torch: false, flash: const <FlashMode>[]).hasFlash, isFalse);
       expect(original.copyWith(live: const LiveCapabilities(supported: false, maxPreBufferMs: 0, audio: false)).live.supported, isFalse);
+      expect(original.copyWith(apertures: const <double>[1.5, 2.4]).apertureControllable, isTrue);
+      expect(original.copyWith().apertures, original.apertures);
       expect(original.copyWith(focus: const FocusCapabilities(auto: false, continuous: false, tapToFocus: false)).focus.auto, isFalse);
       expect(original.copyWith(whiteBalance: const WhiteBalanceCapabilities(presets: <WbPreset>[])).whiteBalance.presets, isEmpty);
     });
@@ -307,6 +309,13 @@ void main() {
       expect(auto.stabilization, isNull);
       expect(auto.focusMode, FocusModeMessage.continuous);
       expect(auto.zoomRatio, 1.0);
+    });
+
+    test('[CAM-013] an aperture crosses the wire only when the app sets one', () {
+      expect(settingsToMessage(const ResolvedCaptureSettings(aperture: 2.4)).aperture, 2.4);
+      expect(settingsToMessage(const ResolvedCaptureSettings()).aperture, isNull);
+      expect(const ResolvedCaptureSettings(aperture: 1.5), isNot(const ResolvedCaptureSettings(aperture: 2.4)));
+      expect(const ResolvedCaptureSettings(aperture: 1.5).hashCode, const ResolvedCaptureSettings(aperture: 1.5).hashCode);
     });
 
     test('resolved settings have value equality', () {
