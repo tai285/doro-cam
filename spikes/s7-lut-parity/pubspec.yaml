@@ -1,0 +1,16 @@
+name: doro_spike_s7
+description: "Spike S7: LUT rendering parity between the Dart reference renderer and ffmpeg lut3d (docs/research/spikes.md). Never imported by production code."
+publish_to: none
+version: 0.0.0
+
+environment:
+  sdk: ^3.13.4
+resolution: workspace
+
+dependencies:
+  doro_cam: any
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
