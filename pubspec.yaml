@@ -7,4 +7,5 @@ environment:
 workspace:
   - apps/mobile
   - packages/doro_camera
+  - spikes/s5-queue-durability
   - spikes/s7-lut-parity

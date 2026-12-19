@@ -1,0 +1,19 @@
+name: doro_spike_s5
+description: "Spike S5: kill-loop harness and integrity checker for the local queue (docs/research/spikes.md). Kept for P5 regression; never imported by production code."
+publish_to: none
+version: 0.0.0
+
+environment:
+  sdk: ^3.13.4
+resolution: workspace
+
+dependencies:
+  crypto: ^3.0.8
+  doro_cam: any
+  drift: ^2.35.4
+  path: ^1.9.1
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
