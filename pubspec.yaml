@@ -7,3 +7,4 @@ environment:
 workspace:
   - apps/mobile
   - packages/doro_camera
+  - spikes/s7-lut-parity
