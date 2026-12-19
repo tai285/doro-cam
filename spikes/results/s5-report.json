@@ -1,0 +1,18 @@
+{
+  "intents": 1358,
+  "committed": 1279,
+  "memories": 1288,
+  "assets": 2814,
+  "issues": [],
+  "issueCounts": {
+    "lostCapture": 0,
+    "phantomMemory": 0,
+    "missingFile": 0,
+    "corruptFile": 0,
+    "orphanDirectory": 0,
+    "unsyncedUpload": 0,
+    "missingOnServer": 0,
+    "duplicateOnServer": 0,
+    "storageMismatch": 0
+  }
+}

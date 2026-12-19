@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: Living · Last updated: 2026-11-14 · Related: [requirements.md](requirements.md), [tasks](../tasks/README.md), ADR-0013, ADR-0016
+Status: Living · Last updated: 2026-12-19 · Related: [requirements.md](requirements.md), [tasks](../tasks/README.md), ADR-0013, ADR-0016
 
 Phases are ordered by dependency and risk. Status values are `not started`, `in progress`, and `done`. Fine-grained tasks exist only for the current and next phases (see [tasks/README.md](../tasks/README.md)). Later phases are refined into task files when they start.
 
@@ -31,7 +31,7 @@ The MVP includes two native camera engines, a GPU look pipeline, motion capture,
 
 | Phase | Name | MVP | Status | Depends on |
 |---|---|---|---|---|
-| P0 | Foundations, test infrastructure and spikes | ✓ | in progress (scaffolds, test infrastructure and WSL workflow done; spikes S1–S7 outstanding) | — |
+| P0 | Foundations, test infrastructure and spikes | ✓ | in progress (scaffolds, test infrastructure and WSL workflow done; spikes S1–S7 run 2026-12-19: S1, S4–S7 done, S3 re-run after an audio fix, S2 awaits an owner decision; FND-T-012 open) | — |
 | P1 | Camera core and local Memories | ✓ | Android built and emulator-verified (capture, local Memory, library); iOS written, unverified. Task entries below are not yet updated | P0 |
 | P2 | Manual controls, Experiences, presets | ✓ | not started | P1 |
 | P3 | Image profile engine | ✓ | not started | P1, S2, S7 |

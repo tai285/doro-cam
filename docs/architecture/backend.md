@@ -1,6 +1,6 @@
 # Backend Architecture (Fastify modular monolith)
 
-Status: Accepted (planned; not yet scaffolded) · Last updated: 2026-09-30 · Related: ADR-0006, ADR-0007, ADR-0010, ADR-0011, ADR-0012
+Status: Accepted (planned; not yet scaffolded) · Last updated: 2026-12-19 · Related: ADR-0006, ADR-0007, ADR-0010, ADR-0011, ADR-0012
 
 ## Shape
 
@@ -64,6 +64,8 @@ A single `AppError` hierarchy maps to the envelope in [specs/api.md](../specs/ap
 | `asset.sanitize` | first non-owner request for an original with location hidden | assetId |
 | `memory.purge` | trash expiry (scheduled daily) | memoryId |
 | `user.delete` | account deletion confirmed | userId |
+
+**Worker resource limits (S6, 2026-12-19; owner to confirm before P8):** run the worker as its own container with `--cpus` at most a third of the host's CPUs and `--memory` of 1 GiB or more, give ffmpeg `-threads` equal to that CPU count, cap renditions at 1080p, and stream ffmpeg output to S3. Measured on a laptop VM, no setting kept API p95 within +20%, so re-measure on the deployment host ([spikes.md](../research/spikes.md#s6--worker-video-processing-isolation)).
 
 Handlers are pure functions of `(job data, deps)` so they can be tested directly. Retries use exponential backoff. After max attempts, the asset or memory is marked `failed` with a reason and the failure is visible in logs.
 

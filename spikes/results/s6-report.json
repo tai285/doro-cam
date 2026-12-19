@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "url": "http://127.0.0.1:3997/readyz",
+    "concurrency": 16,
+    "loadMs": 30000,
+    "source": {
+      "path": "/root/spike-out/s6/source-4k-hevc.mp4",
+      "bytes": 1810729798,
+      "seconds": 60
+    },
+    "cpus": 12
+  },
+  "report": [
+    {
+      "variant": "baseline (no transcode)",
+      "stats": {
+        "requests": 27071,
+        "errors": 0,
+        "rps": 901.7963273529657,
+        "p50Ms": 17.522719000000507,
+        "p95Ms": 24.674705999990692,
+        "p99Ms": 30.39897499998915
+      },
+      "errorKinds": {},
+      "vsBaseline": null,
+      "transcodeFps": null,
+      "peakMemoryMiB": null
+    },
+    {
+      "variant": "ffmpeg, no limits",
+      "stats": {
+        "requests": 7800,
+        "errors": 0,
+        "rps": 259.7920903039315,
+        "p50Ms": 55.88330500002485,
+        "p95Ms": 113.43087199999718,
+        "p99Ms": 136.45555400001467
+      },
+      "errorKinds": {},
+      "vsBaseline": {
+        "baselineP95Ms": 24.674705999990692,
+        "p95Ms": 113.43087199999718,
+        "degradationPct": 359.70505991050095,
+        "errorRatePct": 0,
+        "passes": false
+      },
+      "transcodeFps": 16.46666666666667,
+      "peakMemoryMiB": 2586.26953125
+    },
+    {
+      "variant": "ffmpeg under nice -n 19",
+      "stats": {
+        "requests": 15829,
+        "errors": 0,
+        "rps": 527.2528492059223,
+        "p50Ms": 29.26178900001105,
+        "p95Ms": 44.51135300000897,
+        "p99Ms": 57.09248099999968
+      },
+      "errorKinds": {},
+      "vsBaseline": {
+        "baselineP95Ms": 24.674705999990692,
+        "p95Ms": 44.51135300000897,
+        "degradationPct": 80.39263770772287,
+        "errorRatePct": 0,
+        "passes": false
+      },
+      "transcodeFps": 14.5,
+      "peakMemoryMiB": 2582.8046875
+    },
+    {
+      "variant": "ffmpeg in Docker, --cpus=2 --memory=2g",
+      "stats": {
+        "requests": 13904,
+        "errors": 0,
+        "rps": 461.8580477857786,
+        "p50Ms": 17.47765499999514,
+        "p95Ms": 32.15651199995773,
+        "p99Ms": 1287.7433009999804
+      },
+      "errorKinds": {},
+      "vsBaseline": {
+        "baselineP95Ms": 24.674705999990692,
+        "p95Ms": 32.15651199995773,
+        "degradationPct": 30.32176350944104,
+        "errorRatePct": 0,
+        "passes": false
+      },
+      "transcodeFps": 0.2,
+      "peakMemoryMiB": 2048
+    }
+  ]
+}

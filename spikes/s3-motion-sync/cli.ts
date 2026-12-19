@@ -1,6 +1,6 @@
 /**
  * node s3-motion-sync/cli.ts <dir>
- * <dir> holds manifest.json written by MotionSyncSpikeInstrumentedTest (pulled from the emulator) and the
+ * <dir> holds manifest.json written by SpikeMeasurementsInstrumentedTest (pulled from the emulator) and the
  * clips and stills it names. Prints a JSON summary and exits 1 if the S3 criteria are not met.
  */
 import { readFileSync, writeFileSync } from 'node:fs';

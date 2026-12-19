@@ -1,0 +1,2079 @@
+{
+  "device": {
+    "manufacturer": "Google",
+    "model": "sdk_gphone64_x86_64",
+    "product": "sdk_gphone64_x86_64",
+    "sdk": 35,
+    "fingerprint": "google\/sdk_gphone64_x86_64\/emu64xa:15\/AE3A.240806.043\/12960925:userdebug\/dev-keys"
+  },
+  "cameras": [
+    {
+      "id": "0",
+      "physicalOf": null,
+      "keys": {
+        "android.colorCorrection.availableAberrationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.aeAvailableAntibandingModes": [
+          0,
+          3
+        ],
+        "android.control.aeAvailableModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.control.aeAvailableTargetFpsRanges": [
+          [
+            15,
+            15
+          ],
+          [
+            5,
+            30
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            30,
+            30
+          ]
+        ],
+        "android.control.aeCompensationRange": [
+          -9,
+          9
+        ],
+        "android.control.aeCompensationStep": 0.3333333333333333,
+        "android.control.aeLockAvailable": true,
+        "android.control.afAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.autoframingAvailable": false,
+        "android.control.availableEffects": [
+          0
+        ],
+        "android.control.availableExtendedSceneModeCapabilities": [
+          "(mode:0, maxStreamingSize:0 x 0, zoomRatio: 1.000000-10.000000)",
+          "(mode:1, maxStreamingSize:1856 x 1392, zoomRatio: 1.000000-4.000000)",
+          "(mode:64, maxStreamingSize:1856 x 1392, zoomRatio: 1.000000-4.000000)"
+        ],
+        "android.control.availableModes": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "android.control.availableSceneModes": [
+          1
+        ],
+        "android.control.availableSettingsOverrides": [
+          0,
+          1
+        ],
+        "android.control.availableVideoStabilizationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.awbAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8
+        ],
+        "android.control.awbLockAvailable": true,
+        "android.control.maxRegionsAe": 1,
+        "android.control.maxRegionsAf": 1,
+        "android.control.maxRegionsAwb": 0,
+        "android.control.postRawSensitivityBoostRange": [
+          100,
+          100
+        ],
+        "android.control.zoomRatioRange": [
+          1,
+          10
+        ],
+        "android.edge.availableEdgeModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.flash.info.available": true,
+        "android.hotPixel.availableHotPixelModes": [
+          0,
+          1,
+          2
+        ],
+        "android.info.supportedHardwareLevel": 3,
+        "android.jpeg.availableThumbnailSizes": [
+          [
+            0,
+            0
+          ],
+          [
+            160,
+            120
+          ],
+          [
+            320,
+            240
+          ]
+        ],
+        "android.lens.facing": 1,
+        "android.lens.info.availableApertures": [
+          2.799999952316284
+        ],
+        "android.lens.info.availableFilterDensities": [
+          0
+        ],
+        "android.lens.info.availableFocalLengths": [
+          3.299999952316284
+        ],
+        "android.lens.info.availableOpticalStabilization": [
+          0
+        ],
+        "android.lens.info.focusDistanceCalibration": 1,
+        "android.lens.info.hyperfocalDistance": 0.2,
+        "android.lens.info.minimumFocusDistance": 20,
+        "android.noiseReduction.availableNoiseReductionModes": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "android.reprocess.maxCaptureStall": 2,
+        "android.request.availableCapabilities": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          4,
+          7,
+          3,
+          18,
+          19,
+          20
+        ],
+        "android.request.availableColorSpaceProfiles": "android.hardware.camera2.params.ColorSpaceProfiles@db784f9",
+        "android.request.availableDynamicRangeProfiles": "android.hardware.camera2.params.DynamicRangeProfiles@33dac3e",
+        "android.request.maxNumInputStreams": 1,
+        "android.request.maxNumOutputProc": 3,
+        "android.request.maxNumOutputProcStalling": 1,
+        "android.request.maxNumOutputRaw": 1,
+        "android.request.partialResultCount": 2,
+        "android.request.pipelineMaxDepth": 8,
+        "android.scaler.availableMaxDigitalZoom": 10,
+        "android.scaler.availableRotateAndCropModes": [
+          0,
+          1,
+          4
+        ],
+        "android.scaler.croppingType": 0,
+        "android.scaler.mandatoryConcurrentStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@e88a0251",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a54d062e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2843897e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@541321f4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb1d465f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b7494bdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@22314bdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@21e865dd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1e3c65dd"
+        ],
+        "android.scaler.mandatoryPreviewStabilizationOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@73b83b9f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7ad43b9f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@40f65681",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f57d14c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dd2bfb52",
+          "android.hardware.camera2.params.MandatoryStreamCombination@db3e0f22",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8f07e41d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b4a3e41d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a797e41d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ba6be41d"
+        ],
+        "android.scaler.mandatoryStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ea137f8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ec04c691",
+          "android.hardware.camera2.params.MandatoryStreamCombination@988a5149",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a5f96e0e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f146f293",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cde802e9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2268f447",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f1e220eb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3e3c8482",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5d10db73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d24bbaa3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2f8b92e2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3aa1d7bf",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6835942",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1fb9a73f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b0730152",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4c6f5737",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a4065b72",
+          "android.hardware.camera2.params.MandatoryStreamCombination@bf29a73f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2e30152",
+          "android.hardware.camera2.params.MandatoryStreamCombination@deff5737",
+          "android.hardware.camera2.params.MandatoryStreamCombination@18965b72",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6cafcb6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a7a69c54",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d6fd04ba",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d612dcb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e8f07af2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ccda5b7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@82edb2e6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4c352ca1",
+          "android.hardware.camera2.params.MandatoryStreamCombination@963a98bf",
+          "android.hardware.camera2.params.MandatoryStreamCombination@83c0298e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b82bf32b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@716d5d66",
+          "android.hardware.camera2.params.MandatoryStreamCombination@87c8ca05",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b5b9776",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8963d4b7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@14b0298e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c258ca05",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ebf80f3b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@87c99ee6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@30ef0767",
+          "android.hardware.camera2.params.MandatoryStreamCombination@187c8299",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ee4d60b0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ecc68d38",
+          "android.hardware.camera2.params.MandatoryStreamCombination@50415e3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6bb70837",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dd4a2ee6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a02e73e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9bb80b6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@92a519d4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d712dd3c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4bda2ee6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ce92e73e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@56c80b6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d63519d4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1b82dd3c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c7f689dc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f56d87e8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1564e6fd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2ef4eac4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ffd4e6fd"
+        ],
+        "android.scaler.mandatoryTenBitOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ea137f8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4565149",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b236832",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4e721468",
+          "android.hardware.camera2.params.MandatoryStreamCombination@48f3cb2d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3e3c8482",
+          "android.hardware.camera2.params.MandatoryStreamCombination@29234500",
+          "android.hardware.camera2.params.MandatoryStreamCombination@68494ae2"
+        ],
+        "android.scaler.mandatoryUseCaseStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@11283775",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cb5f382d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ed33bbb9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@99eee50d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@79654e55",
+          "android.hardware.camera2.params.MandatoryStreamCombination@bdc28b73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cf0efb0a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@656b0dd0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@948a083e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7bd5bed8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7db8cea0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb27cc4e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e03828a5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3973a4e9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3faec109",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d405dd8a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cf44c524",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3e5ec605",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1c8e0b73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@362c1e73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a07075d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b0d68d52",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2003bfa5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5befdae7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7bc8fa77"
+        ],
+        "android.scaler.streamConfigurationMap": {
+          "outputFormats": [
+            1,
+            32,
+            256,
+            34,
+            35,
+            54,
+            4101
+          ],
+          "outputSizesByFormat": {
+            "1": [
+              "1600x1200"
+            ],
+            "32": [
+              "1856x1392"
+            ],
+            "256": [
+              "1856x1392",
+              "1280x720",
+              "160x120",
+              "320x240",
+              "640x480",
+              "176x144",
+              "1024x768"
+            ],
+            "34": [
+              "160x120",
+              "320x240",
+              "640x480",
+              "1280x720",
+              "1856x1392",
+              "176x144",
+              "1024x768"
+            ],
+            "35": [
+              "160x120",
+              "320x240",
+              "640x480",
+              "1280x720",
+              "1856x1392",
+              "176x144",
+              "1024x768"
+            ],
+            "54": [
+              "160x120",
+              "320x240",
+              "640x480",
+              "1280x720",
+              "1856x1392",
+              "176x144",
+              "1024x768"
+            ],
+            "4101": [
+              "160x120",
+              "320x240",
+              "640x480",
+              "1280x720",
+              "1856x1392",
+              "176x144",
+              "1024x768"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.sensor.availableTestPatternModes": [
+          0,
+          1,
+          5
+        ],
+        "android.sensor.blackLevelPattern": "BlackLevelPattern([64, 64], [64, 64])",
+        "android.sensor.calibrationTransform1": "ColorSpaceTransform([128\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 128\/128])",
+        "android.sensor.colorTransform1": "ColorSpaceTransform([3209\/1024, -1655\/1024, -502\/1024], [-1002\/1024, 1962\/1024, 34\/1024], [73\/1024, -234\/1024, 1438\/1024])",
+        "android.sensor.forwardMatrix1": "ColorSpaceTransform([446\/1024, 394\/1024, 146\/1024], [227\/1024, 734\/1024, 62\/1024], [14\/1024, 99\/1024, 731\/1024])",
+        "android.sensor.info.activeArraySize": [
+          0,
+          0,
+          1856,
+          1392
+        ],
+        "android.sensor.info.colorFilterArrangement": 0,
+        "android.sensor.info.exposureTimeRange": [
+          1000,
+          300000000
+        ],
+        "android.sensor.info.maxFrameDuration": 300000000,
+        "android.sensor.info.physicalSize": [
+          3.200000047683716,
+          2.4000000953674316
+        ],
+        "android.sensor.info.pixelArraySize": [
+          1856,
+          1392
+        ],
+        "android.sensor.info.preCorrectionActiveArraySize": [
+          0,
+          0,
+          1856,
+          1392
+        ],
+        "android.sensor.info.sensitivityRange": [
+          100,
+          1600
+        ],
+        "android.sensor.info.timestampSource": 1,
+        "android.sensor.info.whiteLevel": 4000,
+        "android.sensor.maxAnalogSensitivity": 1600,
+        "android.sensor.orientation": 90,
+        "android.sensor.referenceIlluminant1": 23,
+        "android.shading.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableFaceDetectModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableHotPixelMapModes": [
+          false,
+          true
+        ],
+        "android.statistics.info.availableLensShadingMapModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.maxFaceCount": 8,
+        "android.sync.maxLatency": 0,
+        "android.tonemap.availableToneMapModes": [
+          0,
+          1,
+          2
+        ],
+        "android.tonemap.maxCurvePoints": 128,
+        "com.google.internal.hdrplus.PayloadFrames": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "1",
+      "physicalOf": null,
+      "keys": {
+        "android.colorCorrection.availableAberrationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.aeAvailableAntibandingModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.control.aeAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.aeAvailableTargetFpsRanges": [
+          [
+            15,
+            15
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            30,
+            30
+          ]
+        ],
+        "android.control.aeCompensationRange": [
+          -24,
+          24
+        ],
+        "android.control.aeCompensationStep": 0.16666666666666666,
+        "android.control.aeLockAvailable": true,
+        "android.control.afAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.autoframingAvailable": true,
+        "android.control.availableEffects": [
+          0
+        ],
+        "android.control.availableExtendedSceneModeCapabilities": [
+          "(mode:0, maxStreamingSize:0 x 0, zoomRatio: 1.000000-12.931958)",
+          "(mode:1, maxStreamingSize:1920 x 1080, zoomRatio: 2.000000-2.000000)",
+          "(mode:2, maxStreamingSize:1920 x 1440, zoomRatio: 1.000000-1.000000)"
+        ],
+        "android.control.availableModes": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "android.control.availableSceneModes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          18
+        ],
+        "android.control.availableSettingsOverrides": [
+          0,
+          1
+        ],
+        "android.control.availableVideoStabilizationModes": [
+          0
+        ],
+        "android.control.awbAvailableModes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        "android.control.awbLockAvailable": true,
+        "android.control.maxRegionsAe": 1,
+        "android.control.maxRegionsAf": 1,
+        "android.control.maxRegionsAwb": 0,
+        "android.control.postRawSensitivityBoostRange": [
+          100,
+          100
+        ],
+        "android.control.zoomRatioRange": [
+          1,
+          12.931958
+        ],
+        "android.distortionCorrection.availableModes": [
+          0
+        ],
+        "android.edge.availableEdgeModes": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "android.flash.info.available": true,
+        "android.hotPixel.availableHotPixelModes": [
+          0,
+          1,
+          2
+        ],
+        "android.info.supportedHardwareLevel": 1,
+        "android.jpeg.availableThumbnailSizes": [
+          [
+            0,
+            0
+          ],
+          [
+            176,
+            144
+          ],
+          [
+            240,
+            144
+          ],
+          [
+            256,
+            144
+          ],
+          [
+            240,
+            160
+          ],
+          [
+            256,
+            154
+          ],
+          [
+            246,
+            184
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            320,
+            240
+          ]
+        ],
+        "android.lens.distortion": [
+          0.08807812631130219,
+          -0.226173534989357,
+          0.164605051279068,
+          0,
+          0
+        ],
+        "android.lens.facing": 0,
+        "android.lens.info.availableApertures": [
+          1.7300000190734863
+        ],
+        "android.lens.info.availableFilterDensities": [
+          0
+        ],
+        "android.lens.info.availableFocalLengths": [
+          4.380000114440918
+        ],
+        "android.lens.info.availableOpticalStabilization": [
+          0
+        ],
+        "android.lens.info.focusDistanceCalibration": 1,
+        "android.lens.info.hyperfocalDistance": 0.2524968,
+        "android.lens.info.minimumFocusDistance": 10.204082,
+        "android.lens.intrinsicCalibration": [
+          3225.774169921875,
+          3225.774169921875,
+          960.5042724609375,
+          540.467041015625,
+          0
+        ],
+        "android.lens.poseReference": 0,
+        "android.lens.poseRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "android.lens.poseTranslation": [
+          -0,
+          -0,
+          -0
+        ],
+        "android.logicalMultiCamera.sensorSyncType": 1,
+        "android.noiseReduction.availableNoiseReductionModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.reprocess.maxCaptureStall": 2,
+        "android.request.availableCapabilities": [
+          0,
+          5,
+          1,
+          6,
+          2,
+          11,
+          4,
+          16,
+          7,
+          3,
+          17,
+          18,
+          19,
+          20
+        ],
+        "android.request.availableColorSpaceProfiles": "android.hardware.camera2.params.ColorSpaceProfiles@1b16a9f",
+        "android.request.availableDynamicRangeProfiles": "android.hardware.camera2.params.DynamicRangeProfiles@d0107ec",
+        "android.request.maxNumInputStreams": 1,
+        "android.request.maxNumOutputProc": 3,
+        "android.request.maxNumOutputProcStalling": 2,
+        "android.request.maxNumOutputRaw": 1,
+        "android.request.partialResultCount": 2,
+        "android.request.pipelineMaxDepth": 8,
+        "android.scaler.availableMaxDigitalZoom": 12.931958,
+        "android.scaler.availableRotateAndCropModes": [
+          0
+        ],
+        "android.scaler.croppingType": 0,
+        "android.scaler.mandatoryConcurrentStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@ef921d1b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a4551964",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2b5b9634",
+          "android.hardware.camera2.params.MandatoryStreamCombination@517b213e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fa054695",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b0514b16",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d094b16",
+          "android.hardware.camera2.params.MandatoryStreamCombination@22f06517",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1b046517"
+        ],
+        "android.scaler.mandatoryMaximumResolutionStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@e35a4b08",
+          "android.hardware.camera2.params.MandatoryStreamCombination@606c097f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e9069d7a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c88e6802",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6f9d6209",
+          "android.hardware.camera2.params.MandatoryStreamCombination@795a2cc6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@60ae9e74",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ab3e16e2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4b11d5b6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@72729e74",
+          "android.hardware.camera2.params.MandatoryStreamCombination@595a16e2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7975d5b6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@db46fd04",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c422a9cc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@28d58e7e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4387504a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@752bffd2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a6ba0ffc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@90aaf0ff",
+          "android.hardware.camera2.params.MandatoryStreamCombination@41feffb7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@87bd4db",
+          "android.hardware.camera2.params.MandatoryStreamCombination@65984cdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1eceb50b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d028b18",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b67d440e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b1b9218f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3baa8559"
+        ],
+        "android.scaler.mandatoryStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@cb1aebdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c614a1c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@16398d6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8286dd81",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3649411c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c17af9c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@14f20f67",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dfbc2e9d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b15dd0f2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d6718f03",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2972eed3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d2fda811",
+          "android.hardware.camera2.params.MandatoryStreamCombination@41afed4c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9d4d5734",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e2ae9929",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7c15349d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@763962f8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dd328c04",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f24e9929",
+          "android.hardware.camera2.params.MandatoryStreamCombination@98b5349d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5a9962f8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@75928c04",
+          "android.hardware.camera2.params.MandatoryStreamCombination@eaf3ba80",
+          "android.hardware.camera2.params.MandatoryStreamCombination@342aedb9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@45017557",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9a1aa94b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4503fe72",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9ab62137",
+          "android.hardware.camera2.params.MandatoryStreamCombination@df23bc90",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2710bc5e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8d1f0840",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6e4955fe",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ac0fbcc6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@27b9128b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@298c1d73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f9a9d6ed",
+          "android.hardware.camera2.params.MandatoryStreamCombination@19c9952c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ae955fe",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f02c1d73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f6e01071",
+          "android.hardware.camera2.params.MandatoryStreamCombination@89346ce7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@20e2f566",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fd4f7533",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5796971a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8f57a92",
+          "android.hardware.camera2.params.MandatoryStreamCombination@47d93b02",
+          "android.hardware.camera2.params.MandatoryStreamCombination@44fa26d6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c93c5a7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5dc7ba94",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4a7d56c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@28505f35",
+          "android.hardware.camera2.params.MandatoryStreamCombination@be279bdd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e133c5a7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8467ba94",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a2dd56c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@80305f35",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6879bdd"
+        ],
+        "android.scaler.mandatoryTenBitOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@cb1aebdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9eed8d6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e09c5bdb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@91c4d1eb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8ba50eae",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c5d1cf52",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c36b91bb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ba10b211"
+        ],
+        "android.scaler.mandatoryUseCaseStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@114ca0ae",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c8fbaff6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6ee0b292",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1f1dec26",
+          "android.hardware.camera2.params.MandatoryStreamCombination@53752903",
+          "android.hardware.camera2.params.MandatoryStreamCombination@33715757",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ab5272e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ebd8d1f4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1131d41a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f56662fc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@66c77d2f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7abbda3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@14597cd5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@bf12f099",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a343a29",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5e99ac67",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3188b4c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cbcb9efb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@917d8ff3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8be9468d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@df7c83dd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@77d93edd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d4758556",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3d61e014",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4696f401",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d3df55cc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cb61c895",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8fe47232",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f9e30837",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8bee8abc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ae04b9af",
+          "android.hardware.camera2.params.MandatoryStreamCombination@41936b92",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7b7edcb5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@89a0eb2b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@211181f4"
+        ],
+        "android.scaler.multiResolutionStreamConfigurationMap": "MultiResolutionStreamConfigurationMap(Outputs([JPEG:[w:1920, h:1440, id:4], [w:2048, h:1536, id:5]][PRIVATE:[w:1920, h:1440, id:4], [w:2048, h:1536, id:5]][YUV_420_888:[w:1920, h:1440, id:4], [w:2048, h:1536, id:5]]),Inputs([PRIVATE:[w:1920, h:1440, id:4], [w:2048, h:1536, id:5]][YUV_420_888:[w:1920, h:1440, id:4], [w:2048, h:1536, id:5]]))",
+        "android.scaler.streamConfigurationMap": {
+          "outputFormats": [
+            32,
+            256,
+            34,
+            35,
+            54
+          ],
+          "outputSizesByFormat": {
+            "32": [
+              "1920x1440"
+            ],
+            "256": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240"
+            ],
+            "34": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "35": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "54": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.scaler.streamConfigurationMapMaximumResolution": {
+          "outputFormats": [
+            32,
+            256,
+            35
+          ],
+          "outputSizesByFormat": {
+            "32": [
+              "6048x4024"
+            ],
+            "256": [
+              "6048x4024"
+            ],
+            "35": [
+              "6048x4024"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.sensor.availableTestPatternModes": [
+          0,
+          5
+        ],
+        "android.sensor.blackLevelPattern": "BlackLevelPattern([64, 64], [64, 64])",
+        "android.sensor.calibrationTransform1": "ColorSpaceTransform([58\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 85\/128])",
+        "android.sensor.calibrationTransform2": "ColorSpaceTransform([84\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 45\/128])",
+        "android.sensor.colorTransform1": "ColorSpaceTransform([221\/128, -105\/128, -34\/128], [-124\/128, 240\/128, 5\/128], [5\/128, -19\/128, 99\/128])",
+        "android.sensor.colorTransform2": "ColorSpaceTransform([360\/128, -249\/128, -63\/128], [-137\/128, 279\/128, -1\/128], [7\/128, -18\/128, 159\/128])",
+        "android.sensor.forwardMatrix1": "ColorSpaceTransform([56\/128, 49\/128, 18\/128], [28\/128, 92\/128, 8\/128], [2\/128, 12\/128, 91\/128])",
+        "android.sensor.forwardMatrix2": "ColorSpaceTransform([56\/128, 49\/128, 18\/128], [28\/128, 92\/128, 8\/128], [2\/128, 12\/128, 91\/128])",
+        "android.sensor.info.activeArraySize": [
+          0,
+          0,
+          1920,
+          1440
+        ],
+        "android.sensor.info.colorFilterArrangement": 0,
+        "android.sensor.info.exposureTimeRange": [
+          13611,
+          10319000832
+        ],
+        "android.sensor.info.lensShadingApplied": true,
+        "android.sensor.info.maxFrameDuration": 1319055264,
+        "android.sensor.info.physicalSize": [
+          5.644800186157227,
+          4.23360013961792
+        ],
+        "android.sensor.info.pixelArraySize": [
+          1920,
+          1440
+        ],
+        "android.sensor.info.preCorrectionActiveArraySize": [
+          0,
+          0,
+          1920,
+          1440
+        ],
+        "android.sensor.info.sensitivityRange": [
+          100,
+          1000
+        ],
+        "android.sensor.info.timestampSource": 1,
+        "android.sensor.info.whiteLevel": 1023,
+        "android.sensor.maxAnalogSensitivity": 444,
+        "android.sensor.orientation": 270,
+        "android.sensor.referenceIlluminant1": 21,
+        "android.sensor.referenceIlluminant2": 17,
+        "android.shading.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableFaceDetectModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableHotPixelMapModes": [
+          false
+        ],
+        "android.statistics.info.availableLensShadingMapModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.maxFaceCount": 10,
+        "android.sync.maxLatency": 0,
+        "android.tonemap.availableToneMapModes": [
+          0,
+          1,
+          2
+        ],
+        "android.tonemap.maxCurvePoints": 64,
+        "com.google.hal.logicalcamera.DefaultPhysicalCamId": [
+          5
+        ],
+        "com.google.internal.hdrplus.PayloadFrames": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "physicalOf": "1",
+      "keys": {
+        "android.colorCorrection.availableAberrationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.aeAvailableAntibandingModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.control.aeAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.aeAvailableTargetFpsRanges": [
+          [
+            15,
+            15
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            30,
+            30
+          ]
+        ],
+        "android.control.aeCompensationRange": [
+          -24,
+          24
+        ],
+        "android.control.aeCompensationStep": 0.16666666666666666,
+        "android.control.aeLockAvailable": true,
+        "android.control.afAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.availableEffects": [
+          0
+        ],
+        "android.control.availableExtendedSceneModeCapabilities": [
+          "(mode:0, maxStreamingSize:0 x 0, zoomRatio: 1.000000-8.000000)",
+          "(mode:1, maxStreamingSize:1920 x 1080, zoomRatio: 2.000000-2.000000)",
+          "(mode:2, maxStreamingSize:1920 x 1440, zoomRatio: 1.000000-1.000000)"
+        ],
+        "android.control.availableModes": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "android.control.availableSceneModes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          18
+        ],
+        "android.control.availableSettingsOverrides": [
+          0,
+          1
+        ],
+        "android.control.availableVideoStabilizationModes": [
+          0
+        ],
+        "android.control.awbAvailableModes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        "android.control.awbLockAvailable": true,
+        "android.control.maxRegionsAe": 1,
+        "android.control.maxRegionsAf": 1,
+        "android.control.maxRegionsAwb": 0,
+        "android.control.postRawSensitivityBoostRange": [
+          100,
+          100
+        ],
+        "android.control.zoomRatioRange": [
+          1,
+          8
+        ],
+        "android.distortionCorrection.availableModes": [
+          0
+        ],
+        "android.edge.availableEdgeModes": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "android.flash.info.available": true,
+        "android.hotPixel.availableHotPixelModes": [
+          0,
+          1,
+          2
+        ],
+        "android.info.supportedHardwareLevel": 1,
+        "android.jpeg.availableThumbnailSizes": [
+          [
+            0,
+            0
+          ],
+          [
+            176,
+            144
+          ],
+          [
+            240,
+            144
+          ],
+          [
+            256,
+            144
+          ],
+          [
+            240,
+            160
+          ],
+          [
+            256,
+            154
+          ],
+          [
+            246,
+            184
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            320,
+            240
+          ]
+        ],
+        "android.lens.distortion": [
+          0.08807812631130219,
+          -0.226173534989357,
+          0.164605051279068,
+          0,
+          0
+        ],
+        "android.lens.facing": 0,
+        "android.lens.info.availableApertures": [
+          1.7300000190734863
+        ],
+        "android.lens.info.availableFilterDensities": [
+          0
+        ],
+        "android.lens.info.availableFocalLengths": [
+          4.380000114440918
+        ],
+        "android.lens.info.availableOpticalStabilization": [
+          0,
+          1
+        ],
+        "android.lens.info.focusDistanceCalibration": 1,
+        "android.lens.info.hyperfocalDistance": 0.2524968,
+        "android.lens.info.minimumFocusDistance": 10.204082,
+        "android.lens.intrinsicCalibration": [
+          3225.774169921875,
+          3225.774169921875,
+          960.5042724609375,
+          540.467041015625,
+          0
+        ],
+        "android.lens.poseReference": 0,
+        "android.lens.poseRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "android.lens.poseTranslation": [
+          -0,
+          -0,
+          -0
+        ],
+        "android.noiseReduction.availableNoiseReductionModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.reprocess.maxCaptureStall": 2,
+        "android.request.availableCapabilities": [
+          0,
+          5,
+          1,
+          6,
+          2,
+          4,
+          16,
+          7,
+          3,
+          17,
+          18
+        ],
+        "android.request.availableDynamicRangeProfiles": "android.hardware.camera2.params.DynamicRangeProfiles@66277b5",
+        "android.request.maxNumInputStreams": 1,
+        "android.request.maxNumOutputProc": 3,
+        "android.request.maxNumOutputProcStalling": 2,
+        "android.request.maxNumOutputRaw": 1,
+        "android.request.partialResultCount": 2,
+        "android.request.pipelineMaxDepth": 8,
+        "android.scaler.availableMaxDigitalZoom": 8,
+        "android.scaler.availableRotateAndCropModes": [
+          0
+        ],
+        "android.scaler.croppingType": 0,
+        "android.scaler.mandatoryMaximumResolutionStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@e35a4b08",
+          "android.hardware.camera2.params.MandatoryStreamCombination@606c097f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e9069d7a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c88e6802",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6f9d6209",
+          "android.hardware.camera2.params.MandatoryStreamCombination@795a2cc6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e11a3124",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2842b9b2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c86d7ae6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@eda63124",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dc36b9b2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fc197ae6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@db46fd04",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c422a9cc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@bd14800",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4387504a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@752bffd2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cbb6c982",
+          "android.hardware.camera2.params.MandatoryStreamCombination@90aaf0ff",
+          "android.hardware.camera2.params.MandatoryStreamCombination@41feffb7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@257712a5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@65984cdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1eceb50b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d028b18",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b67d440e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b1b9218f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3baa8559"
+        ],
+        "android.scaler.mandatoryStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@cb1aebdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fb116669",
+          "android.hardware.camera2.params.MandatoryStreamCombination@16398d6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a7829b3f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d54507a2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c17af9c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@14f20f67",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3abbef73",
+          "android.hardware.camera2.params.MandatoryStreamCombination@32ae7fa2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6b8a2053",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a6d94183",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5054d0b9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@958e95e4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7e4296da",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c7a2d7c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5f10f563",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1334a306",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f83642aa",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d742d7c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7bb0f563",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7794a306",
+          "android.hardware.camera2.params.MandatoryStreamCombination@909642aa",
+          "android.hardware.camera2.params.MandatoryStreamCombination@eaf3ba80",
+          "android.hardware.camera2.params.MandatoryStreamCombination@342aedb9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@45017557",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9a1aa94b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4503fe72",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9ab62137",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f82c7d7e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2710bc5e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8d1f0840",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e9f52b2e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ac0fbcc6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@27b9128b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4eb0d3dd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f9a9d6ed",
+          "android.hardware.camera2.params.MandatoryStreamCombination@19c9952c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d4152b2e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1550d3dd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f6e01071",
+          "android.hardware.camera2.params.MandatoryStreamCombination@89346ce7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@20e2f566",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fd4f7533",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5796971a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8f57a92",
+          "android.hardware.camera2.params.MandatoryStreamCombination@db46c7ac",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c87dda78",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c93c5a7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5dc7ba94",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4a7d56c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@add4ab5b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@22bb6fb3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e133c5a7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8467ba94",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a2dd56c7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5b4ab5b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@851b6fb3"
+        ],
+        "android.scaler.mandatoryTenBitOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@cb1aebdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9eed8d6d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6318a76d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@91c4d1eb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8ba50eae",
+          "android.hardware.camera2.params.MandatoryStreamCombination@32ae7fa2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@87f9bbbb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2254d0b9"
+        ],
+        "android.scaler.streamConfigurationMap": {
+          "outputFormats": [
+            32,
+            256,
+            34,
+            35,
+            54
+          ],
+          "outputSizesByFormat": {
+            "32": [
+              "1920x1440"
+            ],
+            "256": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "34": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "35": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "54": [
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.scaler.streamConfigurationMapMaximumResolution": {
+          "outputFormats": [
+            32,
+            256,
+            35
+          ],
+          "outputSizesByFormat": {
+            "32": [
+              "6048x4024"
+            ],
+            "256": [
+              "6048x4024"
+            ],
+            "35": [
+              "6048x4024"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.sensor.availableTestPatternModes": [
+          0,
+          5
+        ],
+        "android.sensor.blackLevelPattern": "BlackLevelPattern([64, 64], [64, 64])",
+        "android.sensor.calibrationTransform1": "ColorSpaceTransform([58\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 85\/128])",
+        "android.sensor.calibrationTransform2": "ColorSpaceTransform([84\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 45\/128])",
+        "android.sensor.colorTransform1": "ColorSpaceTransform([221\/128, -105\/128, -34\/128], [-124\/128, 240\/128, 5\/128], [5\/128, -19\/128, 99\/128])",
+        "android.sensor.colorTransform2": "ColorSpaceTransform([360\/128, -249\/128, -63\/128], [-137\/128, 279\/128, -1\/128], [7\/128, -18\/128, 159\/128])",
+        "android.sensor.forwardMatrix1": "ColorSpaceTransform([56\/128, 49\/128, 18\/128], [28\/128, 92\/128, 8\/128], [2\/128, 12\/128, 91\/128])",
+        "android.sensor.forwardMatrix2": "ColorSpaceTransform([56\/128, 49\/128, 18\/128], [28\/128, 92\/128, 8\/128], [2\/128, 12\/128, 91\/128])",
+        "android.sensor.info.activeArraySize": [
+          0,
+          0,
+          1920,
+          1440
+        ],
+        "android.sensor.info.colorFilterArrangement": 0,
+        "android.sensor.info.exposureTimeRange": [
+          13611,
+          10319000832
+        ],
+        "android.sensor.info.lensShadingApplied": true,
+        "android.sensor.info.maxFrameDuration": 1319055264,
+        "android.sensor.info.physicalSize": [
+          5.644800186157227,
+          4.23360013961792
+        ],
+        "android.sensor.info.pixelArraySize": [
+          1920,
+          1440
+        ],
+        "android.sensor.info.preCorrectionActiveArraySize": [
+          0,
+          0,
+          1920,
+          1440
+        ],
+        "android.sensor.info.sensitivityRange": [
+          100,
+          1000
+        ],
+        "android.sensor.info.timestampSource": 1,
+        "android.sensor.info.whiteLevel": 1023,
+        "android.sensor.maxAnalogSensitivity": 444,
+        "android.sensor.orientation": 270,
+        "android.sensor.referenceIlluminant1": 21,
+        "android.sensor.referenceIlluminant2": 17,
+        "android.shading.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableFaceDetectModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableHotPixelMapModes": [
+          false
+        ],
+        "android.statistics.info.availableLensShadingMapModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.maxFaceCount": 10,
+        "android.sync.maxLatency": 0,
+        "android.tonemap.availableToneMapModes": [
+          0,
+          1,
+          2
+        ],
+        "android.tonemap.maxCurvePoints": 64,
+        "com.google.internal.hdrplus.PayloadFrames": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "physicalOf": "1",
+      "keys": {
+        "android.colorCorrection.availableAberrationModes": [
+          0,
+          1,
+          2
+        ],
+        "android.control.aeAvailableAntibandingModes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "android.control.aeAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.aeAvailableTargetFpsRanges": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            30,
+            30
+          ]
+        ],
+        "android.control.aeCompensationRange": [
+          -24,
+          24
+        ],
+        "android.control.aeCompensationStep": 0.16666666666666666,
+        "android.control.aeLockAvailable": true,
+        "android.control.afAvailableModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.control.availableEffects": [
+          0
+        ],
+        "android.control.availableExtendedSceneModeCapabilities": [
+          "(mode:0, maxStreamingSize:0 x 0, zoomRatio: 1.000000-8.000000)",
+          "(mode:1, maxStreamingSize:1920 x 1080, zoomRatio: 2.000000-2.000000)",
+          "(mode:2, maxStreamingSize:1920 x 1440, zoomRatio: 1.000000-1.000000)"
+        ],
+        "android.control.availableModes": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "android.control.availableSceneModes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          18
+        ],
+        "android.control.availableSettingsOverrides": [
+          0,
+          1
+        ],
+        "android.control.availableVideoStabilizationModes": [
+          0
+        ],
+        "android.control.awbAvailableModes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        "android.control.awbLockAvailable": true,
+        "android.control.maxRegionsAe": 1,
+        "android.control.maxRegionsAf": 1,
+        "android.control.maxRegionsAwb": 0,
+        "android.control.postRawSensitivityBoostRange": [
+          100,
+          100
+        ],
+        "android.control.zoomRatioRange": [
+          1,
+          8
+        ],
+        "android.distortionCorrection.availableModes": [
+          0
+        ],
+        "android.edge.availableEdgeModes": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "android.flash.info.available": true,
+        "android.hotPixel.availableHotPixelModes": [
+          0,
+          1,
+          2
+        ],
+        "android.info.supportedHardwareLevel": 1,
+        "android.jpeg.availableThumbnailSizes": [
+          [
+            0,
+            0
+          ],
+          [
+            176,
+            144
+          ],
+          [
+            240,
+            144
+          ],
+          [
+            256,
+            144
+          ],
+          [
+            240,
+            160
+          ],
+          [
+            256,
+            154
+          ],
+          [
+            246,
+            184
+          ],
+          [
+            240,
+            240
+          ],
+          [
+            320,
+            240
+          ]
+        ],
+        "android.lens.distortion": [
+          0.27679553627967834,
+          -1.56508207321167,
+          3.025224447250366,
+          0,
+          0
+        ],
+        "android.lens.facing": 0,
+        "android.lens.info.availableApertures": [
+          2.4000000953674316
+        ],
+        "android.lens.info.availableFilterDensities": [
+          0
+        ],
+        "android.lens.info.availableFocalLengths": [
+          5.840000152587891
+        ],
+        "android.lens.info.availableOpticalStabilization": [
+          0,
+          1
+        ],
+        "android.lens.info.focusDistanceCalibration": 1,
+        "android.lens.info.hyperfocalDistance": 0.14073935,
+        "android.lens.info.minimumFocusDistance": 10.10101,
+        "android.lens.intrinsicCalibration": [
+          5941.2490234375,
+          5941.2490234375,
+          960.142333984375,
+          540.4737548828125,
+          0
+        ],
+        "android.lens.poseReference": 0,
+        "android.lens.poseRotation": [
+          -3.221500082872808E-4,
+          0.001188519992865622,
+          -6.52899980195798E-5,
+          0.9999992847442627
+        ],
+        "android.lens.poseTranslation": [
+          3.475499979685992E-4,
+          0.01267980970442295,
+          -0.0028464500792324543
+        ],
+        "android.noiseReduction.availableNoiseReductionModes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "android.reprocess.maxCaptureStall": 2,
+        "android.request.availableCapabilities": [
+          0,
+          5,
+          1,
+          6,
+          2,
+          4,
+          16,
+          7,
+          3,
+          17,
+          18
+        ],
+        "android.request.availableDynamicRangeProfiles": "android.hardware.camera2.params.DynamicRangeProfiles@3644e4a",
+        "android.request.maxNumInputStreams": 1,
+        "android.request.maxNumOutputProc": 3,
+        "android.request.maxNumOutputProcStalling": 2,
+        "android.request.maxNumOutputRaw": 1,
+        "android.request.partialResultCount": 2,
+        "android.request.pipelineMaxDepth": 8,
+        "android.scaler.availableMaxDigitalZoom": 8,
+        "android.scaler.availableRotateAndCropModes": [
+          0
+        ],
+        "android.scaler.croppingType": 0,
+        "android.scaler.mandatoryMaximumResolutionStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@e35a4b08",
+          "android.hardware.camera2.params.MandatoryStreamCombination@606c097f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e9069d7a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c88e6802",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6f9d6209",
+          "android.hardware.camera2.params.MandatoryStreamCombination@795a2cc6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e11a3124",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2842b9b2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c86d7ae6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@eda63124",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dc36b9b2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@fc197ae6",
+          "android.hardware.camera2.params.MandatoryStreamCombination@37c444f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7bf20086",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7ffd362f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@246de901",
+          "android.hardware.camera2.params.MandatoryStreamCombination@34fb5698",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5e62b7ad",
+          "android.hardware.camera2.params.MandatoryStreamCombination@284049b4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@872e56fd",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b1a36c8a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@65984cdc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@1eceb50b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@2d028b18",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b67d440e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b1b9218f",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3baa8559"
+        ],
+        "android.scaler.mandatoryStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@eed14165",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6f3d0834",
+          "android.hardware.camera2.params.MandatoryStreamCombination@be0227d4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3bde45d0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4131d94d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c17af9c9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@14f20f67",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b6d796ae",
+          "android.hardware.camera2.params.MandatoryStreamCombination@32ae7fa2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6b8a2053",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a6d94183",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4ae73c8a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@7ffd79d7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ea76ef07",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a846c4da",
+          "android.hardware.camera2.params.MandatoryStreamCombination@aa17c18c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a43b97e9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@90eea3b7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@93c6c4da",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e297c18c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@dcbb97e9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f96ea3b7",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c72c234b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8c3d7472",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ad6eec9c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@236ffe2b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6ffea912",
+          "android.hardware.camera2.params.MandatoryStreamCombination@9dc37657",
+          "android.hardware.camera2.params.MandatoryStreamCombination@641804a3",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cf0a5585",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3575e19b",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f0ca0e6e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@cfc1f54d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@467f5b00",
+          "android.hardware.camera2.params.MandatoryStreamCombination@157832c0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b1199bad",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5e19d86c",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b74a0e6e",
+          "android.hardware.camera2.params.MandatoryStreamCombination@4df832c0",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b7bfa937",
+          "android.hardware.camera2.params.MandatoryStreamCombination@c884852d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@ef921cac",
+          "android.hardware.camera2.params.MandatoryStreamCombination@befedff5",
+          "android.hardware.camera2.params.MandatoryStreamCombination@96c73ddc",
+          "android.hardware.camera2.params.MandatoryStreamCombination@d644d054",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8b44726d",
+          "android.hardware.camera2.params.MandatoryStreamCombination@987f6fb9",
+          "android.hardware.camera2.params.MandatoryStreamCombination@470939ad",
+          "android.hardware.camera2.params.MandatoryStreamCombination@3a038c12",
+          "android.hardware.camera2.params.MandatoryStreamCombination@e8b16041",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f9eb8b5a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6eac4fb2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@f8939ad",
+          "android.hardware.camera2.params.MandatoryStreamCombination@92838c12",
+          "android.hardware.camera2.params.MandatoryStreamCombination@b7316041",
+          "android.hardware.camera2.params.MandatoryStreamCombination@16b8b5a",
+          "android.hardware.camera2.params.MandatoryStreamCombination@812c4fb2"
+        ],
+        "android.scaler.mandatoryTenBitOutputStreamCombinations": [
+          "android.hardware.camera2.params.MandatoryStreamCombination@eed14165",
+          "android.hardware.camera2.params.MandatoryStreamCombination@a0e627d4",
+          "android.hardware.camera2.params.MandatoryStreamCombination@5257b9e8",
+          "android.hardware.camera2.params.MandatoryStreamCombination@746d2e32",
+          "android.hardware.camera2.params.MandatoryStreamCombination@6eccf177",
+          "android.hardware.camera2.params.MandatoryStreamCombination@32ae7fa2",
+          "android.hardware.camera2.params.MandatoryStreamCombination@87f9bbbb",
+          "android.hardware.camera2.params.MandatoryStreamCombination@8beef4ca"
+        ],
+        "android.scaler.streamConfigurationMap": {
+          "outputFormats": [
+            32,
+            256,
+            34,
+            35,
+            54
+          ],
+          "outputSizesByFormat": {
+            "32": [
+              "2048x1536",
+              "1920x1440"
+            ],
+            "256": [
+              "2048x1536",
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240"
+            ],
+            "34": [
+              "2048x1536",
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "35": [
+              "2048x1536",
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ],
+            "54": [
+              "2048x1536",
+              "1920x1440",
+              "1920x1080",
+              "1920x960",
+              "1600x1200",
+              "1440x1080",
+              "1280x960",
+              "1280x720",
+              "1024x768",
+              "800x600",
+              "720x480",
+              "640x480",
+              "640x360",
+              "352x288",
+              "320x240",
+              "176x144"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.scaler.streamConfigurationMapMaximumResolution": {
+          "outputFormats": [
+            32,
+            256,
+            35
+          ],
+          "outputSizesByFormat": {
+            "32": [
+              "6048x4024"
+            ],
+            "256": [
+              "6048x4024"
+            ],
+            "35": [
+              "6048x4024"
+            ]
+          },
+          "highSpeedVideoSizes": []
+        },
+        "android.sensor.availableTestPatternModes": [
+          0,
+          5
+        ],
+        "android.sensor.blackLevelPattern": "BlackLevelPattern([64, 64], [64, 64])",
+        "android.sensor.calibrationTransform1": "ColorSpaceTransform([68\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 78\/128])",
+        "android.sensor.calibrationTransform2": "ColorSpaceTransform([97\/128, 0\/128, 0\/128], [0\/128, 128\/128, 0\/128], [0\/128, 0\/128, 41\/128])",
+        "android.sensor.colorTransform1": "ColorSpaceTransform([221\/128, -105\/128, -34\/128], [-124\/128, 240\/128, 5\/128], [5\/128, -19\/128, 99\/128])",
+        "android.sensor.colorTransform2": "ColorSpaceTransform([360\/128, -249\/128, -63\/128], [-137\/128, 279\/128, -1\/128], [7\/128, -18\/128, 159\/128])",
+        "android.sensor.forwardMatrix1": "ColorSpaceTransform([56\/128, 49\/128, 18\/128], [28\/128, 92\/128, 8\/128], [2\/128, 12\/128, 91\/128])",
+        "android.sensor.forwardMatrix2": "ColorSpaceTransform([56\/128, 49\/128, 18\/128], [28\/128, 92\/128, 8\/128], [2\/128, 12\/128, 91\/128])",
+        "android.sensor.info.activeArraySize": [
+          0,
+          0,
+          2048,
+          1536
+        ],
+        "android.sensor.info.colorFilterArrangement": 0,
+        "android.sensor.info.exposureTimeRange": [
+          9377,
+          13388615424
+        ],
+        "android.sensor.info.lensShadingApplied": true,
+        "android.sensor.info.maxFrameDuration": 1319055264,
+        "android.sensor.info.physicalSize": [
+          4.656000137329102,
+          3.496000051498413
+        ],
+        "android.sensor.info.pixelArraySize": [
+          2048,
+          1536
+        ],
+        "android.sensor.info.preCorrectionActiveArraySize": [
+          0,
+          0,
+          2048,
+          1536
+        ],
+        "android.sensor.info.sensitivityRange": [
+          100,
+          1000
+        ],
+        "android.sensor.info.timestampSource": 1,
+        "android.sensor.info.whiteLevel": 1023,
+        "android.sensor.maxAnalogSensitivity": 640,
+        "android.sensor.orientation": 270,
+        "android.sensor.referenceIlluminant1": 21,
+        "android.sensor.referenceIlluminant2": 17,
+        "android.shading.availableModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableFaceDetectModes": [
+          0,
+          1,
+          2
+        ],
+        "android.statistics.info.availableHotPixelMapModes": [
+          false
+        ],
+        "android.statistics.info.availableLensShadingMapModes": [
+          0,
+          1
+        ],
+        "android.statistics.info.maxFaceCount": 10,
+        "android.sync.maxLatency": 0,
+        "android.tonemap.availableToneMapModes": [
+          0,
+          1,
+          2
+        ],
+        "android.tonemap.maxCurvePoints": 64,
+        "com.google.internal.hdrplus.PayloadFrames": [
+          0
+        ]
+      }
+    }
+  ]
+}

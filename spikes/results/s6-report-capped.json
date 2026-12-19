@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "url": "http://127.0.0.1:3997/readyz",
+    "concurrency": 16,
+    "loadMs": 30000,
+    "source": {
+      "path": "/root/spike-out/s6/source-4k-hevc.mp4",
+      "bytes": 1810729798,
+      "seconds": 60
+    },
+    "cpus": 12
+  },
+  "report": [
+    {
+      "variant": "baseline (no transcode)",
+      "stats": {
+        "requests": 29687,
+        "errors": 0,
+        "rps": 989.159389520186,
+        "p50Ms": 16.125805999996373,
+        "p95Ms": 21.700488000002224,
+        "p99Ms": 26.340792999999394
+      },
+      "errorKinds": {},
+      "vsBaseline": null,
+      "transcodeFps": null,
+      "peakMemoryMiB": null
+    },
+    {
+      "variant": "ffmpeg in Docker, --cpus=2 --memory=2g, 1080p cap, 2 threads",
+      "stats": {
+        "requests": 9966,
+        "errors": 689,
+        "rps": 319.5345938408718,
+        "p50Ms": 16.874929000005068,
+        "p95Ms": 32.4691410000014,
+        "p99Ms": 1405.347769
+      },
+      "errorKinds": {
+        "status 503": 689
+      },
+      "vsBaseline": {
+        "baselineP95Ms": 21.700488000002224,
+        "p95Ms": 32.4691410000014,
+        "degradationPct": 49.62401306366047,
+        "errorRatePct": 6.466447677146879,
+        "passes": false
+      },
+      "transcodeFps": 5.5,
+      "peakMemoryMiB": 697.9
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Spec: Image Profiles and Effects
 
-Status: Draft (validated by spikes S2, S7) · Last updated: 2026-09-30 · Related: PRF-001–PRF-011, ADR-0004
+Status: Draft (validated by spikes S2, S7) · Last updated: 2026-12-19 · Related: PRF-001–PRF-011, ADR-0004
 
 ## Purpose
 
@@ -70,7 +70,7 @@ Grain uses a seeded noise function. The seed is derived from `memoryId`, so re-r
 
 ## Parity (PRF-009)
 
-- Preview and capture must match within **mean ΔE2000 ≤ 2.0 and 95th-percentile ≤ 4.0** on the standard fixture set (color chart + three natural images), excluding grain. These thresholds are the starting hypothesis; spike S7 confirms or revises them.
+- Preview and capture must match within **mean ΔE2000 ≤ 2.0 and 95th-percentile ≤ 4.0** on the standard fixture set (color chart + three natural images), excluding grain. Spike S7 (2026-12-19) confirmed them: every path measured, including ffmpeg `lut3d` with either interpolation and the emulator GPU shader with a bilinear LUT sampler, stays below mean 0.6 / p95 1.3 (see [spikes.md](../research/spikes.md#s7--lut-rendering-parity)). Tightening them is an owner decision.
 - Parity tests run in CI for the compiler/CPU reference renderer, and on-device for GPU paths.
 
 ## Versioning
