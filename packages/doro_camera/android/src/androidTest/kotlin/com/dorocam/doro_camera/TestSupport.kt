@@ -120,7 +120,7 @@ class Rig(
     fun hardwareCameras() = service.listCameras().filter { it.source == CameraSourceMessage.HARDWARE }
     fun syntheticCameras() = service.listCameras().filter { it.source == CameraSourceMessage.SYNTHETIC }
 
-    fun request(name: String, live: Boolean = false, aspect: String? = null) = CaptureRequestMessage(
+    fun request(name: String, live: Boolean = false, aspect: String? = null, muteAudio: Boolean = false) = CaptureRequestMessage(
         memoryId = name,
         outputDir = outDir.path,
         originalName = "$name-original.jpg",
@@ -129,6 +129,7 @@ class Rig(
         displayName = "$name-display.jpg",
         motionName = "$name-motion.mp4",
         live = live,
+        muteAudio = muteAudio,
         preRollMs = 1500,
         postRollMs = 1500,
         jpegQuality = 92,
