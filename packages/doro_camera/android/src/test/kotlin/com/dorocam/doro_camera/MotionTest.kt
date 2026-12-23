@@ -111,6 +111,66 @@ internal class MotionTest {
         assertEquals(false, ClipAssembler.assemble(snap, emptyList(), 0).hasAudio)
     }
 
+    // [MOT-002] spike S3: sound right after the shutter was lost
+    @Test
+    fun `samples delivered after the shutter but before the capture call are part of the post-roll`() {
+        val coordinator = MotionCoordinator(windowMs = 3000, nowUs = { 0 })
+        var t = 0L
+        while (t <= 2000) { // video every 33 ms (key frame each second), audio every 23 ms, up to 2 s
+            if (t % 33 == 0L) coordinator.sink(video(t, key = t % 990 == 0L))
+            if (t % 23 == 0L) coordinator.sink(audio(t))
+            t++
+        }
+        // The shutter was at 1.9 s, but the capture call only arrives now, at 2.0 s.
+        val snap = assertNotNull(coordinator.beginPostRoll(shutterUs = 1_900_000, preRollUs = 1_000_000))
+        while (t <= 3400) {
+            if (t % 33 == 0L) coordinator.sink(video(t))
+            if (t % 23 == 0L) coordinator.sink(audio(t))
+            t++
+        }
+        val post = coordinator.endPostRoll(endUs = 3_400_000)
+        val clip = ClipAssembler.assemble(snap, post, 1_900_000)
+        val audioMs = clip.samples.filter { !it.isVideo }.map { it.ptsUs / 1000 }
+        // evenly spaced across the shutter: no gap and no sample twice
+        assertEquals(audioMs.distinct(), audioMs)
+        assertTrue(audioMs.zipWithNext().all { (a, b) -> b - a == 23L }, "audio gaps: ${audioMs.zipWithNext().filter { (a, b) -> b - a != 23L }}")
+        assertTrue(audioMs.first() <= 1000 && audioMs.last() >= 3380)
+        val videoMs = clip.samples.filter { it.isVideo }.map { it.ptsUs / 1000 }
+        assertTrue(videoMs.zipWithNext().all { (a, b) -> b - a == 33L }, "video gaps")
+    }
+
+    // [MOT-002]
+    @Test
+    fun `a video frame from before the shutter that arrives late still lands in the clip once`() {
+        val coordinator = MotionCoordinator(windowMs = 3000, nowUs = { 0 })
+        coordinator.sink(video(0, key = true))
+        coordinator.sink(video(33))
+        val snap = assertNotNull(coordinator.beginPostRoll(shutterUs = 70_000, preRollUs = 100_000))
+        coordinator.sink(video(66)) // encoded before the shutter, delivered after the capture call
+        coordinator.sink(video(99))
+        coordinator.sink(video(-500)) // older than the clip start: a straggler, ignored
+        val clip = ClipAssembler.assemble(snap, coordinator.endPostRoll(200_000), 70_000)
+        assertEquals(listOf(0L, 33L, 66L, 99L), clip.samples.map { it.ptsUs / 1000 })
+    }
+
+    @Test
+    fun `without a buffered key frame nothing is collected`() {
+        val coordinator = MotionCoordinator(windowMs = 3000, nowUs = { 0 })
+        coordinator.sink(video(0))
+        assertNull(coordinator.beginPostRoll(10_000, 100_000))
+        coordinator.sink(video(33))
+        assertEquals(emptyList(), coordinator.endPostRoll(1_000_000))
+    }
+
+    @Test
+    fun `samplesAfter returns both tracks strictly after the time`() {
+        val ring = MotionRingBuffer(windowUs = 10_000_000)
+        fill(ring, 200)
+        val after = ring.samplesAfter(100_000)
+        assertTrue(after.isNotEmpty() && after.all { it.ptsUs > 100_000 })
+        assertTrue(after.any { it.isVideo } && after.any { !it.isVideo })
+    }
+
     @Test
     fun `clock alignment is the identity for realtime sources and learns the smallest offset otherwise`() {
         var now = 0L

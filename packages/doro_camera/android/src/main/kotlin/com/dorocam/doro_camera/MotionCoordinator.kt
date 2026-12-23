@@ -37,7 +37,8 @@ class MotionCoordinator(
     private var pipeline: EncoderPipeline? = null
     private val collectLock = Any()
     private var postSamples: MutableList<EncodedSample>? = null
-    private var postAfterUs = 0L
+    /** While a clip is collected, samples arriving at or after this time join it (older ones are stragglers). */
+    private var postFromUs = 0L
 
     @Volatile var newestVideoUs: Long = 0
         private set
@@ -51,10 +52,35 @@ class MotionCoordinator(
 
     fun sink(sample: EncodedSample) {
         if (sample.isVideo) newestVideoUs = maxOf(newestVideoUs, sample.ptsUs)
-        ring.append(sample)
+        // The ring and the post-roll list change under one lock, so [beginPostRoll] sees every sample in exactly
+        // one of them.
         synchronized(collectLock) {
-            if (sample.ptsUs > postAfterUs) postSamples?.add(sample)
+            ring.append(sample)
+            if (sample.ptsUs >= postFromUs) postSamples?.add(sample)
         }
+    }
+
+    /**
+     * Takes the pre-roll snapshot for a shutter at [shutterUs] and starts collecting everything after it, in one
+     * step under the lock that [sink] uses, so every sample lands in exactly one of the two. The shutter is in the
+     * past by the time the capture call arrives: the encoders have already delivered samples after it (audio
+     * especially), and video frames from just before it can still be in flight. So the collection starts with the
+     * ring's samples after the shutter and then takes every new sample, whatever its timestamp, from the
+     * snapshot's start on. Without that, 50 to 100 ms of sound right after the shutter was lost (spike S3).
+     * Returns null, collecting nothing, when no key frame is buffered yet.
+     */
+    internal fun beginPostRoll(shutterUs: Long, preRollUs: Long): MotionSnapshot? = synchronized(collectLock) {
+        val snapshot = ring.snapshot(shutterUs, preRollUs) ?: return@synchronized null
+        postFromUs = snapshot.startUs
+        postSamples = ring.samplesAfter(shutterUs).toMutableList()
+        snapshot
+    }
+
+    /** Stops collecting and returns the post-roll up to [endUs] (inclusive). */
+    internal fun endPostRoll(endUs: Long): List<EncodedSample> = synchronized(collectLock) {
+        val list = postSamples.orEmpty().filter { it.ptsUs <= endUs }
+        postSamples = null
+        list
     }
 
     fun attach(started: EncoderPipeline) {
@@ -75,24 +101,13 @@ class MotionCoordinator(
      */
     suspend fun captureClip(shutterUs: Long, preRollMs: Long, postRollMs: Long, target: File, orientationDegrees: Int): MotionResultMessage {
         val running = pipeline ?: throw CameraException("capture_failed", "LIVE is not running")
-        synchronized(collectLock) {
-            postAfterUs = shutterUs
-            postSamples = mutableListOf()
-        }
-        val snapshot = ring.snapshot(shutterUs, preRollMs.coerceAtMost(windowMs) * 1000)
-        if (snapshot == null) {
-            synchronized(collectLock) { postSamples = null }
-            throw CameraException("capture_failed", "No video was buffered yet")
-        }
+        val snapshot = beginPostRoll(shutterUs, preRollMs.coerceAtMost(windowMs) * 1000)
+            ?: throw CameraException("capture_failed", "No video was buffered yet")
         // Wait until the encoder has delivered video up to the end of the post-roll, with a safety timeout.
         val endUs = shutterUs + postRollMs * 1000
         val deadline = nowUs() + (postRollMs + 2000) * 1000
         while (newestVideoUs < endUs && nowUs() < deadline) delay(20)
-        val post = synchronized(collectLock) {
-            val list = postSamples.orEmpty().filter { it.ptsUs <= endUs }
-            postSamples = null
-            list
-        }
+        val post = endPostRoll(endUs)
         val videoFormat = running.videoFormat ?: throw CameraException("capture_failed", "The video encoder produced no format")
         val clip = ClipAssembler.assemble(snapshot, post, shutterUs)
         Mp4Writer.writeClip(target, clip, videoFormat, running.audioFormat, orientationDegrees)
