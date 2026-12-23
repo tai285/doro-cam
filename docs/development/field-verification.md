@@ -41,7 +41,7 @@ Status is `pending`, `pass`, `fail (task link)`, or `n/a`.
 ## Installing builds on the owner's devices
 
 - **Honor X9c:** build a debug APK locally in WSL (`cd apps/mobile && flutter build apk --debug`) and install it with `adb install` or by opening the APK.
-- **iPhone 12 Pro Max:** needs a signed build. TestFlight requires the Apple Developer Program (an owner decision). Until then, iPhone entries stay `pending`.
+- **iPhone 12 Pro Max:** build the unsigned `.ipa` in the cloud (`ios.yml` with `target=iphone-ipa`) and install it from Windows with Sideloadly and a free Apple Account ([local-development.md](local-development.md)). This route has not been tried on the phone yet, so iPhone entries stay `pending`.
 
 ## Spike field checklist (owner)
 
@@ -49,7 +49,7 @@ The phase 0 spikes ran on the Android Emulator and the host (see [spikes.md](../
 
 **Before you start (Honor X9c):** enable USB debugging, connect the phone to the PC, and check `adb devices` in WSL lists it (USB passthrough to WSL needs `usbipd`; running `adb` from Windows also works).
 
-**Before you start (iPhone 12 Pro Max):** the app must be signed for the phone. Without a Mac that needs TestFlight, which needs the Apple Developer Program (an owner decision). Until then the iPhone steps cannot run.
+**Before you start (iPhone 12 Pro Max):** install the unsigned `.ipa` as described above. It is a release build, so steps that need a debug build cannot run on the iPhone, and it has no `API_URL`, so steps that back up or use the web dashboard cannot either.
 
 ### FV-001 · Honor X9c manual controls (S1), about 10 min
 1. Stop the emulator (`adb emu kill`), connect only the Honor, then in WSL:
@@ -61,7 +61,7 @@ The phase 0 spikes ran on the Android Emulator and the host (see [spikes.md](../
 3. Pass when every control the phone reports has 5 of 5 applied values within tolerance, or the mismatches are named in the `mismatches` column (CAM-050). Expect LIMITED or FULL, not the emulator's LEVEL_3.
 
 ### FV-002 · iPhone lens set and manual ranges (S1), about 10 min
-1. Install the debug build (TestFlight, once available) and open the camera on each lens (0.5×, 1×, 2.5×).
+1. Install the `.ipa` and open the camera on each lens (0.5×, 1×, 2.5×).
 2. In the manual controls, note the ISO range, shutter range, EV range and whether manual focus and Kelvin appear on each lens.
 3. Pass when the app offers only what the lens reports (no ISO slider on a lens that cannot lock exposure) and the applied values shown after a capture match what you set.
 

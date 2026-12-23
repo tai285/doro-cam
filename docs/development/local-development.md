@@ -88,13 +88,14 @@ There is no local Mac. iOS is built and tested only on GitHub-hosted cloud macOS
 - Trigger it with `bash scripts/ios-ci.sh [branch]`. It dispatches the workflow, waits and prints the failing logs. Equivalent manual commands: `gh workflow run ios.yml --ref <branch>`, `gh run watch`, `gh run view --log-failed`.
 - The repository is public, so macOS runners are free. A run takes about 9 minutes.
 - The workflow has two jobs: Swift core unit tests (`DOROCAM_SWIFT_STANDALONE=1 swift test`, no simulator) and the iOS Simulator job (build, synthetic-camera marker checks, `integration_test` with the plugin's synthetic camera).
+- A third job, `iphone-ipa`, runs only when the workflow is dispatched with `target=iphone-ipa` (`gh workflow run ios.yml --ref <branch> -f target=iphone-ipa`). It builds the release app without signing and packs it with `scripts/ios-package-ipa.sh` as the run artifact `doro-cam-ipa-<commit>`. See "Physical devices" below.
 - The iOS Simulator has no camera. Debug builds use the plugin's synthetic camera source (ADR-0013); release builds must never contain it.
 - Until a run has passed for a change, record its iOS part as unverified in [field-verification.md](field-verification.md).
 
 ## Physical devices (optional, field verification only)
 
 - **Honor X9c:** enable Developer options and USB debugging. Build a debug APK and install it with `adb install` (from Windows, or forward the device to WSL with `usbipd`). The phone reaches the local API through `adb reverse tcp:3000 tcp:3000` and `adb reverse tcp:9000 tcp:9000`.
-- **iPhone 12 Pro Max:** needs a signed build; TestFlight requires the Apple Developer Program (an owner decision). iPhone entries stay `pending` until then.
+- **iPhone 12 Pro Max:** the owner uses a free Apple Account, not the paid Apple Developer Program, so there is no TestFlight. Build the unsigned `.ipa` with the `iphone-ipa` job above; the owner signs and installs it over USB from Windows with Sideloadly, a third-party tool. The signature lasts 7 days, then the same file is installed again. The build has no `API_URL`, so sign-in and back-up do not work in it; the camera and local library work offline.
 
 ## Notes
 
