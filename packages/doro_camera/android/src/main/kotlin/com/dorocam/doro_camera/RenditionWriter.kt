@@ -57,7 +57,13 @@ class RenditionWriter {
             if (cropped !== bitmap) bitmap.recycle()
             bitmap = cropped
         }
-        if (!bitmap.isMutable) bitmap = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+        if (!bitmap.isMutable) {
+            // Rotating or cropping returns an immutable bitmap; free it as soon as the mutable copy exists rather
+            // than leaving a full-size photo in native memory until the next garbage collection.
+            val mutable = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+            bitmap.recycle()
+            bitmap = mutable
+        }
         if (spec != null) applyLook(bitmap, spec, seed = request.memoryId.hashCode().toLong())
 
         val renderedFile = AtomicFiles.target(request.outputDir, request.renderedName)
