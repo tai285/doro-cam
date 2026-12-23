@@ -71,9 +71,17 @@ class MotionCoordinator(
 
     /**
      * Builds the clip around [shutterUs]. [preRollMs] is a minimum wish; the clip starts on the key frame at or
-     * before it. Waits for the post-roll, then writes the MP4 atomically to [target].
+     * before it. Waits for the post-roll, then writes the MP4 atomically to [target]. [includeAudio] false leaves
+     * the sound out of this one clip (MOT-003); the microphone keeps running for the next capture.
      */
-    suspend fun captureClip(shutterUs: Long, preRollMs: Long, postRollMs: Long, target: File, orientationDegrees: Int): MotionResultMessage {
+    suspend fun captureClip(
+        shutterUs: Long,
+        preRollMs: Long,
+        postRollMs: Long,
+        target: File,
+        orientationDegrees: Int,
+        includeAudio: Boolean = true,
+    ): MotionResultMessage {
         val running = pipeline ?: throw CameraException("capture_failed", "LIVE is not running")
         synchronized(collectLock) {
             postAfterUs = shutterUs
@@ -94,7 +102,7 @@ class MotionCoordinator(
             list
         }
         val videoFormat = running.videoFormat ?: throw CameraException("capture_failed", "The video encoder produced no format")
-        val clip = ClipAssembler.assemble(snapshot, post, shutterUs)
+        val clip = ClipAssembler.assemble(snapshot, post, shutterUs, includeAudio)
         Mp4Writer.writeClip(target, clip, videoFormat, running.audioFormat, orientationDegrees)
         val shutterOffsetMs = clip.shutterOffsetUs / 1000
         val total = clip.durationUs / 1000

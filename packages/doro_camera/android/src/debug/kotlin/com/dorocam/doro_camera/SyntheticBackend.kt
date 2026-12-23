@@ -392,7 +392,7 @@ internal class SyntheticSession(
             var motionResult: MotionResultMessage? = null
             if (wantsMotion && motionFile != null) {
                 motionResult = try {
-                    motion!!.captureClip(shutterUs, request.preRollMs, request.postRollMs, motionFile, orientation.degrees)
+                    motion!!.captureClip(shutterUs, request.preRollMs, request.postRollMs, motionFile, orientation.degrees, includeAudio = !request.muteAudio)
                 } catch (e: CameraException) {
                     events.emit(SessionEventMessage(sessionId, SessionEventKindMessage.ERROR, errorCode = e.code, errorMessage = e.message))
                     null

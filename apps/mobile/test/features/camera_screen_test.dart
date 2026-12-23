@@ -1,5 +1,7 @@
 import 'package:doro_cam/data/models.dart';
 import 'package:doro_cam/domain/camera/capture_intent.dart' show CaptureIntent;
+import 'package:doro_cam/domain/camera/control_availability.dart'
+    show liveMicrophoneOffReason;
 import 'package:doro_cam/features/camera/application/camera_controller.dart';
 import 'package:doro_cam/features/camera/presentation/camera_overlays.dart';
 import 'package:doro_camera/doro_camera.dart' as cam;
@@ -426,6 +428,28 @@ void main() {
       },
     );
     cameraTest(
+      '[CAM-013] a lens with several apertures offers exactly those f-numbers and sends the choice',
+      (tester) async {
+        await pumpCamera(
+          tester,
+          camera: _cameraWith(
+            _full().copyWith(apertures: const <double>[1.5, 2.4]),
+          ),
+        );
+        expect(
+          find.byKey(const Key('readout-aperture'), skipOffstage: false),
+          findsNothing,
+        );
+        await openSheet(tester, const Key('control-aperture'));
+        expect(find.byKey(const Key('aperture-1.5')), findsOneWidget);
+        expect(find.byKey(const Key('aperture-2.4')), findsOneWidget);
+        await tapKey(tester, const Key('aperture-2.4'));
+        expect(env.camera.appliedSettings.last.aperture, 2.4);
+        await tapKey(tester, const Key('sheet-auto'));
+        expect(env.camera.appliedSettings.last.aperture, isNull);
+      },
+    );
+    cameraTest(
       '[MOT-001] LIVE is unavailable on cameras without motion capture, with the reason on tap',
       (tester) async {
         await pumpCamera(
@@ -836,6 +860,104 @@ void main() {
         expect(find.byKey(const Key('last-live-badge')), findsOneWidget);
         final saved = await io(tester, () => env.memories.library());
         expect(saved.single.memory.kind, MemoryKinds.motion);
+      },
+    );
+    Future<void> holdLive(WidgetTester tester) async {
+      await tester.longPress(find.byKey(const Key('live-button')));
+      await settle(tester, frames: 6);
+    }
+
+    Future<void> closeSheet(WidgetTester tester) async {
+      Navigator.of(tester.element(find.byKey(const Key('live-sheet')))).pop();
+      await settle(tester, frames: 6);
+    }
+
+    bool soundSwitch(WidgetTester tester) => tester
+        .widget<SwitchListTile>(find.byKey(const Key('live-sound-switch')))
+        .value;
+
+    cameraTest(
+      '[MOT-003] holding LIVE opens its menu, where sound can be muted for the next captures',
+      (tester) async {
+        await pumpCamera(tester);
+        await tapKey(tester, const Key('live-button'));
+        await holdLive(tester);
+        expect(find.byKey(const Key('live-sheet')), findsOneWidget);
+        expect(soundSwitch(tester), isTrue);
+        await tapKey(tester, const Key('live-sound-switch'));
+        expect(soundSwitch(tester), isFalse);
+        expect(
+          tester.widget<Text>(find.byKey(const Key('live-sound-reason'))).data,
+          contains('Muted'),
+        );
+        await closeSheet(tester);
+        expect(find.bySemanticsLabel('LIVE on, sound off'), findsOneWidget);
+        await tester.tap(find.byKey(const Key('shutter-button')));
+        await pumpUntilSaved(tester, 1);
+        expect(env.camera.captures.single.muteAudio, isTrue);
+        await holdLive(tester);
+        await tapKey(tester, const Key('live-sound-switch'));
+        expect(soundSwitch(tester), isTrue);
+        await closeSheet(tester);
+        expect(find.bySemanticsLabel('LIVE on'), findsOneWidget);
+      },
+    );
+    cameraTest(
+      '[MOT-001] the LIVE menu needs LIVE support and can turn LIVE off',
+      (tester) async {
+        await pumpCamera(
+          tester,
+          camera: _cameraWith(capsWithout(_full(), live: true)),
+        );
+        await holdLive(tester);
+        expect(find.byKey(const Key('live-sheet')), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+        await pumpCamera(tester);
+        await tapKey(tester, const Key('live-button'));
+        await holdLive(tester);
+        await tapKey(tester, const Key('live-switch'));
+        // Sound cannot be changed while LIVE is off.
+        expect(
+          tester
+              .widget<SwitchListTile>(
+                find.byKey(const Key('live-sound-switch')),
+              )
+              .onChanged,
+          isNull,
+        );
+        await closeSheet(tester);
+        expect(find.bySemanticsLabel('LIVE off'), findsOneWidget);
+      },
+    );
+    cameraTest(
+      '[MOT-003][CAM-052] without microphone access LIVE is silent, says why and links to Settings',
+      (tester) async {
+        final camera = _cameraWith(
+          _full(),
+          permissions: const cam.CameraPermissions(
+            camera: cam.PermissionStatus.granted,
+            microphone: cam.PermissionStatus.denied,
+          ),
+        );
+        await pumpCamera(tester, camera: camera);
+        await tapKey(tester, const Key('live-button'));
+        expect(find.bySemanticsLabel('LIVE on, sound off'), findsOneWidget);
+        await holdLive(tester);
+        expect(soundSwitch(tester), isFalse);
+        expect(
+          tester
+              .widget<SwitchListTile>(
+                find.byKey(const Key('live-sound-switch')),
+              )
+              .onChanged,
+          isNull,
+        );
+        expect(
+          tester.widget<Text>(find.byKey(const Key('live-sound-reason'))).data,
+          liveMicrophoneOffReason,
+        );
+        await tapKey(tester, const Key('live-sound-settings'));
+        expect(camera.calls, contains('openAppSettings'));
       },
     );
     cameraTest('[VID-001] video mode records and stops, saving a video', (

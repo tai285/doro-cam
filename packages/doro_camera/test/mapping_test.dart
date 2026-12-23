@@ -171,6 +171,8 @@ void main() {
       expect(original.copyWith(exposureBias: () => null).hasExposureBias, isFalse);
       expect(original.copyWith(torch: false, flash: const <FlashMode>[]).hasFlash, isFalse);
       expect(original.copyWith(live: const LiveCapabilities(supported: false, maxPreBufferMs: 0, audio: false)).live.supported, isFalse);
+      expect(original.copyWith(apertures: const <double>[1.5, 2.4]).apertureControllable, isTrue);
+      expect(original.copyWith().apertures, original.apertures);
       expect(original.copyWith(focus: const FocusCapabilities(auto: false, continuous: false, tapToFocus: false)).focus.auto, isFalse);
       expect(original.copyWith(whiteBalance: const WhiteBalanceCapabilities(presets: <WbPreset>[])).whiteBalance.presets, isEmpty);
     });
@@ -309,6 +311,13 @@ void main() {
       expect(auto.zoomRatio, 1.0);
     });
 
+    test('[CAM-013] an aperture crosses the wire only when the app sets one', () {
+      expect(settingsToMessage(const ResolvedCaptureSettings(aperture: 2.4)).aperture, 2.4);
+      expect(settingsToMessage(const ResolvedCaptureSettings()).aperture, isNull);
+      expect(const ResolvedCaptureSettings(aperture: 1.5), isNot(const ResolvedCaptureSettings(aperture: 2.4)));
+      expect(const ResolvedCaptureSettings(aperture: 1.5).hashCode, const ResolvedCaptureSettings(aperture: 1.5).hashCode);
+    });
+
     test('resolved settings have value equality', () {
       expect(const ResolvedCaptureSettings(iso: 100), const ResolvedCaptureSettings(iso: 100));
       expect(const ResolvedCaptureSettings(iso: 100), isNot(const ResolvedCaptureSettings(iso: 200)));
@@ -417,6 +426,16 @@ void main() {
       expect(plain.live, isFalse);
       expect(plain.preRollMs, 1500);
       expect(plain.jpegQuality, 95);
+    });
+
+    test('[MOT-003] a capture request carries the per-capture mute, off by default', () {
+      const base = CaptureRequest(memoryId: 'm', outputDir: '/d', originalName: 'o', renderedName: 'r', thumbnailName: 't', displayName: 'd', live: true);
+      expect(captureRequestToMessage(base).muteAudio, isFalse);
+      final muted = captureRequestToMessage(
+        const CaptureRequest(memoryId: 'm', outputDir: '/d', originalName: 'o', renderedName: 'r', thumbnailName: 't', displayName: 'd', live: true, muteAudio: true),
+      );
+      expect(muted.muteAudio, isTrue);
+      expect(muted.live, isTrue);
     });
 
     test('[MOT-002] a capture result with motion maps the clip facts', () {

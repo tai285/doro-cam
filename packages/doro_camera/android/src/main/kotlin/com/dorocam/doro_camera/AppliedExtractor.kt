@@ -37,6 +37,7 @@ object AppliedExtractor {
     private const val ISO_TOLERANCE = 0.05
     private const val ZOOM_TOLERANCE = 0.02
     private const val FOCUS_TOLERANCE_DIOPTERS = 0.15
+    private const val APERTURE_TOLERANCE = 0.05f
     private const val GAIN_TOLERANCE = 0.03
 
     fun zoomRatio(result: ResultData, data: CharacteristicsData): Double {
@@ -105,6 +106,10 @@ object AppliedExtractor {
         }
 
         if (requested.aeLock && result.aeLock != true) out += "aeLock"
+        if (requested.aperture != null) {
+            val applied = result.aperture
+            if (applied == null || abs(applied - requested.aperture) > APERTURE_TOLERANCE) out += "aperture"
+        }
         if (requested.afLockRequested && requested.requestedFocusMode != FocusModeMessage.MANUAL &&
             result.afState != CameraMetadata.CONTROL_AF_STATE_FOCUSED_LOCKED &&
             result.afState != CameraMetadata.CONTROL_AF_STATE_NOT_FOCUSED_LOCKED

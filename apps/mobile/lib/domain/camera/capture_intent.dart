@@ -9,6 +9,7 @@ enum IntentField {
   exposureTime,
   exposureBias,
   exposureLock,
+  aperture,
   focusMode,
   manualFocus,
   focusLock,
@@ -79,6 +80,7 @@ class CaptureIntent {
     this.exposureTimeNs,
     this.exposureBiasEv,
     this.exposureLock,
+    this.aperture,
     this.focus,
     this.manualFocusDiopters,
     this.focusLock,
@@ -102,6 +104,9 @@ class CaptureIntent {
   final int? exposureTimeNs;
   final double? exposureBiasEv;
   final bool? exposureLock;
+
+  /// An f-number. Honoured only on cameras that report several apertures (CAM-013).
+  final double? aperture;
   final FocusRequest? focus;
   final double? manualFocusDiopters;
   final bool? focusLock;
@@ -124,6 +129,7 @@ class CaptureIntent {
         if (exposureTimeNs != null) IntentField.exposureTime,
         if (exposureBiasEv != null) IntentField.exposureBias,
         if (exposureLock != null) IntentField.exposureLock,
+        if (aperture != null) IntentField.aperture,
         if (focus != null) IntentField.focusMode,
         if (manualFocusDiopters != null) IntentField.manualFocus,
         if (focusLock != null) IntentField.focusLock,
@@ -149,6 +155,7 @@ class CaptureIntent {
         exposureTimeNs: other.exposureTimeNs ?? exposureTimeNs,
         exposureBiasEv: other.exposureBiasEv ?? exposureBiasEv,
         exposureLock: other.exposureLock ?? exposureLock,
+        aperture: other.aperture ?? aperture,
         focus: other.focus ?? focus,
         manualFocusDiopters: other.manualFocusDiopters ?? manualFocusDiopters,
         focusLock: other.focusLock ?? focusLock,
@@ -172,6 +179,7 @@ class CaptureIntent {
         exposureTimeNs: fields.contains(IntentField.exposureTime) ? null : exposureTimeNs,
         exposureBiasEv: fields.contains(IntentField.exposureBias) ? null : exposureBiasEv,
         exposureLock: fields.contains(IntentField.exposureLock) ? null : exposureLock,
+        aperture: fields.contains(IntentField.aperture) ? null : aperture,
         focus: fields.contains(IntentField.focusMode) ? null : focus,
         manualFocusDiopters: fields.contains(IntentField.manualFocus) ? null : manualFocusDiopters,
         focusLock: fields.contains(IntentField.focusLock) ? null : focusLock,
@@ -195,6 +203,7 @@ class CaptureIntent {
         IntentField.exposureTime => exposureTimeNs,
         IntentField.exposureBias => exposureBiasEv,
         IntentField.exposureLock => exposureLock,
+        IntentField.aperture => aperture,
         IntentField.focusMode => focus,
         IntentField.manualFocus => manualFocusDiopters,
         IntentField.focusLock => focusLock,
@@ -217,6 +226,7 @@ class CaptureIntent {
         if (exposureTimeNs != null) 'exposureTimeNs': exposureTimeNs,
         if (exposureBiasEv != null) 'exposureBiasEv': exposureBiasEv,
         if (exposureLock != null) 'exposureLock': exposureLock,
+        if (aperture != null) 'aperture': aperture,
         if (focus != null) 'focus': focus!.name,
         if (manualFocusDiopters != null) 'manualFocusDiopters': manualFocusDiopters,
         if (focusLock != null) 'focusLock': focusLock,
@@ -253,6 +263,7 @@ class CaptureIntent {
       exposureTimeNs: integer(json['exposureTimeNs']),
       exposureBiasEv: number(json['exposureBiasEv']),
       exposureLock: boolean(json['exposureLock']),
+      aperture: number(json['aperture']),
       focus: named(FocusRequest.values, json['focus']),
       manualFocusDiopters: number(json['manualFocusDiopters']),
       focusLock: boolean(json['focusLock']),
@@ -368,6 +379,7 @@ class ResolvedCaptureSettings {
     this.exposureTimeNs,
     this.exposureBiasEv,
     this.exposureLocked = false,
+    this.aperture,
     this.focusMode = FocusMode.fixed,
     this.manualFocusDiopters,
     this.focusLocked = false,
@@ -391,6 +403,9 @@ class ResolvedCaptureSettings {
   final int? exposureTimeNs;
   final double? exposureBiasEv;
   final bool exposureLocked;
+
+  /// The f-number to set, only on cameras that report several apertures; null leaves the lens as it is (CAM-013).
+  final double? aperture;
   final FocusMode focusMode;
   final double? manualFocusDiopters;
   final bool focusLocked;
@@ -426,6 +441,7 @@ class ResolvedCaptureSettings {
       other.exposureTimeNs == exposureTimeNs &&
       other.exposureBiasEv == exposureBiasEv &&
       other.exposureLocked == exposureLocked &&
+      other.aperture == aperture &&
       other.focusMode == focusMode &&
       other.manualFocusDiopters == manualFocusDiopters &&
       other.focusLocked == focusLocked &&
@@ -462,7 +478,7 @@ class ResolvedCaptureSettings {
         grid,
         aspect,
         cropNeeded,
-        Object.hash(photoFormat, lens, live, muteAudio, profileId),
+        Object.hash(photoFormat, lens, live, muteAudio, profileId, aperture),
       );
 
   @override

@@ -308,6 +308,7 @@ class ResolvedCaptureSettingsMessage {
     this.whiteBalancePreset,
     this.kelvin,
     this.stabilization,
+    this.aperture,
   });
 
   /// Manual ISO; both [iso] and [exposureTimeNs] null = auto exposure.
@@ -334,6 +335,9 @@ class ResolvedCaptureSettingsMessage {
   FlashModeMessage flash;
   bool torch;
   StabilizationModeMessage? stabilization;
+
+  /// f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is.
+  double? aperture;
 }
 
 /// What the device reported it actually used (CAM-050). Every value comes from the capture result.
@@ -428,6 +432,7 @@ class CaptureRequestMessage {
     required this.thumbnailName,
     required this.displayName,
     required this.live,
+    required this.muteAudio,
     required this.preRollMs,
     required this.postRollMs,
     required this.jpegQuality,
@@ -450,6 +455,9 @@ class CaptureRequestMessage {
 
   /// Include the pre/post-roll clip. Ignored (with `liveIncluded=false` in the result) when LIVE is off.
   bool live;
+
+  /// Leave the sound out of this capture's motion clip, even when the session records audio (MOT-003).
+  bool muteAudio;
 
   /// Motion window before and after the shutter. Native may deliver more pre-roll (it must start on a
   /// key frame) but never less than the buffer holds.

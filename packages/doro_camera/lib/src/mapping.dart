@@ -114,6 +114,7 @@ ResolvedCaptureSettingsMessage settingsToMessage(ResolvedCaptureSettings s) => R
       flash: _toMessage(FlashModeMessage.values, s.flash),
       torch: s.torch,
       stabilization: s.stabilization == null ? null : _toMessage(StabilizationModeMessage.values, s.stabilization!),
+      aperture: s.aperture,
     );
 
 AppliedSettings appliedFromMessage(AppliedSettingsMessage m) => AppliedSettings(
@@ -145,6 +146,7 @@ CaptureRequestMessage captureRequestToMessage(CaptureRequest r) => CaptureReques
       displayName: r.displayName,
       motionName: r.motionName,
       live: r.live,
+      muteAudio: r.muteAudio,
       preRollMs: r.preRollMs,
       postRollMs: r.postRollMs,
       jpegQuality: r.jpegQuality,

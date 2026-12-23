@@ -1156,6 +1156,8 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
   var flash: FlashModeMessage
   var torch: Bool
   var stabilization: StabilizationModeMessage? = nil
+  /// f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is.
+  var aperture: Double? = nil
 
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
@@ -1173,6 +1175,7 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
     let flash = pigeonVar_list[10] as! FlashModeMessage
     let torch = pigeonVar_list[11] as! Bool
     let stabilization: StabilizationModeMessage? = nilOrValue(pigeonVar_list[12])
+    let aperture: Double? = nilOrValue(pigeonVar_list[13])
 
     return ResolvedCaptureSettingsMessage(
       iso: iso,
@@ -1187,7 +1190,8 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
       zoomRatio: zoomRatio,
       flash: flash,
       torch: torch,
-      stabilization: stabilization
+      stabilization: stabilization,
+      aperture: aperture
     )
   }
   func toList() -> [Any?] {
@@ -1205,13 +1209,14 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
       flash,
       torch,
       stabilization,
+      aperture,
     ]
   }
   static func == (lhs: ResolvedCaptureSettingsMessage, rhs: ResolvedCaptureSettingsMessage) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.iso, rhs.iso) && MessagesPigeonInternal.deepEquals(lhs.exposureTimeNs, rhs.exposureTimeNs) && MessagesPigeonInternal.deepEquals(lhs.exposureBiasEv, rhs.exposureBiasEv) && MessagesPigeonInternal.deepEquals(lhs.aeLock, rhs.aeLock) && MessagesPigeonInternal.deepEquals(lhs.focusMode, rhs.focusMode) && MessagesPigeonInternal.deepEquals(lhs.focusDistanceDiopters, rhs.focusDistanceDiopters) && MessagesPigeonInternal.deepEquals(lhs.afLock, rhs.afLock) && MessagesPigeonInternal.deepEquals(lhs.whiteBalancePreset, rhs.whiteBalancePreset) && MessagesPigeonInternal.deepEquals(lhs.kelvin, rhs.kelvin) && MessagesPigeonInternal.deepEquals(lhs.zoomRatio, rhs.zoomRatio) && MessagesPigeonInternal.deepEquals(lhs.flash, rhs.flash) && MessagesPigeonInternal.deepEquals(lhs.torch, rhs.torch) && MessagesPigeonInternal.deepEquals(lhs.stabilization, rhs.stabilization)
+    return MessagesPigeonInternal.deepEquals(lhs.iso, rhs.iso) && MessagesPigeonInternal.deepEquals(lhs.exposureTimeNs, rhs.exposureTimeNs) && MessagesPigeonInternal.deepEquals(lhs.exposureBiasEv, rhs.exposureBiasEv) && MessagesPigeonInternal.deepEquals(lhs.aeLock, rhs.aeLock) && MessagesPigeonInternal.deepEquals(lhs.focusMode, rhs.focusMode) && MessagesPigeonInternal.deepEquals(lhs.focusDistanceDiopters, rhs.focusDistanceDiopters) && MessagesPigeonInternal.deepEquals(lhs.afLock, rhs.afLock) && MessagesPigeonInternal.deepEquals(lhs.whiteBalancePreset, rhs.whiteBalancePreset) && MessagesPigeonInternal.deepEquals(lhs.kelvin, rhs.kelvin) && MessagesPigeonInternal.deepEquals(lhs.zoomRatio, rhs.zoomRatio) && MessagesPigeonInternal.deepEquals(lhs.flash, rhs.flash) && MessagesPigeonInternal.deepEquals(lhs.torch, rhs.torch) && MessagesPigeonInternal.deepEquals(lhs.stabilization, rhs.stabilization) && MessagesPigeonInternal.deepEquals(lhs.aperture, rhs.aperture)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1229,10 +1234,11 @@ struct ResolvedCaptureSettingsMessage: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: flash, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: torch, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: stabilization, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: aperture, hasher: &hasher)
   }
 
   public var description: String {
-    return "ResolvedCaptureSettingsMessage(iso: \(String(describing: iso)), exposureTimeNs: \(String(describing: exposureTimeNs)), exposureBiasEv: \(String(describing: exposureBiasEv)), aeLock: \(String(describing: aeLock)), focusMode: \(String(describing: focusMode)), focusDistanceDiopters: \(String(describing: focusDistanceDiopters)), afLock: \(String(describing: afLock)), whiteBalancePreset: \(String(describing: whiteBalancePreset)), kelvin: \(String(describing: kelvin)), zoomRatio: \(String(describing: zoomRatio)), flash: \(String(describing: flash)), torch: \(String(describing: torch)), stabilization: \(String(describing: stabilization)))"
+    return "ResolvedCaptureSettingsMessage(iso: \(String(describing: iso)), exposureTimeNs: \(String(describing: exposureTimeNs)), exposureBiasEv: \(String(describing: exposureBiasEv)), aeLock: \(String(describing: aeLock)), focusMode: \(String(describing: focusMode)), focusDistanceDiopters: \(String(describing: focusDistanceDiopters)), afLock: \(String(describing: afLock)), whiteBalancePreset: \(String(describing: whiteBalancePreset)), kelvin: \(String(describing: kelvin)), zoomRatio: \(String(describing: zoomRatio)), flash: \(String(describing: flash)), torch: \(String(describing: torch)), stabilization: \(String(describing: stabilization)), aperture: \(String(describing: aperture)))"
   }
 }
 
@@ -1487,6 +1493,8 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
   var motionName: String? = nil
   /// Include the pre/post-roll clip. Ignored (with `liveIncluded=false` in the result) when LIVE is off.
   var live: Bool
+  /// Leave the sound out of this capture's motion clip, even when the session records audio (MOT-003).
+  var muteAudio: Bool
   /// Motion window before and after the shutter. Native may deliver more pre-roll (it must start on a
   /// key frame) but never less than the buffer holds.
   var preRollMs: Int64
@@ -1509,12 +1517,13 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
     let displayName = pigeonVar_list[5] as! String
     let motionName: String? = nilOrValue(pigeonVar_list[6])
     let live = pigeonVar_list[7] as! Bool
-    let preRollMs = pigeonVar_list[8] as! Int64
-    let postRollMs = pigeonVar_list[9] as! Int64
-    let jpegQuality = pigeonVar_list[10] as! Int64
-    let render: RenderSpecMessage? = nilOrValue(pigeonVar_list[11])
-    let location: LocationMessage? = nilOrValue(pigeonVar_list[12])
-    let timestampEpochMs: Int64? = nilOrValue(pigeonVar_list[13])
+    let muteAudio = pigeonVar_list[8] as! Bool
+    let preRollMs = pigeonVar_list[9] as! Int64
+    let postRollMs = pigeonVar_list[10] as! Int64
+    let jpegQuality = pigeonVar_list[11] as! Int64
+    let render: RenderSpecMessage? = nilOrValue(pigeonVar_list[12])
+    let location: LocationMessage? = nilOrValue(pigeonVar_list[13])
+    let timestampEpochMs: Int64? = nilOrValue(pigeonVar_list[14])
 
     return CaptureRequestMessage(
       memoryId: memoryId,
@@ -1525,6 +1534,7 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
       displayName: displayName,
       motionName: motionName,
       live: live,
+      muteAudio: muteAudio,
       preRollMs: preRollMs,
       postRollMs: postRollMs,
       jpegQuality: jpegQuality,
@@ -1543,6 +1553,7 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
       displayName,
       motionName,
       live,
+      muteAudio,
       preRollMs,
       postRollMs,
       jpegQuality,
@@ -1555,7 +1566,7 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return MessagesPigeonInternal.deepEquals(lhs.memoryId, rhs.memoryId) && MessagesPigeonInternal.deepEquals(lhs.outputDir, rhs.outputDir) && MessagesPigeonInternal.deepEquals(lhs.originalName, rhs.originalName) && MessagesPigeonInternal.deepEquals(lhs.renderedName, rhs.renderedName) && MessagesPigeonInternal.deepEquals(lhs.thumbnailName, rhs.thumbnailName) && MessagesPigeonInternal.deepEquals(lhs.displayName, rhs.displayName) && MessagesPigeonInternal.deepEquals(lhs.motionName, rhs.motionName) && MessagesPigeonInternal.deepEquals(lhs.live, rhs.live) && MessagesPigeonInternal.deepEquals(lhs.preRollMs, rhs.preRollMs) && MessagesPigeonInternal.deepEquals(lhs.postRollMs, rhs.postRollMs) && MessagesPigeonInternal.deepEquals(lhs.jpegQuality, rhs.jpegQuality) && MessagesPigeonInternal.deepEquals(lhs.render, rhs.render) && MessagesPigeonInternal.deepEquals(lhs.location, rhs.location) && MessagesPigeonInternal.deepEquals(lhs.timestampEpochMs, rhs.timestampEpochMs)
+    return MessagesPigeonInternal.deepEquals(lhs.memoryId, rhs.memoryId) && MessagesPigeonInternal.deepEquals(lhs.outputDir, rhs.outputDir) && MessagesPigeonInternal.deepEquals(lhs.originalName, rhs.originalName) && MessagesPigeonInternal.deepEquals(lhs.renderedName, rhs.renderedName) && MessagesPigeonInternal.deepEquals(lhs.thumbnailName, rhs.thumbnailName) && MessagesPigeonInternal.deepEquals(lhs.displayName, rhs.displayName) && MessagesPigeonInternal.deepEquals(lhs.motionName, rhs.motionName) && MessagesPigeonInternal.deepEquals(lhs.live, rhs.live) && MessagesPigeonInternal.deepEquals(lhs.muteAudio, rhs.muteAudio) && MessagesPigeonInternal.deepEquals(lhs.preRollMs, rhs.preRollMs) && MessagesPigeonInternal.deepEquals(lhs.postRollMs, rhs.postRollMs) && MessagesPigeonInternal.deepEquals(lhs.jpegQuality, rhs.jpegQuality) && MessagesPigeonInternal.deepEquals(lhs.render, rhs.render) && MessagesPigeonInternal.deepEquals(lhs.location, rhs.location) && MessagesPigeonInternal.deepEquals(lhs.timestampEpochMs, rhs.timestampEpochMs)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -1568,6 +1579,7 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
     MessagesPigeonInternal.deepHash(value: displayName, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: motionName, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: live, hasher: &hasher)
+    MessagesPigeonInternal.deepHash(value: muteAudio, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: preRollMs, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: postRollMs, hasher: &hasher)
     MessagesPigeonInternal.deepHash(value: jpegQuality, hasher: &hasher)
@@ -1577,7 +1589,7 @@ struct CaptureRequestMessage: Hashable, CustomStringConvertible {
   }
 
   public var description: String {
-    return "CaptureRequestMessage(memoryId: \(String(describing: memoryId)), outputDir: \(String(describing: outputDir)), originalName: \(String(describing: originalName)), renderedName: \(String(describing: renderedName)), thumbnailName: \(String(describing: thumbnailName)), displayName: \(String(describing: displayName)), motionName: \(String(describing: motionName)), live: \(String(describing: live)), preRollMs: \(String(describing: preRollMs)), postRollMs: \(String(describing: postRollMs)), jpegQuality: \(String(describing: jpegQuality)), render: \(String(describing: render)), location: \(String(describing: location)), timestampEpochMs: \(String(describing: timestampEpochMs)))"
+    return "CaptureRequestMessage(memoryId: \(String(describing: memoryId)), outputDir: \(String(describing: outputDir)), originalName: \(String(describing: originalName)), renderedName: \(String(describing: renderedName)), thumbnailName: \(String(describing: thumbnailName)), displayName: \(String(describing: displayName)), motionName: \(String(describing: motionName)), live: \(String(describing: live)), muteAudio: \(String(describing: muteAudio)), preRollMs: \(String(describing: preRollMs)), postRollMs: \(String(describing: postRollMs)), jpegQuality: \(String(describing: jpegQuality)), render: \(String(describing: render)), location: \(String(describing: location)), timestampEpochMs: \(String(describing: timestampEpochMs)))"
   }
 }
 

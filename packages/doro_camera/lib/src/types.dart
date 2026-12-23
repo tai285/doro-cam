@@ -373,13 +373,14 @@ class CameraCapabilities {
     List<FlashMode>? flash,
     bool? torch,
     LiveCapabilities? live,
+    List<double>? apertures,
   }) {
     return CameraCapabilities(
       cameraId: cameraId,
       iso: iso == null ? this.iso : iso(),
       exposureTimeNs: exposureTimeNs == null ? this.exposureTimeNs : exposureTimeNs(),
       exposureBias: exposureBias == null ? this.exposureBias : exposureBias(),
-      apertures: apertures,
+      apertures: apertures ?? this.apertures,
       focus: focus ?? this.focus,
       whiteBalance: whiteBalance ?? this.whiteBalance,
       zoom: zoom,
@@ -514,6 +515,7 @@ class ResolvedCaptureSettings {
     this.flash = FlashMode.off,
     this.torch = false,
     this.stabilization,
+    this.aperture,
   });
 
   /// Manual ISO. Both [iso] and [exposureTimeNs] null = automatic exposure.
@@ -539,6 +541,9 @@ class ResolvedCaptureSettings {
   final bool torch;
   final StabilizationMode? stabilization;
 
+  /// f-number to set; only honoured when the camera reports several apertures (CAM-013).
+  final double? aperture;
+
   @override
   bool operator ==(Object other) =>
       other is ResolvedCaptureSettings &&
@@ -554,11 +559,12 @@ class ResolvedCaptureSettings {
       other.zoomRatio == zoomRatio &&
       other.flash == flash &&
       other.torch == torch &&
-      other.stabilization == stabilization;
+      other.stabilization == stabilization &&
+      other.aperture == aperture;
 
   @override
   int get hashCode => Object.hash(iso, exposureTimeNs, exposureBiasEv, aeLock, focusMode, focusDistanceDiopters, afLock,
-      whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization);
+      whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization, aperture);
 }
 
 /// What the device REPORTED it used (CAM-050): values come from the capture result, not from the request.
@@ -655,6 +661,7 @@ class CaptureRequest {
     required this.displayName,
     this.motionName,
     this.live = false,
+    this.muteAudio = false,
     this.preRollMs = 1500,
     this.postRollMs = 1500,
     this.jpegQuality = 95,
@@ -673,6 +680,10 @@ class CaptureRequest {
   final String displayName;
   final String? motionName;
   final bool live;
+
+  /// Leave the sound out of this capture's motion clip (MOT-003). The session keeps recording audio, so the
+  /// next capture can include it again.
+  final bool muteAudio;
   final int preRollMs;
   final int postRollMs;
   final int jpegQuality;

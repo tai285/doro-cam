@@ -218,6 +218,22 @@ class SyntheticCameraInstrumentedTest {
         assertFalse(ClipInspector.facts(motion.path).hasAudioTrack)
     }
 
+    // [MOT-003] a muted capture is silent while the session keeps its microphone for the next one
+    @Test
+    fun mutedCaptureIsSilentAndTheNextOneHasSoundAgain() = runBlocking {
+        val info = open(live = true)
+        assertTrue(info.audioActive)
+        Thread.sleep(2200)
+        val muted = rig.service.capture(info.sessionId, rig.request("muted", live = true, muteAudio = true)).motion!!
+        assertFalse(muted.hasAudio)
+        val mutedFacts = ClipInspector.facts(muted.path)
+        assertTrue(mutedFacts.hasVideoTrack)
+        assertFalse(mutedFacts.hasAudioTrack)
+        val loud = rig.service.capture(info.sessionId, rig.request("loud", live = true)).motion!!
+        assertTrue(loud.hasAudio)
+        assertTrue(ClipInspector.facts(loud.path).hasAudioTrack)
+    }
+
     // [MOT-009] [NFR-012]: nothing is buffered while LIVE is off, and it can be turned on and off
     @Test
     fun liveCanBeToggledAndCapturesWithoutLiveHaveNoMotion() = runBlocking {

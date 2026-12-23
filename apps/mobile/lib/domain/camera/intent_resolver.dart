@@ -33,6 +33,9 @@ class ResolveResult {
   }
 }
 
+/// An f-number as photographers write it: `1.8`, `2.4`, `4`.
+String _fNumber(double f) => f == f.roundToDouble() ? f.toStringAsFixed(0) : f.toStringAsFixed(1);
+
 String _ns(int ns) {
   if (ns >= 1000000000) {
     return '${(ns / 1e9).toStringAsFixed(ns % 1000000000 == 0 ? 0 : 1)} s';
@@ -44,12 +47,14 @@ String _ns(int ns) {
 ///
 /// With an [experience] and [authentic] set, the Experience's locked fields are forced to its defaults and
 /// the roll validator runs last (spec rule 5), reporting a [ConstraintRejection] instead of throwing.
+/// [microphoneGranted] false means LIVE motion is silent whatever the hardware offers (MOT-003).
 ResolveResult resolve(
   CaptureIntent intent,
   CameraCapabilities caps, {
   Experience? experience,
   bool authentic = false,
   int framesShot = 0,
+  bool microphoneGranted = true,
 }) {
   final adjustments = <Adjustment>[];
   var request = intent;
@@ -188,6 +193,45 @@ ResolveResult resolve(
       reason: AdjustmentReason.notApplicableInManual,
       message: 'Exposure lock does nothing when ISO and shutter are both manual.',
     ));
+  }
+
+  // ---- aperture (CAM-013) -------------------------------------------------------------------
+  // Only a lens that reports several f-numbers can be set; the request snaps to the nearest reported one.
+  double? aperture;
+  final wantedAperture = request.aperture;
+  if (wantedAperture != null) {
+    if (!caps.apertureControllable) {
+      adjustments.add(_unsupported(
+        IntentField.aperture,
+        wantedAperture,
+        null,
+        caps.apertures.length == 1
+            ? 'The aperture is fixed at ƒ/${_fNumber(caps.apertures.single)} on this camera.'
+            : 'This camera doesn’t let apps set the aperture.',
+      ));
+    } else if (!wantedAperture.isFinite) {
+      aperture = caps.apertures.first;
+      adjustments.add(Adjustment(
+        field: IntentField.aperture,
+        requested: wantedAperture,
+        applied: aperture,
+        reason: AdjustmentReason.outOfRange,
+        message: 'That aperture isn’t valid, so ƒ/${_fNumber(aperture)} is used.',
+      ));
+    } else {
+      aperture = caps.apertures.reduce(
+        (best, a) => (a - wantedAperture).abs() < (best - wantedAperture).abs() ? a : best,
+      );
+      if ((aperture - wantedAperture).abs() > 1e-6) {
+        adjustments.add(Adjustment(
+          field: IntentField.aperture,
+          requested: wantedAperture,
+          applied: aperture,
+          reason: AdjustmentReason.outOfRange,
+          message: 'ƒ/${_fNumber(wantedAperture)} isn’t available, so the nearest, ƒ/${_fNumber(aperture)}, is used.',
+        ));
+      }
+    }
   }
 
   // ---- focus --------------------------------------------------------------------------------
@@ -438,9 +482,16 @@ ResolveResult resolve(
     }
   }
   var mute = request.muteAudio ?? false;
-  if (live && !caps.live.audio && !mute) {
+  if (live && !mute && (!caps.live.audio || !microphoneGranted)) {
     mute = true;
-    adjustments.add(_unsupported(IntentField.muteAudio, false, true, 'No microphone is available, so this motion will be silent.'));
+    adjustments.add(_unsupported(
+      IntentField.muteAudio,
+      false,
+      true,
+      caps.live.audio
+          ? 'Microphone access is off for Doro Cam, so this motion will be silent.'
+          : 'No microphone is available, so this motion will be silent.',
+    ));
   }
 
   final settings = ResolvedCaptureSettings(
@@ -448,6 +499,7 @@ ResolveResult resolve(
     exposureTimeNs: exposureTime,
     exposureBiasEv: bias,
     exposureLocked: exposureLocked,
+    aperture: aperture,
     focusMode: focusMode,
     manualFocusDiopters: manualDiopters,
     focusLocked: focusLocked,

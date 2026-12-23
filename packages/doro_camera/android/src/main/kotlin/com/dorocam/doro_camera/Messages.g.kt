@@ -1227,7 +1227,9 @@ data class ResolvedCaptureSettingsMessage (
   val zoomRatio: Double,
   val flash: FlashModeMessage,
   val torch: Boolean,
-  val stabilization: StabilizationModeMessage? = null
+  val stabilization: StabilizationModeMessage? = null,
+  /** f-number to set, only when the camera reports several apertures (CAM-013). Null leaves the lens as it is. */
+  val aperture: Double? = null
 )
  {
   companion object {
@@ -1245,7 +1247,8 @@ data class ResolvedCaptureSettingsMessage (
       val flash = pigeonVar_list[10] as FlashModeMessage
       val torch = pigeonVar_list[11] as Boolean
       val stabilization = pigeonVar_list[12] as StabilizationModeMessage?
-      return ResolvedCaptureSettingsMessage(iso, exposureTimeNs, exposureBiasEv, aeLock, focusMode, focusDistanceDiopters, afLock, whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization)
+      val aperture = pigeonVar_list[13] as Double?
+      return ResolvedCaptureSettingsMessage(iso, exposureTimeNs, exposureBiasEv, aeLock, focusMode, focusDistanceDiopters, afLock, whiteBalancePreset, kelvin, zoomRatio, flash, torch, stabilization, aperture)
     }
   }
   fun toList(): List<Any?> {
@@ -1263,6 +1266,7 @@ data class ResolvedCaptureSettingsMessage (
       flash,
       torch,
       stabilization,
+      aperture,
     )
   }
   override fun equals(other: Any?): Boolean {
@@ -1273,7 +1277,7 @@ data class ResolvedCaptureSettingsMessage (
       return true
     }
     val other = other as ResolvedCaptureSettingsMessage
-    return MessagesPigeonUtils.deepEquals(this.iso, other.iso) && MessagesPigeonUtils.deepEquals(this.exposureTimeNs, other.exposureTimeNs) && MessagesPigeonUtils.deepEquals(this.exposureBiasEv, other.exposureBiasEv) && MessagesPigeonUtils.deepEquals(this.aeLock, other.aeLock) && MessagesPigeonUtils.deepEquals(this.focusMode, other.focusMode) && MessagesPigeonUtils.deepEquals(this.focusDistanceDiopters, other.focusDistanceDiopters) && MessagesPigeonUtils.deepEquals(this.afLock, other.afLock) && MessagesPigeonUtils.deepEquals(this.whiteBalancePreset, other.whiteBalancePreset) && MessagesPigeonUtils.deepEquals(this.kelvin, other.kelvin) && MessagesPigeonUtils.deepEquals(this.zoomRatio, other.zoomRatio) && MessagesPigeonUtils.deepEquals(this.flash, other.flash) && MessagesPigeonUtils.deepEquals(this.torch, other.torch) && MessagesPigeonUtils.deepEquals(this.stabilization, other.stabilization)
+    return MessagesPigeonUtils.deepEquals(this.iso, other.iso) && MessagesPigeonUtils.deepEquals(this.exposureTimeNs, other.exposureTimeNs) && MessagesPigeonUtils.deepEquals(this.exposureBiasEv, other.exposureBiasEv) && MessagesPigeonUtils.deepEquals(this.aeLock, other.aeLock) && MessagesPigeonUtils.deepEquals(this.focusMode, other.focusMode) && MessagesPigeonUtils.deepEquals(this.focusDistanceDiopters, other.focusDistanceDiopters) && MessagesPigeonUtils.deepEquals(this.afLock, other.afLock) && MessagesPigeonUtils.deepEquals(this.whiteBalancePreset, other.whiteBalancePreset) && MessagesPigeonUtils.deepEquals(this.kelvin, other.kelvin) && MessagesPigeonUtils.deepEquals(this.zoomRatio, other.zoomRatio) && MessagesPigeonUtils.deepEquals(this.flash, other.flash) && MessagesPigeonUtils.deepEquals(this.torch, other.torch) && MessagesPigeonUtils.deepEquals(this.stabilization, other.stabilization) && MessagesPigeonUtils.deepEquals(this.aperture, other.aperture)
   }
 
   override fun hashCode(): Int {
@@ -1291,10 +1295,11 @@ data class ResolvedCaptureSettingsMessage (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.flash)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.torch)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.stabilization)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.aperture)
     return result
   }
   override fun toString(): String {
-    return "ResolvedCaptureSettingsMessage(iso=$iso, exposureTimeNs=$exposureTimeNs, exposureBiasEv=$exposureBiasEv, aeLock=$aeLock, focusMode=$focusMode, focusDistanceDiopters=$focusDistanceDiopters, afLock=$afLock, whiteBalancePreset=$whiteBalancePreset, kelvin=$kelvin, zoomRatio=$zoomRatio, flash=$flash, torch=$torch, stabilization=$stabilization)"
+    return "ResolvedCaptureSettingsMessage(iso=$iso, exposureTimeNs=$exposureTimeNs, exposureBiasEv=$exposureBiasEv, aeLock=$aeLock, focusMode=$focusMode, focusDistanceDiopters=$focusDistanceDiopters, afLock=$afLock, whiteBalancePreset=$whiteBalancePreset, kelvin=$kelvin, zoomRatio=$zoomRatio, flash=$flash, torch=$torch, stabilization=$stabilization, aperture=$aperture)"
   }
 }
 
@@ -1537,6 +1542,8 @@ data class CaptureRequestMessage (
   val motionName: String? = null,
   /** Include the pre/post-roll clip. Ignored (with `liveIncluded=false` in the result) when LIVE is off. */
   val live: Boolean,
+  /** Leave the sound out of this capture's motion clip, even when the session records audio (MOT-003). */
+  val muteAudio: Boolean,
   /**
    * Motion window before and after the shutter. Native may deliver more pre-roll (it must start on a
    * key frame) but never less than the buffer holds.
@@ -1561,13 +1568,14 @@ data class CaptureRequestMessage (
       val displayName = pigeonVar_list[5] as String
       val motionName = pigeonVar_list[6] as String?
       val live = pigeonVar_list[7] as Boolean
-      val preRollMs = pigeonVar_list[8] as Long
-      val postRollMs = pigeonVar_list[9] as Long
-      val jpegQuality = pigeonVar_list[10] as Long
-      val render = pigeonVar_list[11] as RenderSpecMessage?
-      val location = pigeonVar_list[12] as LocationMessage?
-      val timestampEpochMs = pigeonVar_list[13] as Long?
-      return CaptureRequestMessage(memoryId, outputDir, originalName, renderedName, thumbnailName, displayName, motionName, live, preRollMs, postRollMs, jpegQuality, render, location, timestampEpochMs)
+      val muteAudio = pigeonVar_list[8] as Boolean
+      val preRollMs = pigeonVar_list[9] as Long
+      val postRollMs = pigeonVar_list[10] as Long
+      val jpegQuality = pigeonVar_list[11] as Long
+      val render = pigeonVar_list[12] as RenderSpecMessage?
+      val location = pigeonVar_list[13] as LocationMessage?
+      val timestampEpochMs = pigeonVar_list[14] as Long?
+      return CaptureRequestMessage(memoryId, outputDir, originalName, renderedName, thumbnailName, displayName, motionName, live, muteAudio, preRollMs, postRollMs, jpegQuality, render, location, timestampEpochMs)
     }
   }
   fun toList(): List<Any?> {
@@ -1580,6 +1588,7 @@ data class CaptureRequestMessage (
       displayName,
       motionName,
       live,
+      muteAudio,
       preRollMs,
       postRollMs,
       jpegQuality,
@@ -1596,7 +1605,7 @@ data class CaptureRequestMessage (
       return true
     }
     val other = other as CaptureRequestMessage
-    return MessagesPigeonUtils.deepEquals(this.memoryId, other.memoryId) && MessagesPigeonUtils.deepEquals(this.outputDir, other.outputDir) && MessagesPigeonUtils.deepEquals(this.originalName, other.originalName) && MessagesPigeonUtils.deepEquals(this.renderedName, other.renderedName) && MessagesPigeonUtils.deepEquals(this.thumbnailName, other.thumbnailName) && MessagesPigeonUtils.deepEquals(this.displayName, other.displayName) && MessagesPigeonUtils.deepEquals(this.motionName, other.motionName) && MessagesPigeonUtils.deepEquals(this.live, other.live) && MessagesPigeonUtils.deepEquals(this.preRollMs, other.preRollMs) && MessagesPigeonUtils.deepEquals(this.postRollMs, other.postRollMs) && MessagesPigeonUtils.deepEquals(this.jpegQuality, other.jpegQuality) && MessagesPigeonUtils.deepEquals(this.render, other.render) && MessagesPigeonUtils.deepEquals(this.location, other.location) && MessagesPigeonUtils.deepEquals(this.timestampEpochMs, other.timestampEpochMs)
+    return MessagesPigeonUtils.deepEquals(this.memoryId, other.memoryId) && MessagesPigeonUtils.deepEquals(this.outputDir, other.outputDir) && MessagesPigeonUtils.deepEquals(this.originalName, other.originalName) && MessagesPigeonUtils.deepEquals(this.renderedName, other.renderedName) && MessagesPigeonUtils.deepEquals(this.thumbnailName, other.thumbnailName) && MessagesPigeonUtils.deepEquals(this.displayName, other.displayName) && MessagesPigeonUtils.deepEquals(this.motionName, other.motionName) && MessagesPigeonUtils.deepEquals(this.live, other.live) && MessagesPigeonUtils.deepEquals(this.muteAudio, other.muteAudio) && MessagesPigeonUtils.deepEquals(this.preRollMs, other.preRollMs) && MessagesPigeonUtils.deepEquals(this.postRollMs, other.postRollMs) && MessagesPigeonUtils.deepEquals(this.jpegQuality, other.jpegQuality) && MessagesPigeonUtils.deepEquals(this.render, other.render) && MessagesPigeonUtils.deepEquals(this.location, other.location) && MessagesPigeonUtils.deepEquals(this.timestampEpochMs, other.timestampEpochMs)
   }
 
   override fun hashCode(): Int {
@@ -1609,6 +1618,7 @@ data class CaptureRequestMessage (
     result = 31 * result + MessagesPigeonUtils.deepHash(this.displayName)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.motionName)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.live)
+    result = 31 * result + MessagesPigeonUtils.deepHash(this.muteAudio)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.preRollMs)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.postRollMs)
     result = 31 * result + MessagesPigeonUtils.deepHash(this.jpegQuality)
@@ -1618,7 +1628,7 @@ data class CaptureRequestMessage (
     return result
   }
   override fun toString(): String {
-    return "CaptureRequestMessage(memoryId=$memoryId, outputDir=$outputDir, originalName=$originalName, renderedName=$renderedName, thumbnailName=$thumbnailName, displayName=$displayName, motionName=$motionName, live=$live, preRollMs=$preRollMs, postRollMs=$postRollMs, jpegQuality=$jpegQuality, render=$render, location=$location, timestampEpochMs=$timestampEpochMs)"
+    return "CaptureRequestMessage(memoryId=$memoryId, outputDir=$outputDir, originalName=$originalName, renderedName=$renderedName, thumbnailName=$thumbnailName, displayName=$displayName, motionName=$motionName, live=$live, muteAudio=$muteAudio, preRollMs=$preRollMs, postRollMs=$postRollMs, jpegQuality=$jpegQuality, render=$render, location=$location, timestampEpochMs=$timestampEpochMs)"
   }
 }
 
