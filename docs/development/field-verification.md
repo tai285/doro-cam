@@ -41,4 +41,4 @@ Status is `pending`, `pass`, `fail (task link)`, or `n/a`.
 ## Installing builds on the owner's devices
 
 - **Honor X9c:** build a debug APK locally in WSL (`cd apps/mobile && flutter build apk --debug`) and install it with `adb install` or by opening the APK.
-- **iPhone 12 Pro Max:** needs a signed build. TestFlight requires the Apple Developer Program (an owner decision). Until then, iPhone entries stay `pending`.
+- **iPhone 12 Pro Max:** build the unsigned `.ipa` in the cloud (`ios.yml` with `target=iphone-ipa`) and install it from Windows with Sideloadly and a free Apple Account ([local-development.md](local-development.md)). This route has not been tried on the phone yet, so iPhone entries stay `pending`.
