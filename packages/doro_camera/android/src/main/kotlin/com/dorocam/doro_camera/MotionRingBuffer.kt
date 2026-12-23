@@ -63,6 +63,11 @@ class MotionRingBuffer(private val windowUs: Long) {
         while (audio.isNotEmpty() && audio.first().ptsUs < startUs) audio.removeFirst()
     }
 
+    /** Every held sample (video and audio) later than [afterUs], oldest first within each track. */
+    fun samplesAfter(afterUs: Long): List<EncodedSample> = synchronized(lock) {
+        video.filter { it.ptsUs > afterUs } + audio.filter { it.ptsUs > afterUs }
+    }
+
     /**
      * The samples needed for a clip whose shutter is at [shutterUs] and which wants [preRollUs] before it:
      * video from the newest key frame at or before `shutter - preRoll`, plus the audio from the same start.

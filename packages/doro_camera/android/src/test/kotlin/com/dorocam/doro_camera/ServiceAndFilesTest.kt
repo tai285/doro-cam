@@ -285,7 +285,7 @@ internal class CameraServiceTest {
     }
 
     @Test
-    fun `closing everything is best effort`() = runBlocking {
+    fun `closing everything is best effort`() = runBlocking<Unit> {
         val a = service.openSession(config("hw:0"))
         service.openSession(config("hw:0"))
         hardware.sessions.first().closeFails = true
