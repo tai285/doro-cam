@@ -257,7 +257,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 ## Spike follow-ups (found 2026-12-19)
 
 ### SPK-T-008 Fix the Motion audio gap at the shutter (Android)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** fix landed 2026-12-23 in `MotionCoordinator` (the snapshot and post-roll start together; the post-roll begins with the samples already delivered after the shutter). JVM unit tests pass and reproduce the gap without the fix. Left: the S3 re-run on the emulator.
 - **Platform:** android
 - **Depends:** FND-T-005
 - **Requirements:** MOT-002
@@ -269,7 +270,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md (S3 re-run), ADR-0005 status.
 
 ### SPK-T-009 Investigate native heap growth across captures (Android)
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** no leak found by reading the code; an intermediate bitmap of rotated or cropped photos is now freed at once. The soak now collects garbage before sampling, runs 300 captures and asserts the growth bound. Left: run it on the emulator.
 - **Platform:** android
 - **Depends:** FND-T-005
 - **Requirements:** NFR-012
@@ -281,7 +283,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md.
 
 ### SPK-T-010 Sample the preview LUT bilinearly
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** `preview.dart` samples the LUT with `previewLutFilterQuality` (bilinear) since 2026-12-23 and the parity test uses that constant. S2 already measured this setting passing 25 of 25. Left: re-run the parity test on the emulator.
 - **Platform:** dart
 - **Depends:** SPK-T-007
 - **Requirements:** PRF-009
@@ -317,7 +320,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md.
 
 ### SPK-T-013 Cap worker renditions at 1080p and stream them to storage
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** 1080p cap, `FFMPEG_THREADS`, streamed upload and worker limits in the deployment compose file landed 2026-12-23, with API tests for 4K landscape, portrait, 4:3, small and odd sizes. Left: re-run S6 to measure worker memory with the S6 source.
 - **Platform:** api
 - **Depends:** SPK-T-006
 - **Requirements:** NFR-013

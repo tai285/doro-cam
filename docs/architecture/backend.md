@@ -65,7 +65,7 @@ A single `AppError` hierarchy maps to the envelope in [specs/api.md](../specs/ap
 | `memory.purge` | trash expiry (scheduled daily) | memoryId |
 | `user.delete` | account deletion confirmed | userId |
 
-**Worker resource limits (S6, 2026-12-19; owner to confirm before P8):** run the worker as its own container with `--cpus` at most a third of the host's CPUs and `--memory` of 1 GiB or more, give ffmpeg `-threads` equal to that CPU count, cap renditions at 1080p, and stream ffmpeg output to S3. Measured on a laptop VM, no setting kept API p95 within +20%, so re-measure on the deployment host ([spikes.md](../research/spikes.md#s6--worker-video-processing-isolation)).
+**Worker resource limits (S6):** the worker runs as its own container with `cpus` at most a third of the host's CPUs and `mem_limit` of 1 GiB or more (`WORKER_CPUS`, `WORKER_MEMORY` in `services/api/deploy/`), ffmpeg gets `-threads` equal to that CPU count (`FFMPEG_THREADS`), renditions are capped at 1080p, and ffmpeg output is streamed to S3. Measured on a laptop VM, no setting kept API p95 within +20%, so re-measure on the deployment host ([spikes.md](../research/spikes.md#s6--worker-video-processing-isolation)).
 
 Handlers are pure functions of `(job data, deps)` so they can be tested directly. Retries use exponential backoff. After max attempts, the asset or memory is marked `failed` with a reason and the failure is visible in logs.
 
@@ -78,7 +78,7 @@ Handlers are pure functions of `(job data, deps)` so they can be tested directly
 
 ## Configuration
 
-All config comes from environment variables validated at startup: `DATABASE_URL`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `AUTH_SECRET`, `PUBLIC_BASE_URL`, and so on. `.env.example` documents them. Real `.env` files are never committed.
+All config comes from environment variables validated at startup: `DATABASE_URL`, `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `AUTH_SECRET`, `PUBLIC_BASE_URL`, and so on. The worker also reads `FFMPEG_THREADS` (and `FFMPEG_PATH` / `FFPROBE_PATH` for unusual installs). `.env.example` documents them. Real `.env` files are never committed.
 
 ## Implementation status (as of FND-T-006)
 
