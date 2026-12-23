@@ -8,6 +8,23 @@ const FFMPEG = process.env.FFMPEG_PATH ?? 'ffmpeg';
 const FFPROBE = process.env.FFPROBE_PATH ?? 'ffprobe';
 const TIMEOUT_MS = 10 * 60_000;
 
+/**
+ * Encoder threads for renditions. Set it to the worker container's CPU count: ffmpeg otherwise starts a thread
+ * per host CPU and starves the API on a shared host (spike S6). Unset or invalid means ffmpeg's default.
+ */
+export function encoderThreads(value = process.env.FFMPEG_THREADS): string[] {
+  const threads = Number(value);
+  return Number.isInteger(threads) && threads > 0 ? ['-threads', String(threads)] : [];
+}
+
+/**
+ * Fits the frame inside 1920×1080 (or 1080×1920 when portrait) without upscaling, keeping the aspect ratio and
+ * even dimensions: media-pipeline.md caps motion and video renditions at 1080p.
+ */
+export const RENDITION_SCALE =
+  "scale=w='if(gte(iw,ih),min(1920,iw),min(1080,iw))':h='if(gte(iw,ih),min(1080,ih),min(1920,ih))'" +
+  ':force_original_aspect_ratio=decrease:force_divisible_by=2';
+
 export class MediaError extends Error {
   constructor(message: string, options?: ErrorOptions) {
     super(message, options);
@@ -53,18 +70,26 @@ export async function probe(file: string): Promise<MediaInfo> {
   }
 }
 
-/** H.264 + AAC in a fast-start MP4 that every browser plays (media-pipeline "motion_web" / "video_web"). Audio is optional. */
+/**
+ * H.264 + AAC in a fast-start MP4 that every browser plays (media-pipeline "motion_web" / "video_web"), at most
+ * 1080p. Audio is optional.
+ */
 export async function transcodeToWebMp4(input: string, output: string): Promise<void> {
-  await ffmpeg([
+  await ffmpeg(webMp4Args(input, output));
+}
+
+/** The arguments of [transcodeToWebMp4], exposed so the cap and thread settings are testable without a 4K file. */
+export function webMp4Args(input: string, output: string, threads = encoderThreads()): string[] {
+  return [
     '-i', input,
     '-map', '0:v:0', '-map', '0:a:0?',
-    '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
+    '-vf', RENDITION_SCALE,
+    '-c:v', 'libx264', ...threads, '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '128k',
     '-movflags', '+faststart',
     '-map_metadata', '-1',
     output,
-  ]);
+  ];
 }
 
 /** One JPEG frame at `seconds`, at most `longEdge` pixels on the long side. */

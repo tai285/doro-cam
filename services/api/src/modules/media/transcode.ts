@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
@@ -43,18 +43,26 @@ async function storeDerived(
   extra: { width?: number | null; height?: number | null; durationMs?: number | null } = {},
 ): Promise<boolean> {
   const db = services.database.db;
-  const body = await readFile(file);
-  const digest = createHash('sha256').update(body).digest();
+  // Stream the file twice (hash, then upload) instead of reading it into memory: a video rendition can be
+  // hundreds of MB, and worker memory must stay bounded (spike S6).
+  const bytes = (await stat(file)).size;
+  const hash = createHash('sha256');
+  for await (const chunk of createReadStream(file)) {
+    hash.update(chunk as Buffer);
+  }
+  const digest = hash.digest();
   const assetId = randomUUID();
   const key = assetKey(source.ownerId, source.memoryId, assetId, role);
-  await services.storage.client.send(new PutObjectCommand({ Bucket: services.storage.bucket, Key: key, Body: body, ContentType: mime }));
+  await services.storage.client.send(
+    new PutObjectCommand({ Bucket: services.storage.bucket, Key: key, Body: createReadStream(file), ContentLength: bytes, ContentType: mime }),
+  );
   const seq = await nextSeq(db);
   let stored = false;
   await db.transaction(async (tx) => {
     const object = (
       await tx
         .insert(storageObjects)
-        .values({ ownerId: source.ownerId, key, bytes: body.length, sha256: digest, refCount: 1 })
+        .values({ ownerId: source.ownerId, key, bytes, sha256: digest, refCount: 1 })
         .onConflictDoNothing()
         .returning({ id: storageObjects.id })
     )[0];
@@ -68,7 +76,7 @@ async function storeDerived(
       role,
       status: 'ready',
       mime,
-      bytes: body.length,
+      bytes,
       sha256: digest,
       width: extra.width ?? null,
       height: extra.height ?? null,
