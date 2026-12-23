@@ -1,6 +1,6 @@
 # ADR-0005: Platform-neutral Motion Memory representation
 
-Status: Accepted (validated by spike S3)
+Status: Accepted (spike S3 run 2026-12-19 on the emulator: the format and ring buffer hold; the Android audio splice at the shutter fails the sync bar and S3 is re-run after the fix, see [spikes.md](../../research/spikes.md#s3--motion-capture-still--motion--audio))
 Date: 2026-09-30
 Related: MOT-001–MOT-009, [media.md](../../specs/media.md), [motion-capture.md](../../research/motion-capture.md)
 

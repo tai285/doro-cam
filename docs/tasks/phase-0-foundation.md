@@ -164,7 +164,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** testing-strategy.md (remove the "not gated yet" note).
 
 ### SPK-T-001 Spike S1: manual control code paths (emulator; iOS fakes)
-- **Status:** todo
+- **Status:** done
+- **Progress:** result recorded 2026-12-19 (emulator: LEVEL_3 back / FULL front, 120 sweep values applied exactly); capability matrix emulator column filled. The iOS fake-device part was not run here (iOS runs only on cloud macOS).
 - **Platform:** android
 - **Depends:** FND-T-008
 - **Requirements:** CAM-004, CAM-010, CAM-011, CAM-006
@@ -176,7 +177,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, capability-matrix.md, ADR-0002 if the model changes.
 
 ### SPK-T-002 Spike S2: preview grading pipeline
-- **Status:** todo
+- **Status:** blocked (owner decision: keep the shipped Flutter shader for preview, or build the native option)
+- **Progress:** Flutter shader path measured on the emulator: passes parity with a bilinear LUT sampler, fails 4 of 25 cases with the nearest-neighbour sampler the app uses (fix: SPK-T-010). The native option is not built, so the comparison is incomplete.
 - **Platform:** android
 - **Depends:** SPK-T-001, SPK-T-007
 - **Requirements:** NFR-003, PRF-001
@@ -188,9 +190,10 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, architecture/camera.md.
 
 ### SPK-T-003 Spike S3: motion ring buffer with synthetic A/V
-- **Status:** todo
+- **Status:** in-progress
+- **Progress:** S3 run 2026-12-19: 13 of 20 passed (19 needed) because audio loses 50–100 ms at the shutter splice; 100-capture soak had no crash. Re-run after SPK-T-008.
 - **Platform:** android
-- **Depends:** SPK-T-001
+- **Depends:** SPK-T-001, SPK-T-008
 - **Requirements:** MOT-002, MOT-009, NFR-012
 - **Docs:** [spikes.md](../research/spikes.md), [motion-capture.md](../research/motion-capture.md), ADR-0005
 - **Scope:** the S3 experiment on the emulator with a synthetic flash/beep source and an automatic offset analyzer.
@@ -200,7 +203,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, media.md, ADR-0005.
 
 ### SPK-T-004 Spike S4: background multipart uploads
-- **Status:** todo
+- **Status:** done
+- **Progress:** result recorded 2026-12-19 from the host integration test (200 MiB, 6 drops, 2 kills, matching SHA-256, one stored object). The emulator radio and process-death part is SPK-T-012.
 - **Platform:** dart
 - **Depends:** FND-T-003, FND-T-008
 - **Requirements:** SYNC-002, SYNC-003
@@ -212,7 +216,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, uploads-storage.md.
 
 ### SPK-T-005 Spike S5: queue durability kill-loop
-- **Status:** todo
+- **Status:** done
+- **Progress:** result recorded 2026-12-19: 200 SIGKILLs on the host against the real API, 0 issues of any kind; harness kept in `spikes/s5-queue-durability` for P5.
 - **Platform:** dart
 - **Depends:** SPK-T-004
 - **Requirements:** SYNC-001, NFR-002
@@ -224,7 +229,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, ADR-0009 if needed.
 
 ### SPK-T-006 Spike S6: worker transcode isolation
-- **Status:** todo
+- **Status:** done
+- **Progress:** result recorded 2026-12-19: hypothesis disproved for the current worker (no variant under +20% p95); recommendation in backend.md, fixes in SPK-T-013.
 - **Platform:** api
 - **Depends:** FND-T-006
 - **Requirements:** NFR-013
@@ -236,7 +242,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, backend.md.
 
 ### SPK-T-007 Spike S7: LUT parity method
-- **Status:** todo
+- **Status:** done
+- **Progress:** result recorded 2026-12-19: thresholds confirmed (worst mean 0.53 / p95 1.04 over four paths); trilinear is enough. Uses the Dart reference renderer, which is what exists.
 - **Platform:** any
 - **Depends:** FND-T-001
 - **Requirements:** PRF-009
@@ -246,3 +253,81 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Acceptance:** S7 result recorded; parity thresholds confirmed or revised with the owner.
 - **Tests:** ΔE2000 tested against published reference pairs; renderer golden tests.
 - **Doc updates:** spikes.md, image-profile.md.
+
+## Spike follow-ups (found 2026-12-19)
+
+### SPK-T-008 Fix the Motion audio gap at the shutter (Android)
+- **Status:** in-progress
+- **Progress:** fix landed 2026-12-23 in `MotionCoordinator` (the snapshot and post-roll start together; the post-roll begins with the samples already delivered after the shutter). JVM unit tests pass and reproduce the gap without the fix. Left: the S3 re-run on the emulator.
+- **Platform:** android
+- **Depends:** FND-T-005
+- **Requirements:** MOT-002
+- **Docs:** [spikes.md](../research/spikes.md#s3--motion-capture-still--motion--audio), [media.md](../specs/media.md), ADR-0005
+- **Scope:** S3 found the pre-roll audio and the audio recorded after the shutter joined with 50–100 ms missing in several clips. Find where samples are lost in the Android ring buffer / muxer splice and fix it.
+- **Out of scope:** iOS; changing the Motion format.
+- **Acceptance:** an instrumented test on the synthetic source shows evenly spaced beeps across the shutter; the S3 re-run passes ≥ 19/20.
+- **Tests:** a unit test on the splice timestamps with a gap at the boundary; the S3 instrumented run.
+- **Doc updates:** spikes.md (S3 re-run), ADR-0005 status.
+
+### SPK-T-009 Investigate native heap growth across captures (Android)
+- **Status:** in-progress
+- **Progress:** no leak found by reading the code; an intermediate bitmap of rotated or cropped photos is now freed at once. The soak now collects garbage before sampling, runs 300 captures and asserts the growth bound. Left: run it on the emulator.
+- **Platform:** android
+- **Depends:** FND-T-005
+- **Requirements:** NFR-012
+- **Docs:** [spikes.md](../research/spikes.md#s3--motion-capture-still--motion--audio)
+- **Scope:** native heap grew about 300 KB per capture over S3's 100-capture soak (25.7 → 49.4 MB) while the Java heap stayed flat. Find out whether it is a leak (encoders, image readers, buffers) or a cache that levels off, and fix a leak.
+- **Out of scope:** real-device memory and thermals (FV-004).
+- **Acceptance:** a 300-capture soak on the emulator shows native heap levelling off.
+- **Tests:** the soak as an instrumented test with a growth bound.
+- **Doc updates:** spikes.md.
+
+### SPK-T-010 Sample the preview LUT bilinearly
+- **Status:** in-progress
+- **Progress:** `preview.dart` samples the LUT with `previewLutFilterQuality` (bilinear) since 2026-12-23 and the parity test uses that constant. S2 already measured this setting passing 25 of 25. Left: re-run the parity test on the emulator.
+- **Platform:** dart
+- **Depends:** SPK-T-007
+- **Requirements:** PRF-009
+- **Docs:** [spikes.md](../research/spikes.md#s2--real-time-profile-preview-pipeline), [image-profile.md](../specs/image-profile.md)
+- **Scope:** `preview.dart` passes the LUT texture with the default `FilterQuality.none`; S2 measured that this fails parity in 4 of 25 cases while `FilterQuality.low` passes all. Pass the filtered sampler.
+- **Out of scope:** the native preview option.
+- **Acceptance:** the S2 parity test asserts the production sampler setting and passes on the emulator.
+- **Tests:** `profile_shader_parity_test.dart` checks the setting `preview.dart` uses.
+- **Doc updates:** spikes.md, architecture/camera.md.
+
+### SPK-T-011 Treat the capture result as the applied value after a settings change
+- **Status:** todo
+- **Platform:** android
+- **Depends:** FND-T-005
+- **Requirements:** CAM-010
+- **Docs:** [spikes.md](../research/spikes.md#s1--manual-camera-control-code-paths)
+- **Scope:** S1 saw the first `applySettings` after a session opens return the previous EV while the next capture carried the requested value. Make the readback wait for a result that reflects the request, or mark it as pending, so the UI never flags a false mismatch.
+- **Out of scope:** —
+- **Acceptance:** an instrumented test opening a session and applying EV −3 reads back −3.
+- **Tests:** that instrumented test.
+- **Doc updates:** capability-matrix.md quirks log.
+
+### SPK-T-012 Run the upload drop-and-kill experiment on the emulator
+- **Status:** todo
+- **Platform:** android
+- **Depends:** SPK-T-004
+- **Requirements:** SYNC-003
+- **Docs:** [spikes.md](../research/spikes.md#s4--background-resumable-multipart-uploads)
+- **Scope:** the part of S4 that was not run: the app on the emulator uploads 200 MB to Garage at `10.0.2.2:9000` while a script toggles `svc wifi` / `svc data`, force-stops the app and cold-boots the emulator.
+- **Out of scope:** OEM battery management (FV-005).
+- **Acceptance:** the upload completes with a matching SHA-256 and one stored object.
+- **Tests:** the scenario as an integration test on the emulator.
+- **Doc updates:** spikes.md.
+
+### SPK-T-013 Cap worker renditions at 1080p and stream them to storage
+- **Status:** in-progress
+- **Progress:** 1080p cap, `FFMPEG_THREADS`, streamed upload and worker limits in the deployment compose file landed 2026-12-23, with API tests for 4K landscape, portrait, 4:3, small and odd sizes. Left: re-run S6 to measure worker memory with the S6 source.
+- **Platform:** api
+- **Depends:** SPK-T-006
+- **Requirements:** NFR-013
+- **Docs:** [spikes.md](../research/spikes.md#s6--worker-video-processing-isolation), [media-pipeline.md](../architecture/media-pipeline.md)
+- **Scope:** `transcodeToWebMp4` keeps the source resolution although media-pipeline.md caps renditions at 1080p, and `storeDerived` reads the whole output into memory. Apply the cap, set ffmpeg `-threads`, stream the output to S3, and document the worker container limits.
+- **Out of scope:** HLS; P8 video features.
+- **Acceptance:** a 4K source produces a ≤ 1080p rendition; worker memory stays under the documented limit while transcoding the S6 source.
+- **Tests:** unit tests on the ffmpeg arguments; an integration test transcoding a generated 4K clip and checking the output dimensions.
+- **Doc updates:** media-pipeline.md, backend.md, spikes.md (S6 re-run).

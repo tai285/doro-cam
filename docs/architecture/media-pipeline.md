@@ -1,6 +1,6 @@
 # Media Pipeline
 
-Status: Accepted (pending spikes S3, S6) · Last updated: 2026-09-30 · Related: ADR-0004, ADR-0005, ADR-0008, ADR-0010, [specs/media.md](../specs/media.md)
+Status: Accepted (pending spikes S3, S6) · Last updated: 2026-12-19 · Related: ADR-0004, ADR-0005, ADR-0008, ADR-0010, [specs/media.md](../specs/media.md)
 
 ## Asset roles
 
@@ -55,7 +55,7 @@ sequenceDiagram
 - **Originals keep their native codec.** iOS records HEVC in MOV; Android records H.264 or HEVC in MP4 depending on the device. We never re-encode originals.
 - **Web renditions are H.264 MP4.** It is the universal browser baseline. HEVC browser support is uneven outside Safari. AV1 renditions can be added later if storage or bandwidth cost justifies it.
 - **Resolution caps for renditions:** motion 1080p max, video 1080p (720p optional) at P8. HLS/adaptive streaming is added only if long videos make progressive MP4 insufficient (needs an ADR).
-- Transcoding runs only in the worker, never in the API process (S6 validates isolation).
+- Transcoding runs only in the worker, never in the API process. **S6 (2026-12-19)** found that a separate process alone is not enough: an unlimited 4K transcode raised API p95 by 360%, and under a 2 GiB container limit a full-resolution 4K transcode ran at 0.2 fps. Since 2026-12-23 the worker fits renditions inside 1920×1080 (1080×1920 portrait, never upscaled), streams them to storage instead of reading them into memory, and limits ffmpeg to `FFMPEG_THREADS`; the deployment runs the worker with `cpus`/`mem_limit` (SPK-T-013). Recommended limits: [spikes.md](../research/spikes.md#s6--worker-video-processing-isolation).
 
 ## Storage cost awareness
 
