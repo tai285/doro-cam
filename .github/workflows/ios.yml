@@ -3,14 +3,23 @@ name: ios
 # iOS builds and tests run on GitHub-hosted cloud macOS (ADR-0016): there is no local Mac.
 # Manual dispatch only: nothing runs on push or pull request. Trigger with scripts/ios-ci.sh.
 # The repository is public, so GitHub-hosted macOS runners are free.
+#
+# target=tests (default) runs the suites. target=iphone-ipa only builds an unsigned .ipa for the owner's own
+# iPhone, installed from Windows with a free Apple Account (docs/development/local-development.md).
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: What to run
+        type: choice
+        options: [tests, iphone-ipa]
+        default: tests
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-${{ github.ref }}
+  group: ios-${{ inputs.target }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -19,6 +28,7 @@ env:
 jobs:
   core:
     name: Swift core unit tests
+    if: inputs.target != 'iphone-ipa'
     runs-on: macos-15
     timeout-minutes: 20
     steps:
@@ -31,6 +41,7 @@ jobs:
 
   simulator:
     name: iOS Simulator (unit + integration)
+    if: inputs.target != 'iphone-ipa'
     runs-on: macos-15
     timeout-minutes: 45
     steps:
@@ -115,3 +126,40 @@ jobs:
           xcrun simctl spawn "$UDID" log show --last 15m --style compact \
             --predicate 'process == "Runner" OR process == "runner" OR subsystem CONTAINS "flutter"' 2>&1 | tail -150 || true
           echo "--- crash reports"; ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | tail -10 || true
+
+  iphone-ipa:
+    name: Unsigned iPhone build (.ipa)
+    if: inputs.target == 'iphone-ipa'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select the newest installed Xcode
+        run: |
+          latest=$(ls /Applications | grep -E "^Xcode_[0-9.]+.app$" | sort -V | tail -1)
+          sudo xcode-select -s "/Applications/$latest/Contents/Developer"
+          xcodebuild -version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Release build (no codesign)
+        working-directory: apps/mobile
+        run: flutter build ios --release --no-codesign --build-number "${{ github.run_number }}"
+
+      - name: Pack the .ipa
+        run: bash scripts/ios-package-ipa.sh apps/mobile/build/ios/iphoneos/Runner.app out/doro-cam.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doro-cam-ipa-${{ github.sha }}
+          path: out/doro-cam.ipa
+          if-no-files-found: error
+          retention-days: 30
