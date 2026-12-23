@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:doro_cam/features/camera/presentation/preview.dart';
 import 'package:doro_cam/profiles/builtin_profiles.dart';
 import 'package:doro_cam/profiles/fixtures.dart';
 import 'package:doro_cam/profiles/image_profile.dart';
@@ -61,7 +62,7 @@ void main() {
     return ImageBuffer(source.width, source.height, bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
   }
 
-  testWidgets('[PRF-001][PRF-009] the GPU profile shader matches the reference renderer (mean ΔE2000 ≤ 2, p95 ≤ 4)', (tester) async {
+  testWidgets('[PRF-001][PRF-009] the GPU profile shader, sampled as the preview samples it, matches the reference renderer (mean ΔE2000 ≤ 2, p95 ≤ 4)', (tester) async {
     final failures = <String>[];
     await tester.runAsync(() async {
       final program = await ui.FragmentProgram.fromAsset(profileShaderAsset);
@@ -73,14 +74,14 @@ void main() {
         final lutImage = await imageFrom(texture.pixels, texture.width, texture.height);
         for (final entry in images.entries) {
           final exact = renderer.render(entry.value, profile, colorPath: ColorPath.exact, applyEffects: false);
-          // FilterQuality.none is what setImageSampler defaults to; low is bilinear, which the shader's LUT math assumes.
-          for (final filter in [FilterQuality.none, FilterQuality.low]) {
+          // The app's setting must pass; FilterQuality.none (setImageSampler's default) is measured for the record.
+          for (final filter in {FilterQuality.none, previewLutFilterQuality}) {
             final gpu = await renderOnGpu(program, profile, entry.value, lutImage, filter);
             final parity = measureParity(exact, gpu);
             final row = {'profile': profile.id, 'image': entry.key, 'lutFilter': filter.name, 'mean': parity.mean, 'p95': parity.p95, 'max': parity.max, 'passes': parity.passes()};
             // ignore: avoid_print
             print('S2_PARITY ${jsonEncode(row)}');
-            if (filter == FilterQuality.low && !parity.passes()) {
+            if (filter == previewLutFilterQuality && !parity.passes()) {
               failures.add('${profile.id}/${entry.key}: $parity');
             }
           }

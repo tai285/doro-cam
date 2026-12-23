@@ -9,6 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// A compiled look ready for the preview: the fragment program plus the profile's tiled LUT as an image (PRF-001).
+/// How the preview shader samples the tiled LUT. The shader interpolates between LUT nodes itself only within a
+/// tile, so the sampler must be bilinear: the default (`none`, nearest-neighbour) snaps colours to LUT nodes and
+/// fails parity with the rendered photo (spike S2, PRF-009). The parity integration test uses this value.
+const ui.FilterQuality previewLutFilterQuality = ui.FilterQuality.low;
+
 class PreviewLook {
   PreviewLook(this.program, this.lut);
   final ui.FragmentProgram program;
@@ -157,7 +162,7 @@ class _LookLayer extends StatelessWidget {
     for (var i = 0; i < floats.length; i++) {
       shader.setFloat(i, floats[i]);
     }
-    shader.setImageSampler(1, look.lut);
+    shader.setImageSampler(1, look.lut, filterQuality: previewLutFilterQuality);
     return IgnorePointer(
       child: BackdropFilter(
         filter: ui.ImageFilter.shader(shader),
