@@ -7,16 +7,16 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 
 /** A real (tiny) clip made by ffmpeg, optionally with a GPS location tag and an audio track. */
-export async function makeVideo(options: { seconds?: number; audio?: boolean; location?: string; container?: 'mp4' | 'mov' } = {}): Promise<Buffer> {
+export async function makeVideo(options: { seconds?: number; audio?: boolean; location?: string; container?: 'mp4' | 'mov'; size?: string; rate?: number; pixFmt?: string } = {}): Promise<Buffer> {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'doro-test-video-'));
   try {
     const file = path.join(dir, `clip.${options.container ?? 'mp4'}`);
     const seconds = String(options.seconds ?? 2);
-    const args = ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=duration=${seconds}:size=320x240:rate=15`];
+    const args = ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=duration=${seconds}:size=${options.size ?? '320x240'}:rate=${String(options.rate ?? 15)}`];
     if (options.audio !== false) {
       args.push('-f', 'lavfi', '-i', `sine=frequency=440:duration=${seconds}`);
     }
-    args.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p');
+    args.push('-c:v', 'libx264', '-pix_fmt', options.pixFmt ?? 'yuv420p');
     if (options.audio !== false) {
       args.push('-c:a', 'aac');
     }
