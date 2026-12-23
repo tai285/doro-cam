@@ -184,7 +184,7 @@ class SpikeMeasurementsInstrumentedTest {
      */
     // [MOT-002] [MOT-009] [NFR-012]
     @Test
-    fun s3RecordsTwentyMotionCapturesAndSoaksAHundredMore() = runBlocking<Unit> {
+    fun s3RecordsTwentyMotionCapturesAndSoaksThreeHundredMore() = runBlocking<Unit> {
         val dir = File(out, "s3").also { it.deleteRecursively(); it.mkdirs() }
         val info = rig.service.openSession(SessionConfigMessage(cameraId = SyntheticBackend.WIDE, photoFormat = PhotoFormatMessage.JPEG, live = true, audio = true))
         assertTrue("LIVE must start on the synthetic camera", info.liveActive && info.audioActive)
@@ -192,6 +192,12 @@ class SpikeMeasurementsInstrumentedTest {
         val captures = JSONArray()
         val heapKb = JSONArray()
         fun sampleMemory(label: String) {
+            // Collect first, so the sample shows memory still in use, not garbage (including bitmap pixels, which
+            // live in native memory) that the next collection would free.
+            repeat(2) {
+                System.gc()
+                System.runFinalization()
+            }
             val rt = Runtime.getRuntime()
             heapKb.put(JSONObject().put("at", label).put("javaUsedKb", (rt.totalMemory() - rt.freeMemory()) / 1024).put("nativeAllocatedKb", Debug.getNativeHeapAllocatedSize() / 1024).put("pssKb", Debug.getPss()))
         }
@@ -216,7 +222,8 @@ class SpikeMeasurementsInstrumentedTest {
         }
         sampleMemory("after20")
         var soakFailures = 0
-        for (i in 0 until 100) {
+        val nativeKb = mutableMapOf<Int, Long>()
+        for (i in 0 until SOAK_CAPTURES) {
             val soak = File(rig.outDir, "soak").also { it.mkdirs() }
             val result = runCatching { rig.service.capture(info.sessionId, rig.request("soak-$i", live = i % 2 == 0).copy(outputDir = soak.path)) }
             if (result.isFailure) {
@@ -224,12 +231,24 @@ class SpikeMeasurementsInstrumentedTest {
                 Log.w("DoroSpike", "soak capture $i failed", result.exceptionOrNull())
             }
             soak.deleteRecursively() // keep storage flat; only crashes and memory matter here
-            if (i % 25 == 24) sampleMemory("soak${i + 1}")
+            if (i % 25 == 24) {
+                sampleMemory("soak${i + 1}")
+                nativeKb[i + 1] = Debug.getNativeHeapAllocatedSize() / 1024
+            }
         }
         rig.service.closeSession(info.sessionId)
-        val manifest = JSONObject().put("device", device()).put("soakCaptures", 100).put("soakFailures", soakFailures).put("memory", heapKb).put("captures", captures)
+        val manifest = JSONObject().put("device", device()).put("soakCaptures", SOAK_CAPTURES).put("soakFailures", soakFailures).put("memory", heapKb).put("captures", captures)
         File(dir, "manifest.json").writeText(manifest.toString(2))
-        Log.i("DoroSpike", "S3: 20 motion captures and 100 soak captures ($soakFailures failed) -> ${dir.path}")
+        Log.i("DoroSpike", "S3: 20 motion captures and $SOAK_CAPTURES soak captures ($soakFailures failed) -> ${dir.path}")
         assertEquals("no soak capture may fail", 0, soakFailures)
+        // SPK-T-009: after the first 100 captures (caches and pools warmed up), native memory must level off.
+        val growthKb = nativeKb.getValue(SOAK_CAPTURES) - nativeKb.getValue(100)
+        assertTrue("native heap grew $growthKb KB over the last ${SOAK_CAPTURES - 100} captures", growthKb < MAX_LATE_NATIVE_GROWTH_KB)
+    }
+
+    private companion object {
+        const val SOAK_CAPTURES = 300
+        /** About 25 KB per capture; S3's first run grew about 300 KB per capture. */
+        const val MAX_LATE_NATIVE_GROWTH_KB = 5 * 1024L
     }
 }
