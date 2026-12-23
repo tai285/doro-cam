@@ -75,7 +75,13 @@ services:
     image: doro-api:local
     restart: unless-stopped
     command: ["node", "dist/worker.js"]
-    environment: *api-env
+    environment:
+      <<: *api-env
+      # ffmpeg gets as many threads as the container has CPUs (spike S6)
+      FFMPEG_THREADS: ${WORKER_CPUS:-2}
+    # Transcodes must not starve the API on the same host (spike S6): keep the worker to about a third of the CPUs.
+    cpus: ${WORKER_CPUS:-2}
+    mem_limit: ${WORKER_MEMORY:-1g}
     depends_on:
       migrate: { condition: service_completed_successfully }
 
