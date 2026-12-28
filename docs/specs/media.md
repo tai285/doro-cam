@@ -38,11 +38,11 @@ A Motion Memory is a Memory with `kind = motion` and one `motion_clip` asset.
 }
 ```
 
-`keyFrameTimeMs` is the clip time corresponding to the still's sensor timestamp. Both platforms must derive it from sensor timestamps, not wall-clock times.
+`keyFrameTimeMs` is the clip time corresponding to the still's sensor timestamp. Both platforms must derive it from sensor timestamps, not wall-clock times. Android names the video frame whose sensor timestamp is nearest the still's (rounded up to a whole millisecond, so a player shows that frame and not the one before), which can be on either side of `preRollMs`. iOS reports the still's own time (`preRollMs`), which shows the last frame at or before it. Both meet the tolerance below.
 
 ### Sync tolerance
 
-- Audio/video sync inside the clip: |offset| ≤ 45 ms (starting hypothesis from broadcast guidance; S3 confirms).
+- Audio/video sync inside the clip: |offset| ≤ 45 ms (starting hypothesis from broadcast guidance; S3 confirms). AAC encoders add priming samples (2048 at 44.1 kHz ≈ 46 ms on Android's own encoder), so the audio timestamps are corrected by that delay before muxing.
 - Key-frame alignment: the video frame at `keyFrameTimeMs` is within 1 frame of the still's capture timestamp.
 
 ### Playback (MOT-004)

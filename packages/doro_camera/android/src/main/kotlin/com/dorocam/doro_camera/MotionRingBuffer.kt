@@ -1,5 +1,7 @@
 package com.dorocam.doro_camera
 
+import kotlin.math.abs
+
 /** One encoded sample of the motion pipeline (video frame or AAC access unit), timestamped on a single clock. */
 class EncodedSample(
     val isVideo: Boolean,
@@ -101,6 +103,8 @@ object ClipAssembler {
         val startUs: Long,
         val durationUs: Long,
         val shutterOffsetUs: Long,
+        /** Clip time of the video frame nearest the shutter: the frame that matches the still best. */
+        val keyFrameOffsetUs: Long,
         val hasAudio: Boolean,
     )
 
@@ -114,6 +118,7 @@ object ClipAssembler {
             startUs = start,
             durationUs = end - start,
             shutterOffsetUs = (shutterUs - start).coerceAtLeast(0),
+            keyFrameOffsetUs = (all.filter { it.isVideo }.minBy { abs(it.ptsUs - shutterUs) }.ptsUs - start).coerceAtLeast(0),
             hasAudio = all.any { !it.isVideo },
         )
     }

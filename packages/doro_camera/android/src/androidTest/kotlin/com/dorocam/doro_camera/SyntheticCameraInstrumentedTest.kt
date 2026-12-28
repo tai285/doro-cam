@@ -185,7 +185,7 @@ class SyntheticCameraInstrumentedTest {
         assertTrue("pre-roll ${motion.preRollMs} ms must be at least the 1500 ms asked", motion.preRollMs >= 1500)
         assertTrue("pre-roll ${motion.preRollMs} ms stays bounded by the window", motion.preRollMs <= 3200)
         assertTrue("post-roll ${motion.postRollMs} ms", motion.postRollMs in 1000..2500)
-        assertEquals(motion.preRollMs, motion.keyFrameTimeMs)
+        assertTrue("key frame at ${motion.keyFrameTimeMs} ms must be the frame nearest the shutter at ${motion.preRollMs} ms", ClipInspector.showsNearestFrame(motion.path, motion.keyFrameTimeMs, motion.preRollMs))
 
         val facts = ClipInspector.facts(motion.path)
         assertTrue(facts.hasVideoTrack && facts.hasAudioTrack)
@@ -202,6 +202,8 @@ class SyntheticCameraInstrumentedTest {
             val closest = beeps.minByOrNull { kotlin.math.abs(it - flash) }!!
             assertTrue("flash at $flash ms vs nearest beep at $closest ms (beeps $beeps)", near(flash, closest, 60))
         }
+        // Beep onsets are read in 10 ms windows, so two of them agree to about 20 ms; the S3 splice bug lost 50 to 100 ms.
+        for ((a, b) in beeps.zipWithNext()) assertTrue("beeps one second apart, also across the shutter: $beeps", near(b - a, 1000, 25))
         assertTrue("flashes one second apart: $flashes", near(flashes[1] - flashes[0], 1000, 80))
         assertTrue("first video and audio sample start together", near(facts.firstVideoPtsUs / 1000, facts.firstAudioPtsUs / 1000, 80))
     }

@@ -118,7 +118,9 @@ class MotionCoordinator(
             durationMs = total,
             preRollMs = shutterOffsetMs,
             postRollMs = (total - shutterOffsetMs).coerceAtLeast(0),
-            keyFrameTimeMs = shutterOffsetMs,
+            // The next whole millisecond: rounding down would name a time just before the frame, so a player would
+            // show the previous one.
+            keyFrameTimeMs = (clip.keyFrameOffsetUs / 1000 + 1).coerceAtMost(total),
             hasAudio = clip.hasAudio,
             width = running.width.toLong(),
             height = running.height.toLong(),

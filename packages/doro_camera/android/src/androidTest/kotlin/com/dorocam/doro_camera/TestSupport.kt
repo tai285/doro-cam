@@ -200,6 +200,28 @@ object ClipInspector {
         return ClipFacts(duration, w, h, video, audio, firstVideo, firstAudio)
     }
 
+    /** Timestamps (ms from clip start, rounded down) of every video frame. */
+    fun videoFrameTimesMs(path: String): List<Long> {
+        val extractor = MediaExtractor()
+        extractor.setDataSource(path)
+        val track = (0 until extractor.trackCount).first { extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)!!.startsWith("video/") }
+        extractor.selectTrack(track)
+        val times = mutableListOf<Long>()
+        while (extractor.sampleTime >= 0) {
+            times += extractor.sampleTime / 1000
+            if (!extractor.advance()) break
+        }
+        extractor.release()
+        return times
+    }
+
+    /** True when the frame a player shows at [keyFrameMs] is the clip's nearest frame to [shutterMs] (within 1 ms rounding). */
+    fun showsNearestFrame(path: String, keyFrameMs: Long, shutterMs: Long): Boolean {
+        val times = videoFrameTimesMs(path)
+        val shown = times.last { it <= keyFrameMs }
+        return abs(shown - shutterMs) <= times.minOf { abs(it - shutterMs) } + 1
+    }
+
     /** Times (ms from clip start) where the picture jumps to the bright flash frame. */
     fun flashOnsetsMs(path: String, durationMs: Long): List<Long> {
         val retriever = MediaMetadataRetriever()

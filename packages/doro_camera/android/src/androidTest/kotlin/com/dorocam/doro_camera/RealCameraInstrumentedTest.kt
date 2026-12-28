@@ -349,7 +349,7 @@ class RealCameraInstrumentedTest {
         assertTrue(facts.hasVideoTrack)
         assertTrue("clip duration ${facts.durationMs} should span pre and post roll", facts.durationMs >= 2000)
         assertTrue(motion.preRollMs >= 1000)
-        assertEquals(motion.keyFrameTimeMs, motion.preRollMs)
+        assertTrue("key frame at ${motion.keyFrameTimeMs} ms must be the frame nearest the shutter at ${motion.preRollMs} ms", ClipInspector.showsNearestFrame(motion.path, motion.keyFrameTimeMs, motion.preRollMs))
         assertTrue(File(result.originalPath).exists())
         // turning LIVE off stops the pipeline: the next capture has no motion
         rig.service.setLive(info.sessionId, false)
