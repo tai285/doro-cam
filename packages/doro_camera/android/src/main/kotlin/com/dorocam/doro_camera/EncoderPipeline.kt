@@ -80,6 +80,28 @@ class MicrophoneSource(override val sampleRate: Int = 44_100) : AudioPcmSource {
 }
 
 /**
+ * AAC encoders put a fixed number of priming samples before the real sound but stamp the first packet with the
+ * time of the first input sample, so uncorrected sound plays that much late.
+ */
+internal object AacEncoderDelay {
+    /** `MediaFormat.KEY_ENCODER_DELAY`, which is only a public constant from API 30. */
+    const val FORMAT_KEY = "encoder-delay"
+
+    /** Android's own AAC-LC encoder, measured by spike S3 (docs/research/spikes.md). */
+    private const val ANDROID_AAC_LC_FRAMES = 2048
+    private val androidEncoders = setOf("c2.android.aac.encoder", "OMX.google.aac.encoder")
+
+    /** Priming samples per channel: what the encoder declares, else the known value, else 0 (never guessed). */
+    fun frames(codecName: String, declared: Int?): Int = when {
+        declared != null && declared > 0 -> declared
+        codecName in androidEncoders -> ANDROID_AAC_LC_FRAMES
+        else -> 0
+    }
+
+    fun toUs(frames: Int, sampleRate: Int): Long = frames * 1_000_000L / sampleRate
+}
+
+/**
  * H.264 video (from an input [Surface]) plus optional AAC audio, both timestamped on one clock and delivered
  * as [EncodedSample]s. One pipeline feeds either the LIVE ring buffer or a recording (ADR-0005); the audio
  * lives in the same container as the video so A/V sync is the muxer's job, not ours.
@@ -109,6 +131,8 @@ class EncoderPipeline(
     private var audioCodec: MediaCodec? = null
     private var videoThread: Thread? = null
     private var audioThread: Thread? = null
+    /** How much later than the sound it carries the encoder stamps each audio packet. */
+    @Volatile private var audioDelayUs = 0L
     @Volatile var failure: Throwable? = null
         private set
 
@@ -138,6 +162,7 @@ class EncoderPipeline(
             a.configure(aFormat, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             a.start()
             audioCodec = a
+            audioDelayUs = AacEncoderDelay.toUs(AacEncoderDelay.frames(a.name, null), audio.sampleRate)
             audio.start()
             audioThread = Thread({ runAudio(a, audio) }, "doro-audio-enc").also { it.start() }
         }
@@ -221,7 +246,12 @@ class EncoderPipeline(
         while (true) {
             val index = codec.dequeueOutputBuffer(info, 0)
             when {
-                index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> audioFormat = codec.outputFormat
+                index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
+                    val format = codec.outputFormat
+                    val declared = if (format.containsKey(AacEncoderDelay.FORMAT_KEY)) format.getInteger(AacEncoderDelay.FORMAT_KEY) else null
+                    audioDelayUs = AacEncoderDelay.toUs(AacEncoderDelay.frames(codec.name, declared), format.getInteger(MediaFormat.KEY_SAMPLE_RATE))
+                    audioFormat = format
+                }
                 index >= 0 -> {
                     val buffer = codec.getOutputBuffer(index)
                     if (buffer != null && info.size > 0 && (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
@@ -229,7 +259,7 @@ class EncoderPipeline(
                         buffer.position(info.offset)
                         buffer.limit(info.offset + info.size)
                         buffer.get(bytes)
-                        onSample(EncodedSample(isVideo = false, ptsUs = info.presentationTimeUs, keyFrame = true, data = bytes))
+                        onSample(EncodedSample(isVideo = false, ptsUs = info.presentationTimeUs - audioDelayUs, keyFrame = true, data = bytes))
                     }
                     codec.releaseOutputBuffer(index, false)
                     if ((info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) return true

@@ -189,4 +189,51 @@ internal class MotionTest {
         unknown.observeFrame(2_030_000_000) // offset 7_990_000: smaller, wins
         assertEquals(9_990_000L, unknown.toSharedUs(2_000_000))
     }
+
+    // [MOT-009]
+    @Test
+    fun `the key frame is the video frame nearest the shutter, before or after it`() {
+        val snapshot = MotionSnapshot(listOf(video(1000, key = true), video(1037), video(1074)), listOf(audio(1000)), 1_000_000, 110_000)
+        val after = ClipAssembler.assemble(snapshot, listOf(audio(1110), video(1111), video(1148)), 1_110_000)
+        assertEquals(111_000, after.keyFrameOffsetUs)
+        assertEquals(110_000, after.shutterOffsetUs)
+        val before = ClipAssembler.assemble(snapshot, listOf(video(1111)), 1_080_000)
+        assertEquals(74_000, before.keyFrameOffsetUs)
+    }
+
+    // [MOT-009]
+    @Test
+    fun `without a frame after the shutter the last one is the key frame`() {
+        val snapshot = MotionSnapshot(listOf(video(1000, key = true), video(1037)), emptyList(), 1_000_000, 60_000)
+        assertEquals(37_000, ClipAssembler.assemble(snapshot, emptyList(), 1_060_000).keyFrameOffsetUs)
+    }
+}
+
+internal class AacEncoderDelayTest {
+    // [MOT-009]
+    @Test
+    fun `the delay an encoder declares wins`() {
+        assertEquals(1600, AacEncoderDelay.frames("c2.android.aac.encoder", 1600))
+        assertEquals(1024, AacEncoderDelay.frames("c2.vendor.aac.encoder", 1024))
+    }
+
+    // [MOT-009]
+    @Test
+    fun `android's own encoder has a known delay when it declares none`() {
+        assertEquals(2048, AacEncoderDelay.frames("c2.android.aac.encoder", null))
+        assertEquals(2048, AacEncoderDelay.frames("OMX.google.aac.encoder", 0))
+    }
+
+    // [MOT-009]
+    @Test
+    fun `an unknown encoder that declares nothing is not corrected`() {
+        assertEquals(0, AacEncoderDelay.frames("c2.vendor.aac.encoder", null))
+    }
+
+    // [MOT-009]
+    @Test
+    fun `priming samples convert to time at the sample rate`() {
+        assertEquals(46_439, AacEncoderDelay.toUs(2048, 44_100))
+        assertEquals(0, AacEncoderDelay.toUs(0, 44_100))
+    }
 }
