@@ -72,7 +72,8 @@ The phase 0 spikes ran on the Android Emulator and the host (see [spikes.md](../
 1. Turn LIVE on. Hold the phone 1 m from your hands. Take 10 Motion photos, clapping once about a second after each shutter press.
 2. Back up and open each clip on the web dashboard. Step frame by frame to the frame where the hands meet and listen for the clap.
 3. Pass when the clap is heard within about one frame of the hands meeting in at least 9 of 10 clips. Also note the battery level before and after 10 minutes with LIVE on, and whether the phone warns about heat.
-4. Listen for a skip or a doubled sound about 1.5 s into each clip (where the shutter was): the emulator showed that the audio can jump by 50 to 100 ms at that point (see S3).
+4. Listen for a skip or a doubled sound about 1.5 s into each clip (where the shutter was): an earlier build lost 50 to 100 ms of sound there (fixed, see S3).
+5. Check that the sound is not constantly late. The app corrects the AAC encoder's built-in delay (about 46 ms) only when the phone uses Android's own encoder or an encoder that declares its delay; note the phone if every clap is late by the same amount.
 
 ### FV-005 · Background upload under MagicOS (S4), about 20 min
 1. Turn on Wi-Fi, take 5 photos and one Motion photo, then swipe the app away from recents.

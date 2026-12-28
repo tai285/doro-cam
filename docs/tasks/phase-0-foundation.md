@@ -190,8 +190,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md, architecture/camera.md.
 
 ### SPK-T-003 Spike S3: motion ring buffer with synthetic A/V
-- **Status:** in-progress
-- **Progress:** S3 run 2026-12-19: 13 of 20 passed (19 needed) because audio loses 50–100 ms at the shutter splice; 100-capture soak had no crash. Re-run after SPK-T-008.
+- **Status:** done
+- **Progress:** S3 meets its bar on the emulator: 19 of 20 in two consecutive runs on 2026-12-28, 0 of 300 soak captures failed. The first run (2026-12-19) passed 13 of 20; the causes and fixes are in spikes.md.
 - **Platform:** android
 - **Depends:** SPK-T-001, SPK-T-008
 - **Requirements:** MOT-002, MOT-009, NFR-012
@@ -257,8 +257,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 ## Spike follow-ups (found 2026-12-19)
 
 ### SPK-T-008 Fix the Motion audio gap at the shutter (Android)
-- **Status:** in-progress
-- **Progress:** fix landed 2026-12-23 in `MotionCoordinator` (the snapshot and post-roll start together; the post-roll begins with the samples already delivered after the shutter). JVM unit tests pass and reproduce the gap without the fix. Left: the S3 re-run on the emulator.
+- **Status:** done
+- **Progress:** fixed 2026-12-23 in `MotionCoordinator` (the snapshot and post-roll start together; the post-roll begins with the samples already delivered after the shutter). Emulator, 2026-12-28: beeps stay one second apart across the shutter and the S3 re-run passes 19 of 20.
 - **Platform:** android
 - **Depends:** FND-T-005
 - **Requirements:** MOT-002
@@ -270,8 +270,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md (S3 re-run), ADR-0005 status.
 
 ### SPK-T-009 Investigate native heap growth across captures (Android)
-- **Status:** in-progress
-- **Progress:** no leak found by reading the code; an intermediate bitmap of rotated or cropped photos is now freed at once. The soak now collects garbage before sampling, runs 300 captures and asserts the growth bound. Left: run it on the emulator.
+- **Status:** done
+- **Progress:** not a leak: the 300-capture soak on the emulator (2026-12-28) levels off at 27.5 MB, +0.7 MB over the last 200 captures. An intermediate bitmap of rotated or cropped photos is also freed at once.
 - **Platform:** android
 - **Depends:** FND-T-005
 - **Requirements:** NFR-012
@@ -283,8 +283,8 @@ Recommended order: FND-T-001 → (FND-T-003, FND-T-004, FND-T-006, FND-T-007 in 
 - **Doc updates:** spikes.md.
 
 ### SPK-T-010 Sample the preview LUT bilinearly
-- **Status:** in-progress
-- **Progress:** `preview.dart` samples the LUT with `previewLutFilterQuality` (bilinear) since 2026-12-23 and the parity test uses that constant. S2 already measured this setting passing 25 of 25. Left: re-run the parity test on the emulator.
+- **Status:** done
+- **Progress:** `preview.dart` samples the LUT with `previewLutFilterQuality` (bilinear) since 2026-12-23 and the parity test uses that constant. Emulator, 2026-12-28: 25 of 25 cases pass.
 - **Platform:** dart
 - **Depends:** SPK-T-007
 - **Requirements:** PRF-009
