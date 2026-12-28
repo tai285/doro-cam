@@ -83,23 +83,30 @@ class WorkmanagerBackgroundScheduler implements BackgroundScheduler {
   final DateTime Function() _now;
   StreamSubscription<bool>? _settingSubscription;
 
+  /// The Wi-Fi-only value the periodic pass was last registered with (or tried to be).
+  bool? _periodicWifiOnly;
+
   static DateTime _utcNow() => DateTime.now().toUtc();
 
-  /// Registers the headless entry point and the periodic pass. When [wifiOnlyChanges] emits a new value (the
-  /// "Upload on Wi-Fi only" setting changed) the periodic pass is registered again so the OS constraint follows.
+  /// Registers the headless entry point and the periodic pass. When [wifiOnlyChanges] emits a value other
+  /// than the registered one (the "Upload on Wi-Fi only" setting changed) the periodic pass is registered again so
+  /// the OS constraint follows. The first value counts too: the setting can change before the stream delivers it.
   Future<void> start({required Function dispatcher, Stream<bool>? wifiOnlyChanges}) async {
     await _planner.initialize(dispatcher);
     await refresh();
     await _settingSubscription?.cancel();
-    _settingSubscription = wifiOnlyChanges?.distinct().skip(1).listen((_) => unawaited(_safeRefresh()));
+    _settingSubscription = wifiOnlyChanges
+        ?.distinct()
+        .where((wifiOnly) => wifiOnly != _periodicWifiOnly)
+        .listen((_) => unawaited(_safeRefresh()));
   }
 
   /// (Re-)registers the periodic pass with the current Wi-Fi-only setting.
-  Future<void> refresh() async => _planner.periodic(
-    name: periodicWorkName,
-    every: periodicSyncInterval,
-    unmeteredOnly: await _wifiOnly(),
-  );
+  Future<void> refresh() async {
+    final wifiOnly = await _wifiOnly();
+    _periodicWifiOnly = wifiOnly;
+    await _planner.periodic(name: periodicWorkName, every: periodicSyncInterval, unmeteredOnly: wifiOnly);
+  }
 
   Future<void> _safeRefresh() async {
     try {

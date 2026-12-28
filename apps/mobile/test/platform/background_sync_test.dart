@@ -149,6 +149,18 @@ void main() {
       expect(planner.work, hasLength(2));
     });
 
+    test('[SYNC-005] a setting changed before its stream delivers the first value is not lost', () async {
+      final changes = StreamController<bool>();
+      addTearDown(changes.close);
+      await scheduler.start(dispatcher: fakeDispatcher, wifiOnlyChanges: changes.stream);
+      expect(planner.work.map((w) => w.unmeteredOnly), [true]);
+
+      wifiOnly = false;
+      changes.add(false); // the first value the stream delivers is already the new one
+      await pumpEventQueue();
+      expect(planner.work.map((w) => w.unmeteredOnly), [true, false]);
+    });
+
     test('a failure while re-registering is swallowed (best effort) and later changes still register', () async {
       final changes = StreamController<bool>();
       addTearDown(changes.close);
