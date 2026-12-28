@@ -24,6 +24,25 @@ object SyntheticControl {
 /** Monotonic microsecond clock shared by synthetic video, audio and flashes. */
 internal fun syntheticNowUs(): Long = System.nanoTime() / 1000
 
+/**
+ * Gives every synthetic video frame the time its picture shows, as a sensor timestamp does. A canvas can only be
+ * stamped when it is posted, which is after drawing, so the encoder's stamps run late by the drawing time.
+ */
+internal class SyntheticFrameClock(private val capacity: Int = 256) {
+    private val drawnUs = ArrayDeque<Long>()
+
+    /** Call before drawing the frame that shows [contentUs]. Times must not decrease. */
+    @Synchronized
+    fun drawing(contentUs: Long) {
+        drawnUs.addLast(contentUs)
+        if (drawnUs.size > capacity) drawnUs.removeFirst()
+    }
+
+    /** The time shown by the frame posted at [postedUs]: the newest one whose drawing had started by then. */
+    @Synchronized
+    fun contentTimeUs(postedUs: Long): Long = drawnUs.lastOrNull { it <= postedUs } ?: postedUs
+}
+
 /** Test tone: silence with a 100 ms, 1 kHz beep at the start of every second, timed from [t0Us]. */
 internal class TonePcmSource(private val t0Us: Long) : AudioPcmSource {
     override val sampleRate = 44_100
@@ -194,6 +213,7 @@ internal class SyntheticSession(
 ) : BackendSession {
     private val t0Us = syntheticNowUs()
     private val state = SyntheticState()
+    private val frameClock = SyntheticFrameClock()
     private val thread = HandlerThread("doro-synthetic-$sessionId").also { it.start() }
     private val handler = Handler(thread.looper)
     private val lock = Mutex()
@@ -220,6 +240,7 @@ internal class SyntheticSession(
             if (!running) return
             frameNumber++
             val now = syntheticNowUs()
+            frameClock.drawing(now)
             drawTo(previewSurface, previewSize.width.toInt(), previewSize.height.toInt(), now)
             (recordPipeline?.inputSurface ?: motion?.inputSurface)?.let { surface ->
                 val size = recordPipeline ?: null
@@ -271,7 +292,7 @@ internal class SyntheticSession(
         motion = null
         if (!liveWanted || !caps.live.supported || recordPipeline != null || suspended) return
         val coordinator = MotionCoordinator(nowUs = ::syntheticNowUs)
-        val pipeline = EncoderPipeline(640, 480, 30, 2_000_000, if (audioWanted()) TonePcmSource(t0Us) else null, { it }, coordinator::sink)
+        val pipeline = EncoderPipeline(640, 480, 30, 2_000_000, if (audioWanted()) TonePcmSource(t0Us) else null, frameClock::contentTimeUs, coordinator::sink)
         pipeline.start()
         coordinator.attach(pipeline)
         motion = coordinator
@@ -357,10 +378,11 @@ internal class SyntheticSession(
         if (suspended) throw CameraException("camera_disconnected", "The camera is suspended")
     }
 
-    private fun stillBytes(): ByteArray {
+    /** The photo as the scene looked at [shutterUs], so the still and its reported shutter time agree. */
+    private fun stillBytes(shutterUs: Long): ByteArray {
         val bitmap = Bitmap.createBitmap(photoSize.width.toInt(), photoSize.height.toInt(), Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        SyntheticFrame.draw(canvas, bitmap.width, bitmap.height, syntheticNowUs(), t0Us, state, frameNumber, flashes = false)
+        SyntheticFrame.draw(canvas, bitmap.width, bitmap.height, shutterUs, t0Us, state, frameNumber, flashes = false)
         val out = ByteArrayOutputStream()
         bitmap.compress(Bitmap.CompressFormat.JPEG, 95, out)
         bitmap.recycle()
@@ -379,7 +401,7 @@ internal class SyntheticSession(
         setState(SessionStateMessage.CAPTURING)
         try {
             val shutterUs = syntheticNowUs()
-            val bytes = stillBytes()
+            val bytes = stillBytes(shutterUs)
             AtomicFiles.write(originalFile, bytes)
             val rendition = try {
                 RenditionWriter().write(originalFile, 0, request)
@@ -436,7 +458,7 @@ internal class SyntheticSession(
         val withAudio = request.audio && audioWanted()
         lateinit var ref: EncoderPipeline
         val rec = VideoFileRecorder(target, size.width.toInt(), size.height.toInt(), orientation.degrees, withAudio, { ref.videoFormat to ref.audioFormat })
-        ref = EncoderPipeline(size.width.toInt(), size.height.toInt(), fps, 3_000_000, if (withAudio) TonePcmSource(t0Us) else null, { it }, rec::onSample)
+        ref = EncoderPipeline(size.width.toInt(), size.height.toInt(), fps, 3_000_000, if (withAudio) TonePcmSource(t0Us) else null, frameClock::contentTimeUs, rec::onSample)
         ref.start()
         recorder = rec
         recordTarget = target
