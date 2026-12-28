@@ -8,6 +8,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_planner.dart';
 
+/// Waits for [condition]: the database answers from a background isolate, so no fixed number of event-loop turns
+/// is enough on a busy machine. Gives up after [limit]; the caller's `expect` then reports what is missing.
+Future<void> waitFor(bool Function() condition, {Duration limit = const Duration(seconds: 10)}) async {
+  final clock = Stopwatch()..start();
+  while (!condition() && clock.elapsed < limit) {
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -46,14 +55,14 @@ void main() {
       documents: () async => docs,
     );
     addTearDown(runtime.data.close);
-    await pumpEventQueue();
+    await waitFor(() => planner.work.isNotEmpty);
 
     expect(planner.dispatcher, same(backgroundCallbackDispatcher));
     expect(planner.work.map((w) => (w.kind, w.name, w.unmeteredOnly)), [('periodic', periodicWorkName, true)]);
 
     await runtime.data.settings.setWifiOnly(value: false);
-    await pumpEventQueue(times: 50);
-    expect(planner.work.last.unmeteredOnly, isFalse);
+    await waitFor(() => planner.work.length > 1);
+    expect(planner.work.map((w) => (w.kind, w.unmeteredOnly)), [('periodic', true), ('periodic', false)]);
     expect(runtime.data.account.isSignedIn, isFalse);
   });
 
